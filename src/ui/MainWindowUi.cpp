@@ -1067,6 +1067,13 @@ std::optional<data::GameMode> MainWindowUi::MouseUp(int x, int y) {
     }
     if (navigation_.Active()==BuiltinPageId::Tasks) {
         if(const auto action=tasks_.MouseUp(x/Scale(),y/Scale())) {
+            if(action->destination==TasksPage::Action::Destination::Progress){
+                map_.SetTrackedTasks(action->mode,tasks_.TrackedPoints(action->mode));
+                Invalidate();
+                // 实时地图跟随当前对局，不因追踪另一张地图的任务而中断。
+                // Keep the active raid overlay when tracking a task on another map.
+                if(action->id.empty()||map_.Locating())return std::nullopt;
+            }
             if(action->destination==TasksPage::Action::Destination::Prices)OpenPriceItem(action->id,tasks_.Mode());
             else {
                 map_.SetMode(action->mode);

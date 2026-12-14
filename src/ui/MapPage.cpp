@@ -151,6 +151,24 @@ void MapPage::BindPoints(){
         }
     }
     for(auto& p:points_){p.searchChinese=Fold(p.chinese);p.searchEnglish=Fold(p.english);}
+    IndexTrackedTasks();
+}
+void MapPage::SetTrackedTasks(data::GameMode mode,std::set<std::string> ids){
+    trackedIds_[mode==data::GameMode::Pve]=std::move(ids);
+    if((mode==data::GameMode::Pve)==(mode_==data::GameMode::Pve))IndexTrackedTasks();
+}
+void MapPage::IndexTrackedTasks(){
+    trackedIndices_.clear();
+    const auto& ids=trackedIds_[mode_==data::GameMode::Pve];
+    if(ids.empty())return;
+    for(std::size_t i=0;i<points_.size();++i)
+        if(points_[i].category==MapPointCategory::Task&&ids.contains(points_[i].id))trackedIndices_.push_back(i);
+}
+static void DrawTrackedPoint(ID2D1RenderTarget& target,ID2D1SolidColorBrush& brush,D2D1_POINT_2F p,float radius){
+    const auto ring=D2D1::Ellipse(p,radius,radius);
+    brush.SetColor(D2D1::ColorF(0x282119));target.FillEllipse(ring,&brush);
+    brush.SetColor(D2D1::ColorF(0xF2C76F));target.DrawEllipse(ring,&brush,2);
+    target.FillEllipse(D2D1::Ellipse(p,radius*.42F,radius*.42F),&brush);
 }
 void MapPage::BindMapImages(){
     ReleaseDetailImages();floors_.clear();images_.clear();upper_images_.clear();satellite_=LocalImage{};
@@ -444,6 +462,11 @@ void MapPage::DrawLiveMap(ID2D1RenderTarget& target,ID2D1SolidColorBrush& brush,
     const D2D1_RECT_F clip{0,0,size,area};
     target.PushAxisAlignedClip(clip,D2D1_ANTIALIAS_MODE_ALIASED);
     const bool ready=source.Draw(target,{left,top,left+world_.width*scale,top+world_.height*scale},1,clip);
+    if(ready)for(auto i:trackedIndices_){
+        const auto& point=points_[i];
+        if(point.mapId==map_id_&&point.floorId==floors_[index].id)
+            DrawTrackedPoint(target,brush,{left+point.coordinate.x*scale,top+point.coordinate.y*scale},6);
+    }
     if(ready&&location_){
         const auto point=D2D1::Point2F(size/2,area/2);
         brush.SetColor(D2D1::ColorF(0xFFFFFF));target.FillEllipse(D2D1::Ellipse(point,9,9),&brush);
@@ -544,6 +567,11 @@ void MapPage::Draw(const UiCanvas& canvas,const UiTheme& theme) const {
             else marker_images_.Draw(canvas,theme,p.category,p.icons,marker,p.id==interaction_id_);
         }
         canvas.brush.SetOpacity(opacity*reveal);
+        for(auto i:trackedIndices_){
+            const auto& point=points_[i];
+            if(point.mapId==map_id_&&point.floorId==floor_id_)
+                DrawTrackedPoint(canvas.target,canvas.brush,viewport_.ToScreen(point.coordinate),10);
+        }
         if(real_&&generic_){
             if(location_&&location_->floor==floor_id_){
                 const auto point=viewport_.ToScreen(location_->point);
@@ -628,6 +656,12 @@ void MapPage::DrawMapSelection(const UiCanvas& canvas,const UiTheme& theme) cons
 }
 std::optional<std::string_view> MapPage::MarkerAt(D2D1_POINT_2F p) const {
     if(!Selected()||!MapContains(layout_.viewport,p))return std::nullopt;
+    for(auto i:trackedIndices_){
+        const auto& point=points_[i];
+        if(point.mapId!=map_id_||point.floorId!=floor_id_)continue;
+        const auto q=viewport_.ToScreen(point.coordinate);
+        if(std::hypot(p.x-q.x,p.y-q.y)<=11)return point.id;
+    }
     const auto& points=Points();
     for(bool current:{true,false}){
         std::optional<std::string_view> closest;float distance=14;
@@ -721,7 +755,10 @@ void MapPage::MouseUp(float x,float y){
     if(pressed_floor_&&layout_.stack.Hit(p)==pressed_floor_)SelectFloor(floors_[*pressed_floor_].id);
     if(!pressed_point_.empty()){
         auto id=MarkerAt(p);
-        if(id&&*id==pressed_point_)FocusInteraction(*id);
+        if(id&&*id==pressed_point_){
+            if(trackedIds_[mode_==data::GameMode::Pve].contains(std::string(*id)))OpenInteraction(*id);
+            else FocusInteraction(*id);
+        }
     }
     if(location_pressed_&&MapContains(LiveButton(),p)&&!missing_reference_&&!MissingResource()){
         if(screenshots_){screenshots_.reset();location_.reset();}

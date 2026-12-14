@@ -103,6 +103,11 @@ public:
         raid_history_.SetMaps(map_.Catalog(data::GameMode::Pvp));
         BindEventCatalogs();
         return loaded;}
+    void LoadTaskProgress(const std::filesystem::path& file){
+        tasks_.LoadProgress(file);
+        for(auto mode:{data::GameMode::Pvp,data::GameMode::Pve})
+            map_.SetTrackedTasks(mode,tasks_.TrackedPoints(mode));
+    }
     const TasksPage& Tasks() const noexcept{return tasks_;}
     void SetResourceResolver(std::function<MapPage::ResourceLease(std::string_view)> resolver,
         std::function<MapPage::ResourceInfo(std::string_view)> info,std::function<void(std::string_view)> download){

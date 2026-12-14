@@ -163,6 +163,13 @@ int main(int argc,char** argv){
     const auto next=watcher.Poll();
     Require(next&&next->y==28.36&&!watcher.Poll(),"consume new screenshot once");
     page.SelectMap("map0");page.Prepare(1100,700,{});
+    page.SetTrackedTasks(data::GameMode::Pvp,{"r0_task","map0_common","missing"});
+    Require(page.TrackedPointCount()==1,"only actual task markers can be tracked");
+    Require(page.SetMode(data::GameMode::Pve)&&page.TrackedPointCount()==0,"tracking does not leak across modes");
+    Require(page.SetMode(data::GameMode::Pvp)&&page.TrackedPointCount()==1,"returning restores tracked points");
+    page.SetTrackedTasks(data::GameMode::Pvp,{});
+    Require(page.TrackedPointCount()==0,"completion removes highlights");
+    page.SelectMap("map0");
     page.SelectFloor("base");Settle(page);page.Prepare(1100,700,{});
     Require(page.LiveButton().left>ui::MapPicker::Sample(page.Layout(),0,17).header.right,"live map is separate from picker");
     Click(page,page.LiveButton());Require(page.Locating(),"toolbar enables live map");

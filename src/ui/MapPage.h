@@ -14,6 +14,7 @@
 #include "data/MapScreenshots.h"
 #include "data/GameMode.h"
 #include <vector>
+#include <set>
 #include <functional>
 #include <memory>
 
@@ -47,6 +48,8 @@ public:
     void Tick(float elapsed);
     bool Animating() const noexcept{return mode_switch_.Animating()||progress_!=(expanded_?1.0F:0.0F)||panel_progress_!=(panel_open_?1.0F:0.0F)||floor_progress_<1||viewport_.Focusing()||picker_progress_!=(picker_open_?1.0F:0.0F);}
     bool ClockTick(std::int64_t utc);
+    void SetTrackedTasks(data::GameMode mode,std::set<std::string> ids);
+    std::size_t TrackedPointCount() const{return trackedIndices_.size();}
     void StartScreenshots(const std::filesystem::path& directory);
     void DrawLiveMap(ID2D1RenderTarget& target,ID2D1SolidColorBrush& brush,IDWriteTextFormat& font,D2D1_SIZE_F preview={}) const;
     D2D1_RECT_F LiveButton() const noexcept{return {layout_.search.right-116,130,layout_.search.right,166};}
@@ -112,6 +115,9 @@ private:
     mutable std::string map_items_locale_;
     std::string floor_locale_;
     std::vector<Point> points_;
+    std::set<std::string> trackedIds_[2];
+    std::vector<std::size_t> trackedIndices_;
+    void IndexTrackedTasks();
     // 返回值借用页面名称；只有查询、地图、语言或可见性筛选改变时重建，禁止跨重绑保存引用。
     // Results borrow page-owned labels; rebuild only on query/map/locale/visibility changes, not across rebinds.
     mutable std::vector<MapInteractionPoint> visible_points_;

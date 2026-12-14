@@ -635,6 +635,18 @@ int wmain(int argc, wchar_t** argv) try {
         ui.Paint();
         const std::string taskId="5ae449c386f7744bde357697";
         const std::string objectiveId=taskId+"_5bb60cbc88a45011a8235cc5";
+        const auto progressClick=[&](bool complete){
+            const auto button=ui.Tasks().ProgressButton(complete);
+            click((button.left+button.right)/2,(button.top+button.bottom)/2);
+        };
+        progressClick(false);
+        Require(ui.ActivePage()==BuiltinPageId::Map&&ui.Map().TrackedPointCount()>0,"tracking opens linked map and highlights targets");
+        Require(ui.GoBack()&&ui.ActivePage()==BuiltinPageId::Tasks,"tracking preserves return to task");
+        for(int tick=0;tick<60&&ui.AnimationActive();++tick){Sleep(16);if(!ui.AnimationTick())break;}
+        ui.Paint();progressClick(true);
+        Require(ui.Tasks().Progress()==TasksPage::State::Completed&&ui.Map().TrackedPointCount()==0,"completion removes map highlights");
+        ui.Paint();progressClick(true);
+        Require(ui.Tasks().Progress()==TasksPage::State::None,"undo completion from task header");
         auto objectiveRow=ui.Tasks().ObjectiveBounds(objectiveId);Require(objectiveRow.has_value(),"task map row exists in shell layout");
         if(objectiveRow->top+12>height-30){
             const int wheel=-WHEEL_DELTA*static_cast<int>(std::ceil((objectiveRow->top+12-(height-60))/66));
