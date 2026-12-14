@@ -1,0 +1,9 @@
+{
+  "source": "https://raw.githubusercontent.com/tarkovtaskmap/tarkovtaskmap.github.io/main/data-snapshot.js",
+  "sha256": "d70a4166bd687c6e51a4988dbe66c428de37def83fc6fe92a53a883d444eb86c",
+  "upstream": "https://tarkov.dev",
+  "snapshotDate": "2026-12-06",
+  "pve": "Shared PvP reference, not independently verified for PvE",
+  "translation": "Chapter titles translated by Noven; objective text falls back to English",
+  "license": "CC BY-NC-SA 4.0; community data attribution retained"
+}

@@ -10,7 +10,18 @@ void Require(bool value,const char* message){if(!value){std::cerr<<message<<'\n'
 int main(int argc,char** argv){
     Require(argc==2,"assets directory required");const auto assets=std::filesystem::path(argv[1]);std::wstring error;
     noven::data::TaskCatalog tasks;if(!tasks.Load(assets/"data",error)){std::wcerr<<error<<L'\n';Require(false,"task catalog loads");}
-    Require(tasks.Tasks().size()==1027,"regular and PvE tasks load");
+    Require(std::count_if(tasks.Tasks().begin(), tasks.Tasks().end(),
+        [](const auto& task) { return task.traderId != "story"; }) == 1027,"regular and PvE trader tasks load");
+    for (const auto mode : {"regular", "pve"}) {
+        Require(std::count_if(tasks.Tasks().begin(), tasks.Tasks().end(), [&](const auto& task) {
+            return task.mode == mode && task.traderId == "story";
+        }) == 10, "ten story chapters load per reference mode");
+        const auto* tour = tasks.Task(mode, "story-tour");
+        const auto* falling = tasks.Task(mode, "story-falling-skies");
+        Require(tour && tour->objectives.size() == 43, "Tour objectives load");
+        Require(falling && falling->prerequisites == std::vector<std::string>{"story-tour"},
+            "story chapter chain loads");
+    }
     Require(tasks.StructureMode(noven::data::GameMode::Seasonal)=="regular","Seasonal uses regular task structure");
     noven::data::ItemCatalog items;Require(items.Load(assets/"data"/"items_catalog.tsv",error),"item catalog loads");
     noven::data::TaskBrowser browser(tasks,items);

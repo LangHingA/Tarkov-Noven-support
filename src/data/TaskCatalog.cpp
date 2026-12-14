@@ -96,6 +96,12 @@ bool TaskCatalog::Load(const std::filesystem::path& directory,std::wstring& erro
             task->rewards.push_back({f[2],f[3],Number(f[4])});});
         if(!std::any_of(next.tasks_.begin(),next.tasks_.end(),[](const auto& task){return task.mode=="regular";}))throw std::runtime_error("empty");
         std::sort(next.tasks_.begin(),next.tasks_.end(),[](const auto& a,const auto& b){return std::tie(a.mode,a.traderId,a.id)<std::tie(b.mode,b.traderId,b.id);});
+        if (std::filesystem::exists(directory / "story")) {
+            TaskCatalog story;
+            if (!story.Load(directory / "story", error)) throw std::runtime_error("story catalog");
+            next.traders_.insert(next.traders_.end(), story.traders_.begin(), story.traders_.end());
+            next.tasks_.insert(next.tasks_.end(), story.tasks_.begin(), story.tasks_.end());
+        }
         *this=std::move(next);return true;
     } catch(const std::exception& exception) {
         const std::string reason=exception.what();

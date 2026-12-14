@@ -86,3 +86,15 @@ Retain the full MIT notice for repository-sourced material. Repository licensing
 ## Rights and evidence / 权利与证据
 
 Escape from Tarkov 游戏内容、名称及商标的相关权利归 Battlestate Games 及各自权利人；本项目不因署名而获得背书或额外授权。记录来源不等于取得再分发许可。详细官方证据、核对日期、已知缺口及集成要求见 [docs/MAP_ATTRIBUTION.md](docs/MAP_ATTRIBUTION.md)。随资源保留 [Interchange SOURCE.md](assets/maps/interchange/SOURCE.md)、[icons SOURCE.md](assets/maps/icons/SOURCE.md)、清单及第三方许可原文。
+
+
+## 剧情主线参考数据 / Story reference data
+
+剧情章节与英文目标来自 tarkov.dev 的社区快照，由 Tarkov Task Map 提供。
+来源页面 https://tarkovtaskmap.github.io/tasks/story/ 将任务数据标注为 CC BY-NC-SA 4.0。
+原始数据快照 https://raw.githubusercontent.com/tarkovtaskmap/tarkovtaskmap.github.io/main/data-snapshot.js ，日期 2026-12-06。
+保留原作者及上游来源，非商业使用，改编数据按相同许可共享。
+许可全文 https://creativecommons.org/licenses/by-nc-sa/4.0/ 。
+
+修改包括提取剧情数据、转换离线 TSV、添加 Noven 中文章节参考译名，以及明确可选目标。
+英文目标原文保留，PvE 暂沿用相同参考。来源记录和生成方式见 tools/story_generator/README.md。

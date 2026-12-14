@@ -1,0 +1,21 @@
+mode	id	traderId	nameZh	nameEn	locationZh	locationEn	minLevel	experience	faction	kappaRequired	lightkeeperRequired
+regular	story-tour	story	初来乍到	Tour			0	0	Any	0	0
+regular	story-falling-skies	story	天降之灾	Falling Skies			0	0	Any	0	0
+regular	story-batya	story	老爹	Batya			0	0	Any	0	0
+regular	story-the-unheard	story	闻所未闻	The Unheard			0	0	Any	0	0
+regular	story-blue-fire	story	蓝色火焰	Blue Fire			0	0	Any	0	0
+regular	story-they-are-already-here	story	他们已经来了	They Are Already Here			0	0	Any	0	0
+regular	story-accidental-witness	story	意外目击者	Accidental Witness			0	0	Any	0	0
+regular	story-the-labyrinth	story	迷宫	The Labyrinth			0	0	Any	0	0
+regular	story-the-ticket	story	船票	The Ticket			0	0	Any	0	0
+regular	story-boreas	story	北风	Boreas			0	0	Any	0	0
+pve	story-tour	story	初来乍到	Tour			0	0	Any	0	0
+pve	story-falling-skies	story	天降之灾	Falling Skies			0	0	Any	0	0
+pve	story-batya	story	老爹	Batya			0	0	Any	0	0
+pve	story-the-unheard	story	闻所未闻	The Unheard			0	0	Any	0	0
+pve	story-blue-fire	story	蓝色火焰	Blue Fire			0	0	Any	0	0
+pve	story-they-are-already-here	story	他们已经来了	They Are Already Here			0	0	Any	0	0
+pve	story-accidental-witness	story	意外目击者	Accidental Witness			0	0	Any	0	0
+pve	story-the-labyrinth	story	迷宫	The Labyrinth			0	0	Any	0	0
+pve	story-the-ticket	story	船票	The Ticket			0	0	Any	0	0
+pve	story-boreas	story	北风	Boreas			0	0	Any	0	0

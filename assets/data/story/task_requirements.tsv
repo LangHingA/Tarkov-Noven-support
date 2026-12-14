@@ -1,0 +1,5 @@
+mode	taskId	requiredTaskId
+regular	story-falling-skies	story-tour
+regular	story-the-ticket	story-falling-skies
+pve	story-falling-skies	story-tour
+pve	story-the-ticket	story-falling-skies
