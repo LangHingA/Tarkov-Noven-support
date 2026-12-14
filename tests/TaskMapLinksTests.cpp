@@ -1,4 +1,5 @@
 #include "ui/TasksPage.h"
+#include "data/TaskProgress.h"
 #include <windows.h>
 #include <cstdlib>
 #include <fstream>
@@ -144,6 +145,14 @@ int main(int argc,char** argv){
     beforeInitialize.Initialize(assets/"data",items);beforeInitialize.Prepare(1600,1200,theme);
     Require(beforeInitialize.Mode()==data::GameMode::Pve&&!beforeInitialize.SelectedTask().empty(),"mode can be supplied before Initialize");
     links.Bind(empty);Require(links.Targets(task,objective).empty()&&!links.Metadata("point1"),"rebind clears owned links and metadata");
+    data::TaskProgress progress,reloaded;
+    const auto file=dir/"progress.tsv";
+    const data::TaskProgress::Key regular{"regular",task},pveKey{"pve",task};
+    using State=data::TaskProgress::State;
+    Require(progress.Load(file)&&progress.Set(regular,State::Tracked)&&progress.Set(pveKey,State::Completed)
+        &&reloaded.Load(file)&&reloaded.Get(regular)==State::Tracked&&reloaded.Get(pveKey)==State::Completed,"independent persistent task modes");
+    Require(reloaded.Set(regular,State::Completed)&&reloaded.Set(pveKey,State::None)&&progress.Load(file)
+        &&progress.Get(regular)==State::Completed&&progress.Get(pveKey)==State::None,"complete and undo survive reload");
     std::filesystem::remove_all(dir);
     std::cout<<"TaskMapLinksTests PASS\n";
 }
