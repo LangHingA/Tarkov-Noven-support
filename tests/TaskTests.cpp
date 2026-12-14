@@ -28,6 +28,12 @@ int main(int argc,char** argv){
     const auto ordered=browser.Query("",noven::data::GameMode::Pvp,"en-US");
     Require(!ordered.empty()&&ordered.front().trader->id=="54cb50c76803fa8b248b4571",
         "Prapor is first in requested trader order");
+    const auto storyChinese = browser.Query("轮机舱顶部受损的门",noven::data::GameMode::Pvp,"zh-CN");
+    Require(storyChinese.size()==1 && storyChinese.front().source->id=="story-boreas",
+        "Chinese story objective search resolves to the right chapter");
+    const auto storyEnglish = browser.Query("damaged door on the roof of the engine room",noven::data::GameMode::Pvp,"en-US");
+    Require(storyEnglish.size()==1 && storyEnglish.front().source->id==storyChinese.front().source->id,
+        "English story search preserves the same chapter identity");
     const auto english=browser.Query("Debut",noven::data::GameMode::Pvp,"en-US");
     Require(!english.empty()&&english.front().source->id=="5936d90786f7742b1420ba5b","English task search returns stable ID");
     const auto chinese=browser.Query("首秀",noven::data::GameMode::Pvp,"zh-CN");

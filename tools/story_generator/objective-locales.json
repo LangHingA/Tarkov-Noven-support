@@ -1,0 +1,1776 @@
+{
+  "checkedDate": "2026-12-14",
+  "wording": "Noven Chinese objective wording, terminology checked against the linked Chinese Wiki; source English and stable IDs retained",
+  "chapters": {
+    "tour": {
+      "source": "https://www.eftarkov.com/storyline/68cbd33676fe74b1e80bfd91",
+      "objectives": {
+        "6895bc04162304804bdc056e": {
+          "en": "Escape Ground Zero",
+          "zh": "从中心区撤离"
+        },
+        "6895c24ec097ed522295a05d": {
+          "en": "Hand over the cash to Therapist",
+          "zh": "向 Therapist 上交 250,000 卢布"
+        },
+        "68c81d6e82b7593afaa638e0": {
+          "en": "Talk to Therapist",
+          "zh": "与 Therapist 交谈"
+        },
+        "68ccffb395ec3bc6eddfc3e3": {
+          "en": "Collect the required amount in RUB",
+          "zh": "筹集所需数额的卢布"
+        },
+        "68c15e129c0090b717977bd4": {
+          "en": "Talk to Ragman",
+          "zh": "与 Ragman 交谈"
+        },
+        "69bd6bcb78ea678bd3d84907": {
+          "en": "Survive and extract from Interchange or visit Interchange 3 times",
+          "zh": "从立交桥幸存撤离，或进入立交桥 3 次"
+        },
+        "68cc123af7f4373ce2365213": {
+          "en": "Tell Ragman what you found during the recon",
+          "zh": "向 Ragman 汇报侦察发现"
+        },
+        "69bd75c3338353fb98d95b78": {
+          "en": "Visit Interchange",
+          "zh": "前往立交桥"
+        },
+        "6895c4a6b9a96237b73e15a1": {
+          "en": "Hand over any Building materials items to Skier",
+          "zh": "向 Skier 上交 5 件战局中找到的建筑材料"
+        },
+        "69bd7ff06c31a244742b1775": {
+          "en": "Survive and extract from Customs or visit Customs 3 times",
+          "zh": "从海关幸存撤离，或进入海关 3 次"
+        },
+        "68cd000e66cfbf075021bbb4": {
+          "en": "Find any item in raid from the Building materials category",
+          "zh": "在战局中找到任意建筑材料"
+        },
+        "69bd80ade532cba53e0ae707": {
+          "en": "Visit Customs",
+          "zh": "前往海关"
+        },
+        "68c2c0907a45d1fc06b150a2": {
+          "en": "Talk to Skier",
+          "zh": "与 Skier 交谈"
+        },
+        "6895daa6f935f3dbe1de0a9d": {
+          "en": "Hand over any weapon to Mechanic",
+          "zh": "向 Mechanic 上交 2 把战局中找到的武器"
+        },
+        "68c41dde2ddd4581cfc7531c": {
+          "en": "Talk to Mechanic",
+          "zh": "与 Mechanic 交谈"
+        },
+        "68cd03317ad9451d1d306448": {
+          "en": "Find any weapon in raid",
+          "zh": "在战局中找到任意武器"
+        },
+        "69bd8255791d79ab057be056": {
+          "en": "Survive and extract from Factory or visit Factory 3 times",
+          "zh": "从工厂幸存撤离，或进入工厂 3 次"
+        },
+        "69bd8290da9b3f505b1baac9": {
+          "en": "Visit Factory",
+          "zh": "前往工厂"
+        },
+        "68c42742aba9a345346af424": {
+          "en": "Eliminate any target on Woods",
+          "zh": "在森林击杀任意目标 3 名"
+        },
+        "69bd84e421fa07eadaa652b5": {
+          "en": "Visit Woods",
+          "zh": "前往森林"
+        },
+        "69bd84d0e08ef0a8d3a85950": {
+          "en": "Survive and extract from Woods or visit Woods 3 times",
+          "zh": "从森林幸存撤离，或进入森林 3 次"
+        },
+        "68c427c12529fc8fe8d2ded6": {
+          "en": "Talk to Skier",
+          "zh": "与 Skier 交谈"
+        },
+        "68c6a5ed545269faf1c4b157": {
+          "en": "Locate the entrance to the port Terminal",
+          "zh": "找到港口终点站入口"
+        },
+        "68dd032d41e6616f5303a146": {
+          "en": "Find a way to contact the soldiers at the Terminal",
+          "zh": "设法联系终点站的士兵"
+        },
+        "68de73eb5084448b61a168df": {
+          "en": "Use the intercom to contact the port garrison",
+          "zh": "通过对讲机联系港口守军"
+        },
+        "6903530e3e35f80b678161fc": {
+          "en": "Learn how to escape Tarkov",
+          "zh": "了解如何逃离塔科夫"
+        },
+        "6895d2d18f186d19d54d102c": {
+          "en": "Hand over the cash to Mechanic",
+          "zh": "向 Mechanic 上交 8,000 美元"
+        },
+        "68cd005720baf6092be731c8": {
+          "en": "Collect the required amount in USD",
+          "zh": "筹集所需数额的美元"
+        },
+        "6896020e3af3adc94b263d60": {
+          "en": "Hand over the item to Prapor: PMC dogtag",
+          "zh": "向 Prapor 上交 PMC 狗牌 5 个"
+        },
+        "68cd008705dec39938e316d1": {
+          "en": "Find the item in raid: PMC dogtag",
+          "zh": "在战局中找到 PMC 狗牌"
+        },
+        "69bd8757c588aa8f204f8ef8": {
+          "en": "Survive and extract from Shoreline or visit Shoreline 3 times",
+          "zh": "从海岸线幸存撤离，或进入海岸线 3 次"
+        },
+        "69bd87733dc0daa202d06cb9": {
+          "en": "Visit Shoreline",
+          "zh": "前往海岸线"
+        },
+        "68c6aa4040bb6d7ff66c0abb": {
+          "en": "Locate the escape path through the drainage system in The Lab",
+          "zh": "找到实验室排水系统的撤离路线"
+        },
+        "68c6aa43498b4da977128b3c": {
+          "en": "Search the server room in The Lab",
+          "zh": "搜查实验室服务器机房"
+        },
+        "68c6aa469b0217ce22d6fb0b": {
+          "en": "Search the top management offices in The Lab",
+          "zh": "搜查实验室高层管理人员办公室"
+        },
+        "68c6aaba5deca7d908404c63": {
+          "en": "Obtain a keycard or access codes to enter the facility",
+          "zh": "取得进入设施所需的钥匙卡或访问代码"
+        },
+        "68c6afd2e48214ee402ccc2a": {
+          "en": "Access the secret TerraGroup facility",
+          "zh": "进入 TerraGroup 秘密设施"
+        },
+        "68c7e86ff945792cfd97edfe": {
+          "en": "Locate the entrance to the facility on Streets of Tarkov",
+          "zh": "找到塔科夫街区的设施入口"
+        },
+        "68c7e87321acda56046a7f4f": {
+          "en": "Locate the entrance to the facility on Factory",
+          "zh": "找到工厂的设施入口"
+        },
+        "68c6a8ea578cb34230742497": {
+          "en": "Ensure access to Streets of Tarkov",
+          "zh": "解锁塔科夫街区的进入权限"
+        },
+        "68c6a969f7d6765264b9c44f": {
+          "en": "Ensure access to Lighthouse",
+          "zh": "解锁灯塔的进入权限"
+        },
+        "68c6a97215db207712d81624": {
+          "en": "Ensure access to Reserve",
+          "zh": "解锁储备站的进入权限"
+        },
+        "68c6b0a3cb1c5c519963e7af": {
+          "en": "Ensure access to The Lab",
+          "zh": "解锁实验室的进入权限"
+        }
+      }
+    },
+    "falling-skies": {
+      "source": "https://www.eftarkov.com/storyline/68cbcdc4c964ab83cc0c928e",
+      "objectives": {
+        "68b83ecbe7204965a7265865": {
+          "en": "Learn details about the SUV from Therapist",
+          "zh": "向 Therapist 打听越野车的详情"
+        },
+        "68c01c6c954650cf2b48bbea": {
+          "en": "Ask the traders about the fallen plane",
+          "zh": "向商人打听坠机事件"
+        },
+        "678f6eae2ed26c2110cb9909": {
+          "en": "Retrieve the flash drive from one of the G-Wagon SUVs",
+          "zh": "从一辆 G 型越野车中取回 U 盘"
+        },
+        "678f6edd6b76b693d0f62654": {
+          "en": "Locate the right G-Wagon SUV",
+          "zh": "找到指定的 G 型越野车"
+        },
+        "678f6ec00199b227bbf61473": {
+          "en": "Hand over the flash drive to Prapor",
+          "zh": "向 Prapor 上交 U 盘"
+        },
+        "68b5758c09b1506a5cd4e3a3": {
+          "en": "Collect the required amount in USD",
+          "zh": "筹集所需数额的美元"
+        },
+        "678fa1b62f3482f90842ff2f": {
+          "en": "Hand over the cash to Therapist",
+          "zh": "向 Therapist 上交 2,000 美元"
+        },
+        "68f3e4d558b556716299f8de": {
+          "en": "Reach Loyalty Level 2 with Prapor",
+          "zh": "将 Prapor 忠诚度提升至 2 级"
+        },
+        "68f3e55328d1ce80fa65af1e": {
+          "en": "Ask Prapor about the fallen plane",
+          "zh": "向 Prapor 打听坠机事件"
+        },
+        "68bdb2dca55fc9decb4551a2": {
+          "en": "Wait for information from Prapor",
+          "zh": "等待 Prapor 提供情报"
+        },
+        "678fa00a09dd512f7d493bd0": {
+          "en": "Retrieve the plane's flight recorder",
+          "zh": "取回飞机的飞行记录仪"
+        },
+        "678fa01c06932e11d6741b80": {
+          "en": "Leave the flight recorder in the specified spot",
+          "zh": "将飞行记录仪放在指定位置"
+        },
+        "68d5be85d12284307b081760": {
+          "en": "Visit Prapor",
+          "zh": "拜访 Prapor"
+        },
+        "68b95c8cf26f696276119422": {
+          "en": "Find the item in raid: Toolset",
+          "zh": "在战局中找到一套工具"
+        },
+        "678fa38cc5377951addd369f": {
+          "en": "Hand over the item to Prapor: Toolset",
+          "zh": "向 Prapor 上交战局中找到的工具 2 套"
+        },
+        "68b95cad7b5e2749d0f9bd46": {
+          "en": "Find the item in raid: Printed circuit board",
+          "zh": "在战局中找到印刷电路板"
+        },
+        "678fa3a6a65842dba9d420f8": {
+          "en": "Hand over the item to Prapor: Printed circuit board",
+          "zh": "向 Prapor 上交战局中找到的印刷电路板 5 块"
+        },
+        "68b95cca591ec8a847687a27": {
+          "en": "Find the item in raid: Rechargeable battery",
+          "zh": "在战局中找到充电电池"
+        },
+        "678fa3bd675748f2b6d98c7e": {
+          "en": "Hand over the item to Prapor: Rechargeable battery",
+          "zh": "向 Prapor 上交战局中找到的充电电池 3 个"
+        },
+        "68bdb3b00deb8afba70216bf": {
+          "en": "Wait for the information from Prapor",
+          "zh": "等待 Prapor 提供情报"
+        },
+        "68fd39472a6fa09d4555bdc8": {
+          "en": "Find the pilots' transcript",
+          "zh": "找到飞行员的通话记录"
+        },
+        "679cde2cf433587bbd608420": {
+          "en": "Find Elektronik's secure flash drive",
+          "zh": "找到 Elektronik 的加密 U 盘"
+        },
+        "679cde277d312130eefb88e7": {
+          "en": "Hand over Elektronik's secure flash drive to Prapor",
+          "zh": "向 Prapor 上交 Elektronik 的加密 U 盘"
+        },
+        "69017129b491f9fe2c6d2d8f": {
+          "en": "Hand over the flight crew's transcript to Prapor",
+          "zh": "向 Prapor 上交机组人员的通话记录"
+        },
+        "68cc07e96a6359b02109da1a": {
+          "en": "Wait for the information from Prapor",
+          "zh": "等待 Prapor 提供情报"
+        },
+        "679cdee4ce3a208fee0ad65a": {
+          "en": "Retrieve the armored case",
+          "zh": "取回加固手提箱"
+        },
+        "679cdee4ce3a208fee0ad65b": {
+          "en": "Hand over the armored case to Prapor",
+          "zh": "向 Prapor 上交加固手提箱"
+        },
+        "68fbbc8ea9ece72415bf5223": {
+          "en": "Find any additional clues",
+          "zh": "寻找其他线索"
+        },
+        "690177dcaaed5ef80cdcd1ef": {
+          "en": "Keep the armored case for yourself",
+          "zh": "将加固手提箱留给自己"
+        }
+      }
+    },
+    "batya": {
+      "source": "https://www.eftarkov.com/storyline/68da36cf7cff54fc6109874a",
+      "objectives": {
+        "68dea804e88b45b0ecefa10d": {
+          "en": "Locate the traces of the BEAR special squad",
+          "zh": "寻找 BEAR 特种小队的踪迹"
+        },
+        "68cad2c2abcd16d97906a2d2": {
+          "en": "Locate and obtain the Bogatyr squad patch",
+          "zh": "找到并获取 Bogatyr 小队臂章"
+        },
+        "68cad2d7ab591bad52125950": {
+          "en": "Locate and obtain a dogtag of one of the Bogatyrs",
+          "zh": "找到并获取一名 Bogatyr 队员的狗牌"
+        },
+        "68cad2ddd5ccb3a7be444363": {
+          "en": "Locate and obtain a personal item of one of the Bogatyrs",
+          "zh": "找到并获取一名 Bogatyr 队员的私人物品"
+        },
+        "68cad2e086e6f96ff175b95d": {
+          "en": "Locate and obtain a keepsake of one of the Bogatyrs",
+          "zh": "找到并获取一名 Bogatyr 队员的纪念物"
+        },
+        "68cad2e142b4aa16844f4544": {
+          "en": "Locate and obtain the squad commander's recorder",
+          "zh": "找到并获取小队指挥官的录音机"
+        },
+        "690e753e2abdafe866160a6a": {
+          "en": "Gather all the found items related to the squad",
+          "zh": "收集找到的所有小队相关物品"
+        },
+        "68d97067104f263eefaff823": {
+          "en": "Learn more about the Bogatyr squad from the traders",
+          "zh": "向商人打听 Bogatyr 小队"
+        },
+        "68cd423a99a8769285aa4a30": {
+          "en": "Locate the Gnezdo outpost",
+          "zh": "找到 “鸟巢” 前哨站"
+        },
+        "6915bb41efc107ce960110de": {
+          "en": "Figure out what happened to the Bogatyr squad",
+          "zh": "查明 Bogatyr 小队的遭遇"
+        },
+        "6915bb41efc107ce960110e3": {
+          "en": "Figure out where the Bogatyr squad got ambushed",
+          "zh": "查明 Bogatyr 小队遭伏击的位置"
+        },
+        "6915bb41efc107ce960110e5": {
+          "en": "Search the Gnezdo outpost",
+          "zh": "搜查 “鸟巢” 前哨站"
+        },
+        "6915bb52dff93d50490eaf58": {
+          "en": "Learn more about the Bogatyr squad's activities",
+          "zh": "了解 Bogatyr 小队的行动"
+        },
+        "6915bb52dff93d50490eaf5b": {
+          "en": "Learn more about the Bogatyr squad's members",
+          "zh": "了解 Bogatyr 小队的成员"
+        },
+        "68cd71414bff4d23910fa1f7": {
+          "en": "Locate the ambush spot",
+          "zh": "找到伏击地点"
+        },
+        "68dbcd420aca9f0b68a4141a": {
+          "en": "Inspect Moreman's body",
+          "zh": "检查 Moreman 的遗体"
+        },
+        "68dbcd695ac7893559edefe7": {
+          "en": "Obtain more information about the Bogatyr squad",
+          "zh": "获取更多 Bogatyr 小队的情报"
+        },
+        "68cd72da971ca7fba504335a": {
+          "en": "Locate and obtain Moreman's phone",
+          "zh": "找到并获取 Moreman 的手机"
+        },
+        "68f81b2cf92d7f60dac72678": {
+          "en": "Retrieve more information about the ambush from Moreman’s phone",
+          "zh": "从 Moreman 的手机中获取伏击事件的线索"
+        },
+        "68f81b48593f060a56a0e786": {
+          "en": "Study the data from Moreman's phone",
+          "zh": "研究 Moreman 手机上的数据"
+        },
+        "68cd75b551a1ee3476a9605c": {
+          "en": "Upgrade the Intelligence Center to Level 3 in the Hideout",
+          "zh": "将藏身处情报中心升至 3 级"
+        },
+        "68cd75f985759834cdb8077e": {
+          "en": "Locate the Ryabina outpost",
+          "zh": "找到 “花楸树” 前哨站"
+        },
+        "68dbe472fc1cbb19989a792e": {
+          "en": "Find more information about the Bogatyr squad",
+          "zh": "寻找更多 Bogatyr 小队的情报"
+        },
+        "68cd76423e506353c08a0b71": {
+          "en": "Locate the Carousel outpost",
+          "zh": "找到 “旋转木马” 前哨站"
+        },
+        "68f9eed31dbc7a9f81001a43": {
+          "en": "Learn more about Voevoda",
+          "zh": "了解 Voevoda 的情况"
+        },
+        "68f9eed31dbc7a9f81001a49": {
+          "en": "Find the Bogatyr squad's personal notes",
+          "zh": "找到 Bogatyr 小队的个人笔记"
+        },
+        "68f9ef8a1dbc7a9f81001a92": {
+          "en": "Learn more about Taran",
+          "zh": "了解 Taran 的情况"
+        },
+        "68f9ef8a1dbc7a9f81001a94": {
+          "en": "Learn more about Strelets",
+          "zh": "了解 Strelets 的情况"
+        },
+        "68f9ef8a1dbc7a9f81001a98": {
+          "en": "Find Voevoda's personal belongings",
+          "zh": "找到 Voevoda 的私人物品"
+        },
+        "68d52f63e94e3689328fc3b0": {
+          "en": "Contact the Bogatyr squad",
+          "zh": "联系 Bogatyr 小队"
+        },
+        "692468924fa2da123ec3f441": {
+          "en": "Hand over the Bogatyr squad patch to Lightkeeper",
+          "zh": "向 Lightkeeper 上交 Bogatyr 小队臂章"
+        },
+        "692468bd1b012d5d716fd1f7": {
+          "en": "Hand over Moreman's dogtag to Lightkeeper",
+          "zh": "向 Lightkeeper 上交 Moreman 的狗牌"
+        },
+        "692468bfc4613b982af2d8de": {
+          "en": "Hand over Strelets' amulet to Lightkeeper",
+          "zh": "向 Lightkeeper 上交 Strelets 的护身符"
+        },
+        "692468c0d971a358ede70ad8": {
+          "en": "Hand over Taran's postcard to Lightkeeper",
+          "zh": "向 Lightkeeper 上交 Taran 的明信片"
+        },
+        "692468c2fd540f50d7e5558a": {
+          "en": "Hand over Voevoda's audio recorder to Lightkeeper",
+          "zh": "向 Lightkeeper 上交 Voevoda 的录音机"
+        },
+        "69245fe39a65440680728ddb": {
+          "en": "Bring all the Bogatyr squad's items to Lightkeeper",
+          "zh": "将所有 Bogatyr 小队物品带给 Lightkeeper"
+        },
+        "692eb9b4ad4cf9794040bc68": {
+          "en": "Gain access to Lightkeeper",
+          "zh": "取得与 Lightkeeper 会面的权限"
+        },
+        "68fab1c73754850d130f5c64": {
+          "en": "Stay on good terms with Lightkeeper",
+          "zh": "与 Lightkeeper 保持良好关系"
+        },
+        "68fad1e0f087f82f93824b35": {
+          "en": "Wait for Voevoda to reach out",
+          "zh": "等待 Voevoda 联络"
+        },
+        "68d9bad30abd4969c2005181": {
+          "en": "Reach the Strength skill level 15",
+          "zh": "将力量技能提升至 15 级"
+        },
+        "68d9baf8d2d4717fd0369c4b": {
+          "en": "Reach the Stress Resistance skill level 10",
+          "zh": "将抗压技能提升至 10 级"
+        },
+        "68d9bb18684533741de6f4a8": {
+          "en": "Reach the Light Machine Guns skill level 5",
+          "zh": "将轻机枪技能提升至 5 级"
+        },
+        "68d9bb3da9b281416f1d9607": {
+          "en": "Reach the Assault Rifles skill level 10",
+          "zh": "将突击步枪技能提升至 10 级"
+        },
+        "68d9bb9ad5c5839176775f2a": {
+          "en": "Eliminate PMC operatives without dying",
+          "zh": "一命连续击杀 PMC 4 名"
+        },
+        "68d9bbce89faeea65cedb507": {
+          "en": "Eliminate any target without dying",
+          "zh": "一命连续击杀任意目标 15 名"
+        },
+        "68d9c053a87814d2dc35da82": {
+          "en": "Contact Voevoda",
+          "zh": "联系 Voevoda"
+        },
+        "68dbece16a1143e91934617f": {
+          "en": "Locate the traces of the traitors",
+          "zh": "寻找叛徒的踪迹"
+        },
+        "68dbed24038b894e38a30aa1": {
+          "en": "Investigate the BEAR camp east of the Ultra mall on Interchange",
+          "zh": "调查立交桥 ULTRA 商场东侧的 BEAR 营地"
+        },
+        "68dbed28d01c49f4ed397cea": {
+          "en": "Investigate the BEAR camp on Lighthouse",
+          "zh": "调查灯塔的 BEAR 营地"
+        },
+        "68dbed2b5268b9d311f2d2d2": {
+          "en": "Investigate the command bunker on Reserve",
+          "zh": "调查储备站指挥掩体"
+        },
+        "68dbff1b2281dcf3bf2ea214": {
+          "en": "Interrogate Prapor",
+          "zh": "盘问 Prapor"
+        },
+        "68dbfc3fa283629c9270d9be": {
+          "en": "Figure out how the cultists are connected to the General",
+          "zh": "查明邪教徒与将军的关系"
+        },
+        "68fac653495c7aedaef6cd69": {
+          "en": "Investigate the cultist circle on Shoreline",
+          "zh": "调查海岸线的邪教仪式圈"
+        },
+        "68dc05109075f2e13953ebec": {
+          "en": "Investigate the cultist circle on Woods",
+          "zh": "调查森林的邪教仪式圈"
+        },
+        "68dc0513d9f293e66c05c459": {
+          "en": "Investigate the cultist circle on Reserve",
+          "zh": "调查储备站的邪教仪式圈"
+        },
+        "690f8a20c616b5a85666d054": {
+          "en": "Investigate the cultist circle on Customs",
+          "zh": "调查海关的邪教仪式圈"
+        },
+        "68faaab4615a04b8ee0be802": {
+          "en": "Talk to Lightkeeper",
+          "zh": "与 Lightkeeper 交谈"
+        },
+        "69125acb48ae3fe668fd2910": {
+          "en": "Wait for Lightkeeper to prepare the documents on The Unheard",
+          "zh": "等待 Lightkeeper 准备有关无名者的文件"
+        },
+        "68facc4bd5527594cfda2849": {
+          "en": "Read the agent network deployment report",
+          "zh": "阅读特工网络部署报告"
+        }
+      }
+    },
+    "the-unheard": {
+      "source": "https://www.eftarkov.com/storyline/6900927ab7d28358f80b9421",
+      "objectives": {
+        "68ec51edb0e734a60d7544bd": {
+          "en": "Learn more about The Unheard",
+          "zh": "了解无名者的情况"
+        },
+        "68ec5551096cabc6d676bd9c": {
+          "en": "Learn more about The Unheard",
+          "zh": "了解无名者的情况"
+        },
+        "690095af2ee6b9e3fb09b38d": {
+          "en": "Learn more about The Unheard",
+          "zh": "了解无名者的情况"
+        },
+        "68ec56e7fdf6af65ee217461": {
+          "en": "Learn more about TerraGroup's activities",
+          "zh": "了解 TerraGroup 的活动"
+        },
+        "68ec571087d1dcf9407e2439": {
+          "en": "Learn more about the \"fuel\" mentioned in the note",
+          "zh": "调查字条中提到的“燃料”"
+        },
+        "68ec579e6fee9c2b91240914": {
+          "en": "Find more information about the special catalyst shipment",
+          "zh": "寻找有关特殊催化剂运输的更多情报"
+        },
+        "67e560b517db48126aa3489b": {
+          "en": "Locate Rzhevsky's service vehicle",
+          "zh": "找到 勒热夫斯基 的公务车辆"
+        },
+        "690963f5722bb1c0bb8747ec": {
+          "en": "Obtain Rzhevsky's personal belongings",
+          "zh": "取得 勒热夫斯基 的私人物品"
+        },
+        "68ec65d9ea92f36f080dca1f": {
+          "en": "Retrieve the data from the hard drive in Rzhevsky's car",
+          "zh": "从 勒热夫斯基 车内的硬盘中提取数据"
+        },
+        "68ec65ba33a343f819b00bb5": {
+          "en": "Read the transcript of Rzhevsky's conversation",
+          "zh": "阅读 勒热夫斯基 的谈话记录"
+        },
+        "68ec65ef83e462b8d58bd965": {
+          "en": "Take the hard drive from Rzhevsky's car",
+          "zh": "取走 勒热夫斯基 车内的硬盘"
+        },
+        "68ec664b7c14902b2619508d": {
+          "en": "Locate and obtain the documents on the Blue Ice fuel catalyst research",
+          "zh": "找到并获取“蓝冰”燃料催化剂研究文件"
+        },
+        "68ec665bcd1c8c1d5fa37586": {
+          "en": "Find as much information as possible about the plans of The Unheard",
+          "zh": "尽可能收集无名者计划的相关情报"
+        },
+        "68ec672d4ef38889a15a14df": {
+          "en": "Learn more about A.P.'s activities",
+          "zh": "了解 A.P. 的活动"
+        },
+        "68ec673ae7240106cfdb33ce": {
+          "en": "Learn more about A.P.'s role",
+          "zh": "了解 A.P. 扮演的角色"
+        },
+        "68ec674cb90b000b931f25c6": {
+          "en": "Search for any mention of A.P. in The Lab",
+          "zh": "在实验室寻找提及 A.P. 的线索"
+        },
+        "67e561c8975a2620b00b388f": {
+          "en": "Locate A.P.'s room in the Health Resort",
+          "zh": "找到 A.P. 在疗养院的房间"
+        },
+        "68ec687577b0c308f98a95d6": {
+          "en": "Find out which room A.P. was assigned to",
+          "zh": "查明分配给 A.P. 的房间"
+        },
+        "68ec68e1137e88d6f94cf1fa": {
+          "en": "Obtain A.P.'s personal belongings",
+          "zh": "取得 A.P. 的私人物品"
+        },
+        "68ec690864eb5ad29037c8ca": {
+          "en": "Obtain A.P.'s data storage device",
+          "zh": "取得 A.P. 的数据存储设备"
+        },
+        "68ec69606665411e26746c35": {
+          "en": "Decrypt the flash drive from A.P.'s room",
+          "zh": "解密 A.P. 房间里的 U 盘"
+        },
+        "68ec69814fb1c1a2389383ce": {
+          "en": "Take the flash drive from A.P.'s room",
+          "zh": "取走 A.P. 房间里的 U 盘"
+        },
+        "68feaf8caa7a8463b8e873a6": {
+          "en": "Ask Mechanic for help",
+          "zh": "向 Mechanic 求助"
+        },
+        "68feac1954fb4abc26e3cc22": {
+          "en": "Collect the required amount in RUB",
+          "zh": "筹集所需数额的卢布"
+        },
+        "68ec69e3234c86444b09d2f2": {
+          "en": "Hand over the cash to Mechanic",
+          "zh": "向 Mechanic 上交 5,000,000 卢布"
+        },
+        "68ec6a093473fe8fe28b8543": {
+          "en": "Hand over the A.P. flash drive to Mechanic",
+          "zh": "向 Mechanic 上交 A.P. 的 U 盘"
+        },
+        "68eef29ea45d3ca8ff926f44": {
+          "en": "Wait for the news from Elektronik",
+          "zh": "等待 Elektronik 的消息"
+        },
+        "68ef9d464d1064a1491ca10f": {
+          "en": "Integrate the tech files from A.P.'s flash drive into a TerraGroup keycard",
+          "zh": "将 A.P. 的 U 盘内的技术文件写入 TerraGroup 钥匙卡"
+        },
+        "67e562960f167ed6145e0c93": {
+          "en": "Access A.P.'s corporate apartment",
+          "zh": "进入 A.P. 的公司公寓"
+        },
+        "68efb271fd3876d3ce82595e": {
+          "en": "Investigate A.P.'s apartment",
+          "zh": "调查 A.P. 的公寓"
+        },
+        "67e56349cefdf8b088f2edc9": {
+          "en": "Access the hidden room in A.P.'s apartment",
+          "zh": "进入 A.P. 公寓的隐藏房间"
+        },
+        "68efb30da8559201e9692841": {
+          "en": "Study the TerraGroup documentation in A.P.'s office",
+          "zh": "研究 A.P. 办公室内的 TerraGroup 文件"
+        },
+        "68efb3141b50f578fd8ce68e": {
+          "en": "Study the role of the Blue Ice catalyst in The Unheard's protocol",
+          "zh": "研究“蓝冰”催化剂在无名者协议中的作用"
+        },
+        "68efb34a34386cb7350e552a": {
+          "en": "Learn more about The Unheard's protocol",
+          "zh": "了解无名者的协议"
+        },
+        "68efb3512b07b367450de5fc": {
+          "en": "Figure out how The Unheard are connected to Tarkov",
+          "zh": "查明无名者与塔科夫的联系"
+        }
+      }
+    },
+    "blue-fire": {
+      "source": "https://www.eftarkov.com/storyline/68e784b7fa3f1fa3770094ba",
+      "objectives": {
+        "68e79075869625375c90c382": {
+          "en": "Talk to Mechanic about the EMP blast",
+          "zh": "与 Mechanic 讨论电磁脉冲爆炸"
+        },
+        "68e7909afdbe5686163f0808": {
+          "en": "Gain access to Mechanic",
+          "zh": "取得与 Mechanic 会面的权限"
+        },
+        "67dbffc1b68b82b75762d7f9": {
+          "en": "Locate and obtain the device fragment",
+          "zh": "找到并取得装置碎片"
+        },
+        "67dbffd3805e26244091af8e": {
+          "en": "Hand over the device fragment to Mechanic",
+          "zh": "向 Mechanic 上交装置碎片"
+        },
+        "67dc0086b21e6bd940578ced": {
+          "en": "Plant the hacking device in the server room in The Lab",
+          "zh": "在实验室服务器机房放置入侵设备"
+        },
+        "67dc00dfbb13159031c752a6": {
+          "en": "Hand over the fragment of Item 1156 to Mechanic",
+          "zh": "向 Mechanic 上交 #1156 项目的碎片"
+        },
+        "690014682dda730f8911daf0": {
+          "en": "Keep the fragment of Item 1156 for yourself",
+          "zh": "将 #1156 项目的碎片留给自己"
+        },
+        "68e8d7b563fa6ade0f6327e5": {
+          "en": "Find a lead on Item 1156",
+          "zh": "寻找有关 #1156 项目的线索"
+        },
+        "68e8d86c4164b921197ef0af": {
+          "en": "Investigate the Rus Post office",
+          "zh": "调查俄罗斯邮政办公室"
+        },
+        "68e8d8c79a957773413b115f": {
+          "en": "Locate the Rus Post car",
+          "zh": "找到俄罗斯邮政车辆"
+        },
+        "68e8da01fdb6719b81d22ab9": {
+          "en": "Obtain the blueprint for Item 1156",
+          "zh": "取得 #1156 项目的设计图"
+        }
+      }
+    },
+    "they-are-already-here": {
+      "source": "https://www.eftarkov.com/storyline/6903d779fdfc4078740a4bd0",
+      "objectives": {
+        "68bc19ad0be47ffe301db8a0": {
+          "en": "Locate a place connected to the Eye of the World",
+          "zh": "找到与“世界之眼”有关的地点"
+        },
+        "68e2f12bed4961f3b619381d": {
+          "en": "Learn more about the cultists' victim from the torture room",
+          "zh": "调查刑讯室中邪教受害者的情况"
+        },
+        "68bc344f639c10be50558d6a": {
+          "en": "Locate the cult victim's apartment",
+          "zh": "找到邪教受害者的公寓"
+        },
+        "68bc4228fb3735a6fc5897dc": {
+          "en": "Obtain the key to the apartment",
+          "zh": "取得公寓钥匙"
+        },
+        "68e2f412da3da7800550bcca": {
+          "en": "Obtain and read the book that the cultists planted with Igor",
+          "zh": "取得并阅读邪教徒留给 Igor 的书"
+        },
+        "68e2f41bf02c52291042a3aa": {
+          "en": "Investigate the victim's apartment",
+          "zh": "调查受害者的公寓"
+        },
+        "68e2f43f658e1944967717d6": {
+          "en": "Obtain the victim's first audio tape",
+          "zh": "取得受害者的第一盘录音磁带"
+        },
+        "68bc47ec6de448aac12c22e9": {
+          "en": "Ask Mechanic about the Eye of the World",
+          "zh": "向 Mechanic 打听“世界之眼”"
+        },
+        "68fe53f12b2bbb7f94334484": {
+          "en": "Gain access to Mechanic",
+          "zh": "取得与 Mechanic 会面的权限"
+        },
+        "68589307a77e480f775134e1": {
+          "en": "Locate and neutralize Cultist Priest",
+          "zh": "找到并击杀邪教祭司 1 名"
+        },
+        "68e3b6156e7f1964549c75d4": {
+          "en": "Obtain more information on the Eye of the World",
+          "zh": "获取更多有关“世界之眼”的情报"
+        },
+        "68bc4e7c6152f6fbaa4f1201": {
+          "en": "Locate the place marked with the Eye of the World on Shoreline",
+          "zh": "找到海岸线上带有“世界之眼”标记的地点"
+        },
+        "68e3bb8a6e6d760057339232": {
+          "en": "Investigate the area around the Sordi communications tower",
+          "zh": "调查 Sordi 通信塔周边"
+        },
+        "68bc5954ea85c1ca2df2c19c": {
+          "en": "Repair the Sordi tower",
+          "zh": "修复 Sordi 通信塔"
+        },
+        "68bc683e2e2cb4ecf0c534e8": {
+          "en": "Locate the place marked with the Eye of the World on Woods",
+          "zh": "找到森林中带有“世界之眼”标记的地点"
+        },
+        "68e3bbd3c0923a97a98a163c": {
+          "en": "Investigate the cultists' house marked with the Eye of the World",
+          "zh": "调查带有“世界之眼”标记的邪教房屋"
+        },
+        "68bc6bb66bdc2ed0e15d1762": {
+          "en": "Locate the place marked with the Eye of the World on Lighthouse",
+          "zh": "找到灯塔上带有“世界之眼”标记的地点"
+        },
+        "68bc6cda0fd9f69c1c860815": {
+          "en": "Locate the victim's belongings",
+          "zh": "找到受害者的遗物"
+        },
+        "68bc6cee5d6a14b608a68e4e": {
+          "en": "Learn more about the victim",
+          "zh": "进一步了解受害者"
+        },
+        "68e3cfb56d2dff9ad6b618a4": {
+          "en": "Investigate the ransacked cultist room in the chalet",
+          "zh": "调查度假木屋中被洗劫的邪教房间"
+        },
+        "68bc6e5e79239e9ac6b14897": {
+          "en": "Locate and obtain the key mentioned in the victim's note",
+          "zh": "找到并取得受害者字条中提到的钥匙"
+        },
+        "68bc6fe3131e42073d622dc1": {
+          "en": "Learn more about Station 14-4 KORD from Mechanic",
+          "zh": "向 Mechanic 打听 14-4 KORD 站"
+        },
+        "690413d50750895a590a3bbf": {
+          "en": "Restore Arshavin's keycard",
+          "zh": "修复 Arshavin 的钥匙卡"
+        },
+        "690413d50750895a590a3bc0": {
+          "en": "Locate and obtain K. Arshavin's pass",
+          "zh": "找到并取得 K. Arshavin 的通行证"
+        },
+        "68bc7db61eac78aabb22522c": {
+          "en": "Gain access to NGO Cobalt's secret facility",
+          "zh": "取得进入 NGO Cobalt秘密设施的权限"
+        },
+        "68e67b3b562f8478deb450af": {
+          "en": "Restore power at the station",
+          "zh": "恢复站点供电"
+        },
+        "68bea19153b3d0eb64d2003a": {
+          "en": "Turn on the cooling system in the server room",
+          "zh": "启动服务器机房冷却系统"
+        },
+        "68e57f11020d1274f717efaf": {
+          "en": "Install a flash drive to download the data",
+          "zh": "插入 U 盘下载数据"
+        },
+        "68bc7f690038ec4d99ec7a77": {
+          "en": "Survive and extract from Interchange",
+          "zh": "从立交桥幸存撤离"
+        },
+        "690b27c818894cbda1b19399": {
+          "en": "Bring a flash drive to install in the facility",
+          "zh": "携带一只 U 盘并将其插入设施"
+        },
+        "6914d59b1bd36f988e0d95be": {
+          "en": "Collect the flash drive from the ARRS station",
+          "zh": "从 ARRS 站取回 U 盘"
+        },
+        "691509592ce11cbec81adf13": {
+          "en": "Survive and extract from Interchange",
+          "zh": "从立交桥幸存撤离"
+        },
+        "68bc802a6df67927e13893a7": {
+          "en": "Hand over the flash drive with data to Mechanic",
+          "zh": "向 Mechanic 上交存有数据的 U 盘"
+        },
+        "6932f2bc6527b555a335e292": {
+          "en": "Collect the flash drive from the ARRS station",
+          "zh": "从 ARRS 站取回 U 盘"
+        },
+        "68e5976a0a045554d26a7d8c": {
+          "en": "Investigate ARRS Station 14-4 KORD thoroughly",
+          "zh": "彻底调查 ARRS 14-4 KORD 站"
+        },
+        "690420e9f34c0074532b1aa2": {
+          "en": "Find a way to disconnect the station from external agents",
+          "zh": "设法切断站点与外部代理的连接"
+        },
+        "690a144cb3bb1e6f6cb9b95d": {
+          "en": "Check that the station power is turned on",
+          "zh": "确认站点电源已开启"
+        },
+        "690a15748850c7c2ccc34e38": {
+          "en": "Restore the ARRS station to backup settings",
+          "zh": "将 ARRS 站恢复为备份设置"
+        },
+        "69041d636437f226275b55a0": {
+          "en": "Read the ARRS station specifications",
+          "zh": "阅读 ARRS 站的规格说明"
+        }
+      }
+    },
+    "accidental-witness": {
+      "source": "https://www.eftarkov.com/storyline/69052e18e680c2d3e3034d3a",
+      "objectives": {
+        "68f0f7d9a3fa68269236e047": {
+          "en": "Figure out where Kozlov lived",
+          "zh": "查明 科兹洛夫 的住处"
+        },
+        "68f0f88d1684e5a7eecbac40": {
+          "en": "Read the note on Kozlov's door",
+          "zh": "阅读 科兹洛夫 门上的字条"
+        },
+        "68f0ff6bb0c5f1c1e59ee772": {
+          "en": "Access Kozlov's room",
+          "zh": "进入 科兹洛夫 的房间"
+        },
+        "68f1003a16005381985a06e5": {
+          "en": "Figure out where to get Kozlov's key",
+          "zh": "查明从哪里获取 科兹洛夫 的钥匙"
+        },
+        "68f10c6d450cc4e461d7d95b": {
+          "en": "Find out what Kozlov was involved in",
+          "zh": "查明 科兹洛夫 卷入了什么事情"
+        },
+        "68f10ca30e1534718d91279f": {
+          "en": "Investigate Kozlov's room",
+          "zh": "调查 科兹洛夫 的房间"
+        },
+        "68f115c333e89b83374fe8c9": {
+          "en": "Ask the traders about Anastasia",
+          "zh": "向商人打听 阿纳斯塔西娅"
+        },
+        "68f117d2c52671056c769396": {
+          "en": "Access Skier's accomplice's apartment",
+          "zh": "进入 Skier 同伙的公寓"
+        },
+        "68f118992b0bc88a2b4f1f61": {
+          "en": "Find the key to the apartment",
+          "zh": "找到公寓钥匙"
+        },
+        "68f1191a5344aa2765f03322": {
+          "en": "Learn more about Skier's accomplice",
+          "zh": "进一步了解 Skier 的同伙"
+        },
+        "68f11ad800eefa59290cede0": {
+          "en": "Read the documents in Skier's accomplice's apartment",
+          "zh": "阅读 Skier 同伙公寓内的文件"
+        },
+        "68f11af4fdaaf4ef0473e514": {
+          "en": "Survive and extract from Streets of Tarkov",
+          "zh": "从塔科夫街区幸存撤离"
+        },
+        "6907e6e7dfe4440eca8e7c4b": {
+          "en": "Investigate the apartment",
+          "zh": "调查公寓"
+        },
+        "68f3b826eece50a3d96ebb71": {
+          "en": "Report to Skier",
+          "zh": "向 Skier 汇报"
+        },
+        "68f3c0757ce65108fed2f60d": {
+          "en": "Talk to Ragman",
+          "zh": "与 Ragman 交谈"
+        },
+        "68f3c0bd71c8131919a831b9": {
+          "en": "Locate Anastasia's apartment",
+          "zh": "找到 阿纳斯塔西娅 的公寓"
+        },
+        "68f3c0fa5c45556144c8ae24": {
+          "en": "Investigate the entrance to Anastasia's building",
+          "zh": "调查 阿纳斯塔西娅 所住楼房的入口"
+        },
+        "68f3c10b376fa4425ce02422": {
+          "en": "Learn more about Anastasia",
+          "zh": "进一步了解 阿纳斯塔西娅"
+        },
+        "68f3c1a2c82e41734e534113": {
+          "en": "Locate courier Pasha",
+          "zh": "找到快递员 帕沙"
+        },
+        "68f3c1cc71168ddd4c1889bc": {
+          "en": "Search the ambush spot",
+          "zh": "搜查伏击地点"
+        },
+        "68f3c383821de27bfba5655d": {
+          "en": "Talk to Skier",
+          "zh": "与 Skier 交谈"
+        },
+        "68f3c3b9840a2e65ebc7fee1": {
+          "en": "Locate Reshala's stash",
+          "zh": "找到 Reshala 的藏匿处"
+        },
+        "68f3c46286136e291b3decea": {
+          "en": "Obtain the key to Reshala's stash",
+          "zh": "取得 Reshala 藏匿处的钥匙"
+        },
+        "6907f9955766c2f7c917f84e": {
+          "en": "Obtain courier Pasha's belongings",
+          "zh": "取得快递员 帕沙 的遗物"
+        },
+        "68f3c4a12ae2a7bb9c6a7c8a": {
+          "en": "Obtain Reshala's work notes",
+          "zh": "取得 Reshala 的工作笔记"
+        },
+        "68f3c51a829dc8fbee1f3651": {
+          "en": "Locate and neutralize Reshala",
+          "zh": "找到并击杀 Reshala"
+        },
+        "68f3c48fd6712209faa7b385": {
+          "en": "Investigate Reshala's bunkhouse",
+          "zh": "调查 Reshala 的住所"
+        },
+        "68f3c5703dba2961fcf0fa76": {
+          "en": "Locate Kozlov's hideout",
+          "zh": "找到 科兹洛夫 的藏身处"
+        },
+        "68f3c5983d4d0d0bb462815c": {
+          "en": "Locate and obtain Kozlov's evidence",
+          "zh": "找到并取得 科兹洛夫 的证据"
+        }
+      }
+    },
+    "the-labyrinth": {
+      "source": "https://www.eftarkov.com/storyline/68e3a35002661eb2d30ce387",
+      "objectives": {
+        "68e3aa759490da153915d7bb": {
+          "en": "Ask the traders about the underground facility",
+          "zh": "向商人打听地下设施"
+        },
+        "68e3aa7c8d0dd19dc845cbcc": {
+          "en": "Ask Therapist how to access the underground facility",
+          "zh": "向 Therapist 打听如何进入地下设施"
+        },
+        "68e4cf9b9faf030025469bef": {
+          "en": "Wait for Jaeger to gather the keycards",
+          "zh": "等待 Jaeger 收集钥匙卡"
+        },
+        "694a79ac3b98590cfb8423b0": {
+          "en": "Figure out what happened to the BEAR squad",
+          "zh": "查明 BEAR 小队的遭遇"
+        },
+        "68e4dc6ce8f4a928b9c97683": {
+          "en": "Locate the entrance to the underground facility beneath the Health Resort",
+          "zh": "找到疗养院地下设施的入口"
+        },
+        "6907cf0a8bade80b86f79c5d": {
+          "en": "Access the facility",
+          "zh": "进入地下设施"
+        },
+        "68e4e3eca3ce127ce890ec2f": {
+          "en": "Locate the traces of the BEAR squad in The Labyrinth",
+          "zh": "在迷宫中寻找 BEAR 小队的踪迹"
+        },
+        "68e4e506dbb7abb1bc047018": {
+          "en": "Investigate the BEAR squad regroup spot at Item 1156",
+          "zh": "调查 #1156 项目处的 BEAR 小队集结点"
+        },
+        "68e4e5235f8c749cfca48679": {
+          "en": "Locate the squad leader",
+          "zh": "找到小队队长"
+        },
+        "68e4e546688ec98b13d6350a": {
+          "en": "Gather more information about the squad",
+          "zh": "收集更多小队相关情报"
+        },
+        "68e4e8b45fae2c907a1c4343": {
+          "en": "Access the locked office",
+          "zh": "进入上锁的办公室"
+        },
+        "68e4e97ed2c83e861e65119c": {
+          "en": "Listen to the audio tape from the office",
+          "zh": "收听办公室里的录音磁带"
+        },
+        "68ffe508dcb52296aa8a4006": {
+          "en": "Investigate the lab staff bodies",
+          "zh": "检查实验室工作人员的遗体"
+        },
+        "68ffe3c1a2925d6e5d85cc40": {
+          "en": "Hand over the audio tape to Jaeger",
+          "zh": "向 Jaeger 上交录音磁带"
+        },
+        "68ffd68b52fa44fe7cb35762": {
+          "en": "Locate and obtain the Labyrinth facility research report",
+          "zh": "找到并取得迷宫设施研究报告"
+        },
+        "68ffd719b3d6b70b0d469760": {
+          "en": "Read the Labyrinth facility research report",
+          "zh": "阅读迷宫设施研究报告"
+        }
+      }
+    },
+    "the-ticket": {
+      "source": "https://www.eftarkov.com/storyline/68da33fe00868edcb6025ac4",
+      "objectives": {
+        "68d921de0d2f39698f6562c1": {
+          "en": "Talk to Mr. Kerman",
+          "zh": "与 Kerman 先生交谈"
+        },
+        "68e1a87e4c6b5f9e825bf3a0": {
+          "en": "Wait for Mr. Kerman to reach out",
+          "zh": "等待 Kerman 先生联络"
+        },
+        "68d9290c4d67043271847892": {
+          "en": "Talk to Prapor",
+          "zh": "与 Prapor 交谈"
+        },
+        "68d9319732ca4fa98b0ca90f": {
+          "en": "Talk to Mr. Kerman",
+          "zh": "与 Kerman 先生交谈"
+        },
+        "67bc700fbbf2563b14c50abc": {
+          "en": "Locate the camp of Prapor's people on Lighthouse",
+          "zh": "找到 Prapor 手下在灯塔的营地"
+        },
+        "68d9a1a4b21940c70508506e": {
+          "en": "Find any clues about Prapor's people's intentions",
+          "zh": "寻找 Prapor 手下真实意图的线索"
+        },
+        "68f4de9df50153689f033322": {
+          "en": "Talk to Mr. Kerman",
+          "zh": "与 Kerman 先生交谈"
+        },
+        "68dabd4ad16134208310ad64": {
+          "en": "Talk to Lightkeeper",
+          "zh": "与 Lightkeeper 交谈"
+        },
+        "692eb8a5997e309c890d4ac1": {
+          "en": "Gain access to Lightkeeper",
+          "zh": "取得与 Lightkeeper 会面的权限"
+        },
+        "68f4dc0c8ea1b5f183d9c25b": {
+          "en": "Stay on good terms with Lightkeeper",
+          "zh": "与 Lightkeeper 保持良好关系"
+        },
+        "67bc79d9d5807d6fa5b18466": {
+          "en": "Obtain the item: TerraGroup \"Blue Folders\" materials",
+          "zh": "取得 TerraGroup“蓝色文件夹”资料"
+        },
+        "67bc79ed0e70fe1ee20ca3eb": {
+          "en": "Bring the found items to Lightkeeper",
+          "zh": "将找到的物品带给 Lightkeeper"
+        },
+        "67bc7aeb828af7a5f180b291": {
+          "en": "Launch a yellow signal flare in front of ULTRA's main entrance on Interchange",
+          "zh": "在立交桥 ULTRA 正门前发射黄色信号弹"
+        },
+        "67bc7afbff2e9e386993ea66": {
+          "en": "Eliminate any target in one raid on Interchange",
+          "zh": "在同一场战局中于立交桥击杀任意目标"
+        },
+        "68dacb518adba673600f2536": {
+          "en": "Talk to Lightkeeper",
+          "zh": "与 Lightkeeper 交谈"
+        },
+        "68e1d036248463ac81787373": {
+          "en": "Get the armored case from Lightkeeper",
+          "zh": "从 Lightkeeper 处取得加固手提箱"
+        },
+        "68e2d8d52a2449612b06ac9d": {
+          "en": "Unlock the armored case",
+          "zh": "打开加固手提箱"
+        },
+        "68e2ecfeb88d405a420774f8": {
+          "en": "Obtain the \"Ticket\"",
+          "zh": "取得“门票”"
+        },
+        "68fbdbae729bd58bc80974f4": {
+          "en": "Read the instruction from the armored case",
+          "zh": "阅读加固手提箱中的说明"
+        },
+        "68dad4ef477377b3e04d718d": {
+          "en": "Ask Mechanic for help",
+          "zh": "向 Mechanic 求助"
+        },
+        "67bc885febc1b9a2446146c2": {
+          "en": "Obtain the experimental signal jammer",
+          "zh": "取得实验型信号干扰器"
+        },
+        "67bc886390e71643f037a60f": {
+          "en": "Obtain the TerraGroup Labs access keycard",
+          "zh": "取得 TerraGroup 实验室访问钥匙卡"
+        },
+        "68e2eb699fdd17b8c4065264": {
+          "en": "Talk to Mechanic",
+          "zh": "与 Mechanic 交谈"
+        },
+        "68e2eb399f73b1a93ded4c47": {
+          "en": "Gain access to The Lab",
+          "zh": "取得实验室进入权限"
+        },
+        "68e2eb7fd393583cd94c4ea0": {
+          "en": "Use the experimental signal jammer to unlock the case",
+          "zh": "使用实验型信号干扰器打开手提箱"
+        },
+        "68dc2693e3ba78b216aa93bd": {
+          "en": "Contact Mr. Kerman",
+          "zh": "联系 Kerman 先生"
+        },
+        "68e2e61ba1f1d0daa8d25101": {
+          "en": "Accept Mr. Kerman's offer",
+          "zh": "接受 Kerman 先生的提议"
+        },
+        "68efcba85c7ddd51e1857a01": {
+          "en": "Obtain a blank RFID card",
+          "zh": "取得一张空白 RFID 卡"
+        },
+        "67bc943b38c9039da6e5a284": {
+          "en": "Activate the RFID card from the case",
+          "zh": "激活手提箱内的 RFID 卡"
+        },
+        "68e3ce5660b161e1202ef2f0": {
+          "en": "Construct the Solar Power zone in the Hideout",
+          "zh": "在藏身处建造太阳能模块"
+        },
+        "67bc9970a23671dbdd023d3a": {
+          "en": "Obtain the Laboratory master pass",
+          "zh": "取得实验室主通行证"
+        },
+        "67bc9a1bee1bde80279ca7d4": {
+          "en": "Use the Laboratory master pass to activate Kruglov's keycard",
+          "zh": "使用实验室主通行证激活 Kruglov 的钥匙卡"
+        },
+        "690632405116d2a683efeac6": {
+          "en": "Access Kruglov's office in The Lab",
+          "zh": "进入实验室内 Kruglov 的办公室"
+        },
+        "68fe06facd232a319b476a78": {
+          "en": "Gain access to The Lab",
+          "zh": "取得实验室进入权限"
+        },
+        "68e3ef1765d7acb61e859da1": {
+          "en": "Access Kruglov's apartment on Streets of Tarkov",
+          "zh": "进入塔科夫街区的 Kruglov 公寓"
+        },
+        "68e3ef54ba6e16b054dc7b42": {
+          "en": "Gain access to Streets of Tarkov",
+          "zh": "取得塔科夫街区进入权限"
+        },
+        "68fcc20ed1efc371307d4e47": {
+          "en": "Obtain an RFID card encryption device",
+          "zh": "取得 RFID 卡加密设备"
+        },
+        "68e6a2c30efb846429f36bf7": {
+          "en": "Talk to Mr. Kerman",
+          "zh": "与 Kerman 先生交谈"
+        },
+        "68e6a2cdfed9106cf6c920d2": {
+          "en": "Talk to Mechanic",
+          "zh": "与 Mechanic 交谈"
+        },
+        "68e6a6b0a2fae0a7a812325d": {
+          "en": "Wait for a response from Mechanic",
+          "zh": "等待 Mechanic 回复"
+        },
+        "67bc9f527b52304e9e27ee5a": {
+          "en": "Hand over the Physical Bitcoins to Mechanic",
+          "zh": "向 Mechanic 上交实体比特币"
+        },
+        "68e6aa67ad4bcfc1a03333c9": {
+          "en": "Obtain Physical Bitcoins to pay for Elektronik's services",
+          "zh": "取得实体比特币，用于支付 Elektronik 的服务费用"
+        },
+        "68e6a79bd472a1082654749c": {
+          "en": "Construct a Bitcoin Farm in the Hideout",
+          "zh": "在藏身处建造比特币矿场"
+        },
+        "67bca0d332f7486973bcabbb": {
+          "en": "Collect the RFID card encryption device",
+          "zh": "领取 RFID 卡加密设备"
+        },
+        "67bca11cf4b9a801e92f1958": {
+          "en": "Use the RFID card encryption device to activate Kruglov's keycard",
+          "zh": "使用 RFID 卡加密设备激活 Kruglov 的钥匙卡"
+        },
+        "68efedffcd801e39304398dc": {
+          "en": "Gain access to Streets of Tarkov",
+          "zh": "取得塔科夫街区进入权限"
+        },
+        "67bdafe5be7a35664013f1ad": {
+          "en": "Arrive at the entrance pathway to the port Terminal",
+          "zh": "抵达港口终点站的入口通道"
+        },
+        "68e6b9b1ecabcb4c973b2cf4": {
+          "en": "Swipe the keycard at the intercom reader",
+          "zh": "在对讲机读卡器上刷钥匙卡"
+        },
+        "68eff999afc78b8a37fb6584": {
+          "en": "Talk to Mr. Kerman",
+          "zh": "与 Kerman 先生交谈"
+        },
+        "691e693540966bb93bd1d6a6": {
+          "en": "Agree to find dirt on TerraGroup for Mr. Kerman",
+          "zh": "同意为 Kerman 先生寻找 TerraGroup 的罪证"
+        },
+        "68f0cfd10cac71bba872ec3e": {
+          "en": "Upgrade the Intelligence Center to Level 3 in the Hideout",
+          "zh": "将藏身处情报中心升至 3 级"
+        },
+        "68f018886f7970e2c2cb4db7": {
+          "en": "Deliver the minor TerraGroup evidence to Mr. Kerman",
+          "zh": "将 TerraGroup 的次要证据交给 Kerman 先生"
+        },
+        "68f0154a0066922971815219": {
+          "en": "Deliver the major TerraGroup evidence to Mr. Kerman",
+          "zh": "将 TerraGroup 的关键证据交给 Kerman 先生"
+        },
+        "68f27802133262374f6aa07e": {
+          "en": "Confirm with Mr. Kerman that all the evidence has been delivered",
+          "zh": "向 Kerman 先生确认所有证据已交付"
+        },
+        "68e90a73a3d110355b03e3a4": {
+          "en": "Wait for Mr. Kerman's trusted contact to get in touch",
+          "zh": "等待 Kerman 先生信任的联络人联系"
+        },
+        "68ead7cf17dfeaf7227a5a66": {
+          "en": "Talk to Fence",
+          "zh": "与 Fence 交谈"
+        },
+        "68f107ca9efb74c9cf93f699": {
+          "en": "Complete Fence's assignment",
+          "zh": "完成 Fence 的委托"
+        },
+        "68f6c3264d2db3fea5ea145b": {
+          "en": "Keep the reputation with Fence above 4.0",
+          "zh": "将 Fence 声望保持在 4.0 以上"
+        },
+        "68f6c4c66b0d110ab742a742": {
+          "en": "Tell Fence that the assignment is complete",
+          "zh": "告知 Fence 委托已完成"
+        },
+        "69247e3953de0941eff6df58": {
+          "en": "Eliminate PMC operatives on Interchange (in one raid)",
+          "zh": "在同一场战局中于立交桥击杀 PMC"
+        },
+        "6924820dbf8cf5498b05dac2": {
+          "en": "Eliminate PMC operatives on Shoreline (in one raid)",
+          "zh": "在同一场战局中于海岸线击杀 PMC"
+        },
+        "68eadb1dd5f0fec15aecfa7d": {
+          "en": "Reach 0.4 reputation with BTR Driver",
+          "zh": "将 BTR 司机声望提升至 0.4"
+        },
+        "67bdf920f72ddfffed2b9b8d": {
+          "en": "Arrive at the entrance pathway to the port Terminal",
+          "zh": "抵达港口终点站的入口通道"
+        },
+        "68f18b76d82c053a7f76e1cc": {
+          "en": "Bring the reprogrammed RFID card with Mr. Kerman's hash codes",
+          "zh": "携带写入 Kerman 先生哈希码的重编程 RFID 卡"
+        },
+        "68f54deb15aa37c3fa481760": {
+          "en": "Bring the Secure container Alpha-1 with TerraGroup evidence",
+          "zh": "携带装有 TerraGroup 证据的 Alpha-1 安全箱"
+        },
+        "68efcc353316ee1b07b4b2ba": {
+          "en": "Swipe the keycard at the intercom reader",
+          "zh": "在对讲机读卡器上刷钥匙卡"
+        },
+        "67bdf90c8da8324b09e0c223": {
+          "en": "Access the port Terminal",
+          "zh": "进入港口终点站"
+        },
+        "68f7eadf2379685b4546303d": {
+          "en": "Pass the security check",
+          "zh": "通过安检"
+        },
+        "6907a63ebec93c14a8a51212": {
+          "en": "Retrieve the Secure container Alpha-1",
+          "zh": "取回 Alpha-1 安全箱"
+        },
+        "68f7eb1280b4d1114f1acb5e": {
+          "en": "Escape from Tarkov",
+          "zh": "逃离塔科夫"
+        },
+        "68f7eb6f5e145413afa3ab19": {
+          "en": "Locate the armory with the confiscated equipment",
+          "zh": "找到存放被没收装备的军械库"
+        },
+        "68f7ebabf77d9bba8fd60fae": {
+          "en": "Locate the exit leading to the Terminal loading zone",
+          "zh": "找到通往终点站装卸区的出口"
+        },
+        "68f7ec206cb96fcd5e730c2a": {
+          "en": "Obtain the keycard to unlock the service passage",
+          "zh": "取得开启维修通道的钥匙卡"
+        },
+        "68f7ebcab907501e487e44eb": {
+          "en": "Unlock the service passage inside the seaport building",
+          "zh": "打开海港建筑内的维修通道"
+        },
+        "68f7ed9e8ad566b5c5419f46": {
+          "en": "Figure out how to reach the evacuation zone on the pier",
+          "zh": "设法前往码头撤离区"
+        },
+        "68f7ef835b65e040bc7a1317": {
+          "en": "Obtain the key to the gate blocking the road to the pier",
+          "zh": "取得阻挡码头道路的大门钥匙"
+        },
+        "68f7edbd3a999dffc6a47b09": {
+          "en": "Locate the way into the fuel depot",
+          "zh": "找到燃料库入口"
+        },
+        "68f7ee1009c8143e31f2feaa": {
+          "en": "Access the fuel depot",
+          "zh": "进入燃料库"
+        },
+        "68f7ed640efeca1d4e693371": {
+          "en": "Access the Terminal loading zone",
+          "zh": "进入终点站装卸区"
+        },
+        "68f7eeb4fc3c24f0eb31ab8f": {
+          "en": "Locate the pumping station inside the fuel depot",
+          "zh": "找到燃料库内的泵站"
+        },
+        "68f7ef09497ab3db747c4832": {
+          "en": "Drain the water in the pumping station",
+          "zh": "排空泵站内的积水"
+        },
+        "68f7ef9e854da39746cb452b": {
+          "en": "Locate the exit leading to the pier",
+          "zh": "找到通往码头的出口"
+        },
+        "6907abc1f29bc685319134b3": {
+          "en": "Reach the evacuation area at the pier",
+          "zh": "抵达码头撤离区域"
+        },
+        "68f8babc010865c5d0e0ae19": {
+          "en": "Figure out how to restore power to the pumping station",
+          "zh": "设法恢复泵站供电"
+        },
+        "68f8bac80d780029e9a1e4bb": {
+          "en": "Obtain the diagram of the electrical panels",
+          "zh": "取得配电箱示意图"
+        },
+        "68f174e12488a7ab54dedeb7": {
+          "en": "Negotiate with Mr. Kerman",
+          "zh": "与 Kerman 先生协商"
+        }
+      }
+    },
+    "boreas": {
+      "source": "https://www.eftarkov.com/storyline/69d38381cea4b428690ea1d9",
+      "objectives": {
+        "69a05f6893647652e0182471": {
+          "en": "Find out from traders more about the connection between TerraGroup and Paradigm Shipping",
+          "zh": "向商人打听 TerraGroup 与 Paradigm 航运的关系"
+        },
+        "69e7706fa8d4414fc6625f92": {
+          "en": "Locate the equipment under the cellular tower on Woods",
+          "zh": "找到森林蜂窝通信塔下的设备"
+        },
+        "69e7713495d0cd5e8bea7be6": {
+          "en": "Repair the equipment under the cellular tower on Woods",
+          "zh": "修复森林蜂窝通信塔下的设备"
+        },
+        "69a9bc08babf5c053607fefc": {
+          "en": "Report back to Mechanic",
+          "zh": "向 Mechanic 汇报"
+        },
+        "69aaf8f00bd9f1f0803617c6": {
+          "en": "Locate and obtain the Paradigm Shipping documentation",
+          "zh": "找到并取得 Paradigm 航运文件"
+        },
+        "69aaf0bd45c4183bf79bcb31": {
+          "en": "Tell Mechanic about \"Boreas\"",
+          "zh": "向 Mechanic 讲述 Boreas 的情况"
+        },
+        "69aafc47f9577876ac3cf7e2": {
+          "en": "Arrange a transport to the icebreaker",
+          "zh": "安排前往破冰船的交通工具"
+        },
+        "69b41c86118b43d3e0f5adb2": {
+          "en": "Tell Mechanic you found transport to the icebreaker",
+          "zh": "告知 Mechanic 已找到前往破冰船的交通工具"
+        },
+        "69b04db832f7814b4b7df1f3": {
+          "en": "Find an alternative transport to the icebreaker",
+          "zh": "寻找前往破冰船的其他交通工具"
+        },
+        "69b2b139114270cbf48bcff4": {
+          "en": "Locate and obtain the AMG-10 fluid on Reserve",
+          "zh": "在储备站找到并取得 AMG-10 液体"
+        },
+        "69b2b143b6449f7050b302ed": {
+          "en": "Hand over the AMG-10 fluid to Prapor",
+          "zh": "向 Prapor 上交 AMG-10 液体"
+        },
+        "69b41af35e0e9ae61396da9d": {
+          "en": "Return to the Hideout",
+          "zh": "返回藏身处"
+        },
+        "69b418d182d12863d121cdc3": {
+          "en": "Return to the BTR driver",
+          "zh": "返回 BTR 司机处"
+        },
+        "69ba8d651b499fbada0cd5ae": {
+          "en": "Board the smuggler hovercraft on Shoreline",
+          "zh": "登上海岸线的走私者气垫船"
+        },
+        "69ba8dcbd7922704ff3ed3e2": {
+          "en": "Arrive at the icebreaker",
+          "zh": "抵达破冰船"
+        },
+        "69d4f17c837544d785bbd4ac": {
+          "en": "Check if any crew members survived on the ship",
+          "zh": "检查船上是否有幸存船员"
+        },
+        "69ba8dfa4d29dbfc39cac747": {
+          "en": "Access the engine room",
+          "zh": "进入轮机舱"
+        },
+        "69ba8edc64dd474d456ab839": {
+          "en": "Locate and obtain the engine room keycard",
+          "zh": "找到并取得轮机舱钥匙卡"
+        },
+        "69ba8ef59b8dfa643e494308": {
+          "en": "Find a way into the icebreaker superstructure",
+          "zh": "寻找进入破冰船上层建筑的方法"
+        },
+        "69e7871c5088efad039bac2a": {
+          "en": "Bring Roubles to pay for the insertion onto the icebreaker",
+          "zh": "携带卢布支付前往破冰船的费用"
+        },
+        "69e787cf1a8e0d067c803580": {
+          "en": "Bring Euros to pay for the evacuation from the icebreaker",
+          "zh": "携带欧元支付从破冰船撤离的费用"
+        },
+        "69e788391986fc5462bc3975": {
+          "en": "Bring a green RSP signal flare",
+          "zh": "携带绿色 RSP 信号弹"
+        },
+        "69ba958a2b1917db221bce57": {
+          "en": "Ask Mechanic about explosives",
+          "zh": "向 Mechanic 打听爆炸物"
+        },
+        "69baa3e897561a821460fa47": {
+          "en": "Ask Prapor about explosives",
+          "zh": "向 Prapor 打听爆炸物"
+        },
+        "69baae00923698875e7b2941": {
+          "en": "Arrive at the icebreaker",
+          "zh": "抵达破冰船"
+        },
+        "69bab4f68c85b53b8e473911": {
+          "en": "Reach the engine room",
+          "zh": "抵达轮机舱"
+        },
+        "69bab5121a15490f84594dcb": {
+          "en": "Locate and obtain the engine room keycard",
+          "zh": "找到并取得轮机舱钥匙卡"
+        },
+        "69bab557f31c7fb31a72591e": {
+          "en": "Reach the damaged door on the roof of the engine room",
+          "zh": "抵达轮机舱顶部受损的门"
+        },
+        "69bab56d31d685e0bb03223d": {
+          "en": "Obtain the SZ-1 explosive charge",
+          "zh": "取得 SZ-1 炸药"
+        },
+        "69bab5811e7544b19ccd5e90": {
+          "en": "Break the chain on the door on the roof of the engine room using the SZ-1 charge",
+          "zh": "使用 SZ-1 炸药炸断轮机舱顶部门上的锁链"
+        },
+        "69bab59e8e59c8f34c271c22": {
+          "en": "Enter the icebreaker superstructure from the roof of the engine room",
+          "zh": "从轮机舱顶部进入破冰船上层建筑"
+        },
+        "69bab5cf10bf4e3de250480e": {
+          "en": "Inspect the crew living quarters in the icebreaker superstructure",
+          "zh": "检查破冰船上层建筑的船员生活区"
+        },
+        "69bab5d9a808cc922348458b": {
+          "en": "Find a way to the upper decks of the icebreaker superstructure",
+          "zh": "寻找前往破冰船上层甲板的通路"
+        },
+        "69c6abd4808c26f357532e2a": {
+          "en": "Ask the surviving scientist how to open the code-locked door on level 6",
+          "zh": "向幸存的科学家询问如何打开 6 层密码门"
+        },
+        "69e7888de4ffa7159fc3ec35": {
+          "en": "Bring Roubles to pay for the insertion onto the icebreaker",
+          "zh": "携带卢布支付前往破冰船的费用"
+        },
+        "69e788a5aa6ebbdbf9fad1ef": {
+          "en": "Bring Euros to pay for the evacuation from the icebreaker",
+          "zh": "携带欧元支付从破冰船撤离的费用"
+        },
+        "69e788b7e93cda1fa49d1ccb": {
+          "en": "Bring a green RSP signal flare",
+          "zh": "携带绿色 RSP 信号弹"
+        },
+        "69babaf27ce5c2b328d6bb2e": {
+          "en": "Ask Mechanic for help with finding the second part of the code for the locked door on level 6",
+          "zh": "请 Mechanic 帮忙寻找 6 层密码门的第二部分密码"
+        },
+        "69bbd7d580a1ca5ec83a0da5": {
+          "en": "Plant the hacking device in the server room in The Lab",
+          "zh": "在实验室服务器机房放置入侵设备"
+        },
+        "69bbd8105270cff3a16f1bd1": {
+          "en": "Return to Mechanic",
+          "zh": "返回 Mechanic 处"
+        },
+        "69bbfae89ce356593c0e2f39": {
+          "en": "Arrive at the icebreaker",
+          "zh": "抵达破冰船"
+        },
+        "69bbfae89ce356593c0e2f41": {
+          "en": "Reach the engine room",
+          "zh": "抵达轮机舱"
+        },
+        "69bbfd92150877f45d94dbe1": {
+          "en": "Locate and obtain the engine room keycard",
+          "zh": "找到并取得轮机舱钥匙卡"
+        },
+        "69bbfae89ce356593c0e2f47": {
+          "en": "Reach the damaged door on the roof of the engine room",
+          "zh": "抵达轮机舱顶部受损的门"
+        },
+        "69bbfae89ce356593c0e2f45": {
+          "en": "Break the chain on the door on the roof of the engine room using the SZ-1 charge",
+          "zh": "使用 SZ-1 炸药炸断轮机舱顶部门上的锁链"
+        },
+        "69bbfae89ce356593c0e2f4f": {
+          "en": "Use the correct access code",
+          "zh": "输入正确的访问密码"
+        },
+        "69bbfae89ce356593c0e2f4c": {
+          "en": "Reach the code-locked door",
+          "zh": "抵达密码门"
+        },
+        "69ca4bdb8d19de47752aaacb": {
+          "en": "Access the upper levels of the icebreaker",
+          "zh": "进入破冰船上层区域"
+        },
+        "69bbfd1f4a8e7c1bc4896ea2": {
+          "en": "Locate compartment C-1",
+          "zh": "找到 C-1 舱室"
+        },
+        "69bbfe405997a15939caf7c4": {
+          "en": "Access compartment C-1",
+          "zh": "进入 C-1 舱室"
+        },
+        "69bc0278fe211e2c70fe4a6c": {
+          "en": "Locate and obtain the keycard with access to compartment C-1",
+          "zh": "找到并取得可进入 C-1 舱室的钥匙卡"
+        },
+        "69bbfe4c4d7ec6c347262823": {
+          "en": "Locate the entrance to the bridge",
+          "zh": "找到舰桥入口"
+        },
+        "69bbfe7abb85b612104189c4": {
+          "en": "Locate an alternative path to the bridge",
+          "zh": "寻找通往舰桥的其他路线"
+        },
+        "69bbfe997ac0792bddc9e8f8": {
+          "en": "Find something to thaw the hatch on the roof of the bridge",
+          "zh": "寻找能解冻舰桥顶部舱口的物品"
+        },
+        "69bbfeb12980c03df915aa69": {
+          "en": "Thaw the hatch on the roof of the bridge",
+          "zh": "解冻舰桥顶部的舱口"
+        },
+        "69bc102d23d5c5d97d6bdf42": {
+          "en": "Search the servers in compartment C-1",
+          "zh": "搜查 C-1 舱室内的服务器"
+        },
+        "69bc101598f575dac79155a7": {
+          "en": "Search the area near the workstation in compartment C-1",
+          "zh": "搜查 C-1 舱室工作台附近的区域"
+        },
+        "69bc101d3367f489d59e77ca": {
+          "en": "Search the shelves in compartment C-1",
+          "zh": "搜查 C-1 舱室内的架子"
+        },
+        "69bc0b6069651f9af0993d2c": {
+          "en": "Ask Mechanic for help decoding the hard drives from the icebreaker",
+          "zh": "请 Mechanic 帮忙解密从破冰船取得的硬盘"
+        },
+        "69e78b09e728378a9d0f4925": {
+          "en": "Bring Roubles to pay for the insertion onto the icebreaker",
+          "zh": "携带卢布支付前往破冰船的费用"
+        },
+        "69e78b1409ffeb5a0cbffff3": {
+          "en": "Bring Euros to pay for the evacuation from the icebreaker",
+          "zh": "携带欧元支付从破冰船撤离的费用"
+        },
+        "69e78d7ef8dd94707ac6d011": {
+          "en": "Bring a green RSP signal flare",
+          "zh": "携带绿色 RSP 信号弹"
+        },
+        "69ea705f75a115dbfb489516": {
+          "en": "Obtain the SZ-1 explosive charge",
+          "zh": "取得 SZ-1 炸药"
+        },
+        "69ea74c990de7d2e5eb02907": {
+          "en": "Inspect the upper decks of the icebreaker superstructure",
+          "zh": "检查破冰船上层建筑的上层甲板"
+        },
+        "69bc1365df7ea56ae5b7ec73": {
+          "en": "Find the item in raid: Ultralink satellite communication module",
+          "zh": "在战局中找到 Ultralink 卫星通信模块"
+        },
+        "69bc1373ceb4678a2e393625": {
+          "en": "Hand over the Ultralink satellite modules to Mechanic",
+          "zh": "向 Mechanic 上交 Ultralink 卫星通信模块 3 个"
+        },
+        "6a088c7a92e688af6eff80df": {
+          "en": "Reach the upper decks",
+          "zh": "抵达上层甲板"
+        },
+        "69c15087c6efee6666c3b4a9": {
+          "en": "Rescue the icebreaker captain",
+          "zh": "营救破冰船船长"
+        },
+        "69ca6719ce155703cfb50cd7": {
+          "en": "Inform the scientist about the captain’s death",
+          "zh": "告知科学家船长已死亡"
+        },
+        "69c15629f0bcb66897521c5f": {
+          "en": "Ask the BTR driver if he can help evacuate the scientist from the icebreaker",
+          "zh": "询问 BTR 司机能否协助将科学家撤离破冰船"
+        },
+        "6a1076bf019c012984cd2f14": {
+          "en": "Assist the smugglers with their conflict against the Rogues",
+          "zh": "协助走私者对抗 游荡者"
+        },
+        "6a1051db5338d166e444483b": {
+          "en": "Return to the BTR driver",
+          "zh": "返回 BTR 司机处"
+        },
+        "69c15a0fb61d78c89b5fe307": {
+          "en": "Obtain respirators for the BTR driver",
+          "zh": "为 BTR 司机取得呼吸面罩"
+        },
+        "69c15642d2d74180f90e78bb": {
+          "en": "Eliminate any target on the icebreaker",
+          "zh": "在破冰船击杀任意目标 20 名"
+        },
+        "69c159db45b0d4bd6f227777": {
+          "en": "Obtain the Kirasa-N body armor",
+          "zh": "取得 Kirasa-N（胸甲-N）防弹衣"
+        },
+        "69c1586cffdda1085a41cded": {
+          "en": "Hand over the Kirasa-N body armor to the BTR driver",
+          "zh": "向 BTR 司机上交 Kirasa-N（胸甲-N）防弹衣 1 件"
+        },
+        "69c159ef9fa4c0e8f7d74a8e": {
+          "en": "Obtain class 5+ ballistic plates",
+          "zh": "取得 5 级或更高防护等级的防弹插板"
+        },
+        "69c158cd9e33113cb865839b": {
+          "en": "Hand over class 5 or higher ballistic plates to the BTR driver",
+          "zh": "向 BTR 司机上交 5 级或更高防护等级的防弹插板 2 块"
+        },
+        "69c159ad1ba493f9f60a66fb": {
+          "en": "Hand over the respirators to the BTR driver",
+          "zh": "向 BTR 司机上交呼吸面罩 5 个"
+        },
+        "69c25db20ae364365b933df5": {
+          "en": "Ask the BTR driver what to do next",
+          "zh": "询问 BTR 司机下一步该怎么做"
+        },
+        "6a05e06bd8462d56fffb5a31": {
+          "en": "Return to the BTR driver",
+          "zh": "返回 BTR 司机处"
+        },
+        "6a05e47ec8c57a62940cd74c": {
+          "en": "Continue exploring the icebreaker",
+          "zh": "继续探索破冰船"
+        },
+        "6a10769d3795c09172e840a2": {
+          "en": "Return to the BTR driver",
+          "zh": "返回 BTR 司机处"
+        }
+      }
+    }
+  }
+}

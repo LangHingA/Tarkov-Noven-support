@@ -1,4 +1,6 @@
 import importlib.util
+import json
+import re
 import unittest
 from pathlib import Path
 
@@ -26,11 +28,34 @@ class StoryGenerationTests(unittest.TestCase):
         objectives = [line.split("\t") for line in a["task_objectives.tsv"].splitlines()[1:]]
         self.assertEqual(len(objectives), 860)
         self.assertTrue(all((r[0], r[1]) in keys for r in objectives))
+        for row in objectives:
+            self.assertRegex(row[4], r"[一-鿿]", "every objective has Chinese wording")
+            self.assertEqual(row[4].startswith("[可选] "), row[7] == "1")
+            for number in re.findall(r"[0-9]+(?:\.[0-9]+)?", row[5]):
+                self.assertIn(number, row[4], "source numbers must survive translation")
+        source = json.loads(raw)["data"]["story"]["chapters"]
+        expected = {(mode, "story-"+c["id"]+"_"+o["id"]): ("[Optional] " if o["type"]=="optional" else "")+o["text"]
+                    for mode in ("regular", "pve") for c in source for o in c["objectives"]}
+        self.assertEqual({(r[0], r[2]): r[5] for r in objectives}, expected)
+
         self.assertEqual(len({(r[0], r[2]) for r in objectives}), 860)
         for line in a["task_requirements.tsv"].splitlines()[1:]:
             mode, task, required = line.split("\t")
             self.assertIn((mode, task), keys)
             self.assertIn((mode, required), keys)
+
+
+    def test_changed_english_requires_review(self):
+        data = json.loads(Path(__file__).with_name("source.json").read_bytes())
+        data["data"]["story"]["chapters"][0]["objectives"][0]["text"] += " changed"
+        with self.assertRaisesRegex(ValueError, "text changed"):
+            module.generate(json.dumps(data).encode())
+
+    def test_changed_identity_requires_review(self):
+        data = json.loads(Path(__file__).with_name("source.json").read_bytes())
+        data["data"]["story"]["chapters"][0]["objectives"][0]["id"] += "-changed"
+        with self.assertRaisesRegex(ValueError, "identities changed"):
+            module.generate(json.dumps(data).encode())
 
 
 if __name__ == "__main__":

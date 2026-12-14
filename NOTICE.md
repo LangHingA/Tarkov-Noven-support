@@ -97,6 +97,6 @@ Escape from Tarkov 游戏内容、名称及商标的相关权利归 Battlestate 
 许可全文 https://creativecommons.org/licenses/by-nc-sa/4.0/ 。
 
 修改包括提取剧情数据、转换离线 TSV、对照逃离塔科夫中文 Wiki 章节名称、匹配 tarkov.dev 目标中文，以及明确可选目标。
-英文目标原文保留，PvE 暂沿用相同参考。来源记录和生成方式见 tools/story_generator/README.md。
+英文目标原文保留，中文目标由 Noven 整理并对照中文 Wiki 的术语与事实，逐目标保留来源英文和稳定 ID。PvE 暂沿用相同参考。来源记录和生成方式见 tools/story_generator/README.md。
 
-主线章节名称参照 https://www.eftarkov.com/storyline ，各章节页面链接及核对日期保留在 tools/story_generator/wiki-locales.json。仅记录章节名称对应，不复制 Wiki 攻略正文、图像或整页内容。
+主线章节名称参照 https://www.eftarkov.com/storyline ，各章节页面链接及核对日期保留在 tools/story_generator/wiki-locales.json。章节名称及目标中文说明的术语、数量参照该 Wiki，目标中文由 Noven 整理，不复制 Wiki 攻略正文、图像或整页内容。

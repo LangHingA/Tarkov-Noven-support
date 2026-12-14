@@ -10,9 +10,11 @@ source.json 仅提取社区快照的剧情章节及目标，保留章节顺序�
 
 章节名使用 wiki-locales.json 中逐页核对的逃离塔科夫中文 Wiki 名称，并保存各章节来源链接。
 2026-12-14 对照 https://www.eftarkov.com/storyline 。Batya、Boreas 在中文 Wiki 中同样保留英文。
-目标说明仅采用 dev-locales.json 中能明确匹配的 tarkov.dev 英中条目，其余显示英文。
-Wiki 的阶段拆分与现有英文目标数量不同，不按序号自动套用译文。
-dev-locales.json 保留查询地址、完整响应 SHA-256 和提取结果。目标保留 optional 标志。
+objective-locales.json 覆盖 10 章全部 430 条目标。每条包含稳定目标 ID、英文原文和中文说明，各章节附 Wiki 来源。
+中文说明由 Noven 根据英文目标整理，人物、物品、地点与已确认的数量对照中文 Wiki；并非整页攻略原文复制。
+Wiki 的阶段拆分与现有英文目标数量不同，逐项按含义核对，不按 Wiki 序号批量对应。
+生成时检查目标 ID 全覆盖和英文原文完全匹配。目标增删或改写时失败，要求重新核对中文，避免复用过期译文。
+保留英文版本、目标顺序和 optional 标志。
 PvE 使用同一份 PvP 参考数据，不表示已独立核验 PvE。
 章节前置仅记录已核对的 Tour → Falling Skies → The Ticket。
 主线尚未关联地图点位，因此显示无点位，章节完成状态可手动标记和撤销。

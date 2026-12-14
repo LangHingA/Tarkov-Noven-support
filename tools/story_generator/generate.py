@@ -17,12 +17,8 @@ HEADERS = {
 
 
 def generate(raw):
-    locales = json.loads(Path(__file__).with_name("dev-locales.json").read_text(encoding="utf-8"))
     wiki = json.loads(Path(__file__).with_name("wiki-locales.json").read_text(encoding="utf-8"))
-    def chinese(text):
-        matches = {locales["zh"][key] for key, value in locales["en"].items()
-                   if value == text and locales["zh"].get(key)}
-        return next(iter(matches)) if len(matches) == 1 else ""
+    translations = json.loads(Path(__file__).with_name("objective-locales.json").read_text(encoding="utf-8"))
 
     text = raw.decode("utf-8")
     data = json.loads(text[text.index("{"):].strip().rstrip(";"))
@@ -37,8 +33,16 @@ def generate(raw):
         for chapter in chapters:
             cid = "story-" + chapter["id"]
             add("tasks", (mode, cid, "story", wiki["chapters"][chapter["id"]]["name"], chapter["name"], "", "", 0, 0, "Any", 0, 0))
+            localized = translations["chapters"][chapter["id"]]["objectives"]
+            if set(localized) != {obj["id"] for obj in chapter["objectives"]}:
+                raise ValueError("Story objective identities changed; review Chinese wording")
             for obj in chapter["objectives"]:
-                add("objectives", (mode, cid, cid + "_" + obj["id"], "story", ("[可选] " if obj["type"] == "optional" else "") + chinese(obj["text"]) if chinese(obj["text"]) else "", ("[Optional] " if obj["type"] == "optional" else "") + obj["text"], 0, int(obj["type"] == "optional")))
+                entry = localized[obj["id"]]
+                if entry["en"] != obj["text"] or not entry["zh"].strip():
+                    raise ValueError("Story objective text changed or Chinese wording missing")
+                zh = ("[可选] " if obj["type"] == "optional" else "") + entry["zh"]
+                en = ("[Optional] " if obj["type"] == "optional" else "") + obj["text"]
+                add("objectives", (mode, cid, cid + "_" + obj["id"], "story", zh, en, 0, int(obj["type"] == "optional")))
         for cid, prev in (("falling-skies", "tour"), ("the-ticket", "falling-skies")):
             add("requirements", (mode, "story-" + cid, "story-" + prev))
     return {f"task_{k}.tsv": "\n".join(v) + "\n" for k, v in rows.items()}
@@ -58,7 +62,7 @@ def main():
         "source": SOURCE, "sha256": hashlib.sha256(raw).hexdigest(),
         "upstream": "https://tarkov.dev", "snapshotDate": "2026-12-06",
         "pve": "Shared PvP reference, not independently verified for PvE",
-        "translation": "Chapter names verified against eftarkov.com Chinese Wiki; objective translations from matching tarkov.dev entries, otherwise English fallback",
+        "translation": "All 430 objectives have Noven Chinese wording; terminology and verified quantities referenced against eftarkov.com Chinese Wiki; bound to source English and stable IDs",
         "chapterNameSource": "https://www.eftarkov.com/storyline",
         "license": "CC BY-NC-SA 4.0; community data attribution retained"
     }, indent=2) + "\n", encoding="utf-8")
