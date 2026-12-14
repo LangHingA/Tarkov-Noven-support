@@ -52,13 +52,21 @@ int main(int argc,char** argv){
     page.Prepare(1600,1200,theme);
     Require(page.SelectedTask()==task,"fixture task selected by search");
     page.LoadProgress(dir/"ui-progress.tsv");
+    const std::string trader(page.SelectedTrader());
+    const auto total=page.ProgressFor(trader).total;
+    Require(total>1&&page.ProgressFor(trader).completed==0,"search preserves full trader denominator");
     const auto tracking=Click(page,page.ProgressButton(false));
+    Require(page.ProgressFor(trader).completed==0,"tracking alone does not count as completion");
     Require(tracking&&tracking->destination==ui::TasksPage::Action::Destination::Progress&&!tracking->id.empty()
         &&page.TrackedPoints(page.Mode()).size()==13,"track all linked objectives");
     Require(Click(page,page.ProgressButton(true))&&page.Progress()==ui::TasksPage::State::Completed
         &&page.TrackedPoints(page.Mode()).empty(),"completion clears all highlights");
+    Require(page.ProgressFor(trader).completed==1,"completion advances trader progress");
+    page.LoadProgress(dir/"ui-progress.tsv");
+    Require(page.ProgressFor(trader).completed==1&&page.ProgressFor(trader).total==total,"loaded progress restores numerator");
     Require(!Click(page,page.ProgressButton(false)),"completed task cannot be tracked");
     Require(Click(page,page.ProgressButton(true))&&page.Progress()==ui::TasksPage::State::None,"undo completion");
+    Require(page.ProgressFor(trader).completed==0,"undo restores trader progress");
     Require(Click(page,page.ProgressButton(false))&&Click(page,page.ProgressButton(false))
         &&page.TrackedPoints(page.Mode()).empty(),"untrack clears all highlights");
     const auto row=page.ObjectiveBounds(objective),singleRow=page.ObjectiveBounds(single);

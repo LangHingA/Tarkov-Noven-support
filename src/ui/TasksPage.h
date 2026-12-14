@@ -21,8 +21,10 @@ class TasksPage final {
 public:
     struct Action {enum class Destination {Prices,Map,Progress};Destination destination;std::string id;data::GameMode mode{data::GameMode::Pvp};};
     using State=data::TaskProgress::State;
-    void LoadProgress(const std::filesystem::path& path){saveFailed_=!progress_.Load(path);}
+    void LoadProgress(const std::filesystem::path& path){saveFailed_=!progress_.Load(path);RefreshTraderProgress();}
     State Progress() const;
+    struct TraderProgress {unsigned completed{},total{};};
+    TraderProgress ProgressFor(const std::string& trader) const{return traderProgress_.at(trader);}
     std::set<std::string> TrackedPoints(data::GameMode mode) const;
     D2D1_RECT_F ProgressButton(bool complete) const;
     void SetMode(data::GameMode mode);
@@ -101,6 +103,8 @@ private:
 
     SearchBox search_;
     data::TaskProgress progress_;
+    std::unordered_map<std::string,TraderProgress> traderProgress_;
+    void RefreshTraderProgress();
     bool saveFailed_{};
     std::optional<bool> pressedProgress_;
     std::string FirstTarget() const;

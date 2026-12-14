@@ -81,6 +81,7 @@ void DrawTaskMarker(const UiCanvas& canvas,D2D1_POINT_2F center,TaskMarker marke
 
 void TasksPage::Initialize(const std::filesystem::path& directory,const data::ItemCatalog& items) {
     std::wstring error;if(!catalog_.Load(directory,error))common::DebugLog(error);
+    RefreshTraderProgress();
     browser_=std::make_unique<data::TaskBrowser>(catalog_,items);Refresh();
 }
 
@@ -97,6 +98,7 @@ void TasksPage::SetMode(data::GameMode mode) {
     if(mode_==mode)return;
     const auto previousTask=taskId_;
     mode_=mode;
+    RefreshTraderProgress();
     if(browser_)if(const auto* task=browser_->Task(mode_,taskId_))traderId_=task->traderId;
     Refresh();
     if(taskId_!=previousTask)scroll_=scrollTarget_=0.0F;
@@ -519,6 +521,18 @@ std::optional<std::string> TasksPage::ObjectiveMapPointAt(float x,float y) const
         if(row&&x>=row->left&&x<row->right&&y>=row->top&&y<row->bottom)return objective.id;}
     return {};
 }
+void TasksPage::RefreshTraderProgress(){
+    // 搜索只过滤可见任务，商人总进度始终按当前模式的完整目录计算。
+    // Searching filters visible rows while progress uses the entire current mode catalog.
+    traderProgress_.clear();
+    const auto structure=catalog_.StructureMode(mode_);
+    for(const auto& task:catalog_.Tasks())if(task.mode==structure){
+        auto& counts=traderProgress_[task.traderId];
+        ++counts.total;
+        if(progress_.Get({task.mode,task.id})==State::Completed)++counts.completed;
+    }
+}
+
 TasksPage::State TasksPage::Progress() const {
     const auto* task=Task();
     return task?progress_.Get({task->mode,task->id}):State::None;
@@ -625,6 +639,7 @@ std::optional<TasksPage::Action> TasksPage::MouseUp(float x, float y) {
         }
         saveFailed_=!progress_.Set({task->mode,task->id},next);
         if(saveFailed_)return {};
+        if(complete)RefreshTraderProgress();
         return Action{Action::Destination::Progress,target,mode_};
     }
     if(taskBackPressed_){
@@ -758,6 +773,7 @@ std::vector<std::string> TasksPage::VisibleImages() const {
 
 void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
     const std::unordered_map<std::string,Microsoft::WRL::ComPtr<ID2D1Bitmap>>& images) const {
+    const auto sage=D2D1::ColorF(0x65D68A);
     DrawPageHeader(canvas, theme, left_, right_, Tr(TextKey::NavTasks));
     search_.Draw(canvas, theme, SearchBounds(), Tr(TextKey::TasksSearch), true);
 
@@ -791,17 +807,20 @@ void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
         }
         canvas.Text(traderName, canvas.smallFormat, D2D1::RectF(rect.left + 5.0F, rect.top + 67.0F,
             rect.right - 5.0F, rect.top + 91.0F), color);
-        const auto taskCount=std::count_if(rows_.begin(),rows_.end(),[&](const auto& row){return row.trader->id==trader->id;});
-        canvas.Text(std::to_wstring(taskCount), canvas.smallFormat,
+        const auto [completed,total]=ProgressFor(trader->id);
+        canvas.Text(std::to_wstring(completed)+L"/"+std::to_wstring(total), canvas.smallFormat,
             D2D1::RectF(rect.left + 5.0F, rect.top + 89.0F, rect.right - 5.0F, rect.bottom),
             weight > 0.5F ? theme.accent : theme.secondaryText);
         canvas.body.SetTextAlignment(oldBody);
         canvas.smallFormat.SetTextAlignment(oldSmall);
-    }
-    if (!traders_.empty()) {
-        const float x = traderStrip_.Card(0).left + traderAnimation_.Position() * HorizontalCardStrip::pitch;
-        canvas.Fill(D2D1::RectF(x + 24.0F, kTraderBottom - 14.0F,
-            x + HorizontalCardStrip::cardWidth - 24.0F, kTraderBottom - 12.0F), theme.accent);
+        auto bar=D2D1::RectF(rect.left+24,rect.bottom-2,rect.right-24,rect.bottom);
+        auto base=theme.accent;
+        base.a=0.28F+0.72F*weight;
+        canvas.Fill(bar,base);
+        if(completed){
+            bar.right=bar.left+(bar.right-bar.left)*completed/total;
+            canvas.Fill(bar,sage);
+        }
     }
     if (traderStrip_.Maximum() > 0.0F) {
         const auto thumb = traderStrip_.Thumb();
@@ -819,7 +838,6 @@ void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
     textOverflowActive_=false;
     if (!narrow_) canvas.Round(taskBounds, theme.cornerRadius, theme.surface);
     canvas.target.PushAxisAlignedClip(taskBounds, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
-    const auto sage=D2D1::ColorF(0x65D68A);
     const auto state=Progress();
     const auto taskAccent=state==State::Completed?sage:theme.accent;
     const auto oldAlign = canvas.body.GetTextAlignment();
