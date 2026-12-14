@@ -562,7 +562,7 @@
   "updates.restart_confirm": "Close Noven normally and switch the application version? Plugins, settings, history and map resources will be preserved.",
   "tasks.view.story": "Story",
   "tasks.view.traders": "Traders",
-  "tasks.story.note": "Chinese from tarkov.dev · English fallback · Shared PvE reference",
+  "tasks.story.note": "Chapter names from Chinese Wiki · English objective fallback · Shared PvE reference",
   "tasks.story.progress": "Chapters",
   "tasks.story.search": "Search chapters or objectives..."
 }

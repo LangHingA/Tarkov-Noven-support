@@ -1,21 +1,21 @@
 mode	id	traderId	nameZh	nameEn	locationZh	locationEn	minLevel	experience	faction	kappaRequired	lightkeeperRequired
-regular	story-tour	story		Tour			0	0	Any	0	0
-regular	story-falling-skies	story		Falling Skies			0	0	Any	0	0
-regular	story-batya	story		Batya			0	0	Any	0	0
-regular	story-the-unheard	story		The Unheard			0	0	Any	0	0
-regular	story-blue-fire	story		Blue Fire			0	0	Any	0	0
-regular	story-they-are-already-here	story		They Are Already Here			0	0	Any	0	0
-regular	story-accidental-witness	story		Accidental Witness			0	0	Any	0	0
-regular	story-the-labyrinth	story		The Labyrinth			0	0	Any	0	0
-regular	story-the-ticket	story		The Ticket			0	0	Any	0	0
-regular	story-boreas	story		Boreas			0	0	Any	0	0
-pve	story-tour	story		Tour			0	0	Any	0	0
-pve	story-falling-skies	story		Falling Skies			0	0	Any	0	0
-pve	story-batya	story		Batya			0	0	Any	0	0
-pve	story-the-unheard	story		The Unheard			0	0	Any	0	0
-pve	story-blue-fire	story		Blue Fire			0	0	Any	0	0
-pve	story-they-are-already-here	story		They Are Already Here			0	0	Any	0	0
-pve	story-accidental-witness	story		Accidental Witness			0	0	Any	0	0
-pve	story-the-labyrinth	story		The Labyrinth			0	0	Any	0	0
-pve	story-the-ticket	story		The Ticket			0	0	Any	0	0
-pve	story-boreas	story		Boreas			0	0	Any	0	0
+regular	story-tour	story	塔科夫之旅	Tour			0	0	Any	0	0
+regular	story-falling-skies	story	陨落星辰	Falling Skies			0	0	Any	0	0
+regular	story-batya	story	Batya	Batya			0	0	Any	0	0
+regular	story-the-unheard	story	无名者	The Unheard			0	0	Any	0	0
+regular	story-blue-fire	story	神秘蓝焰	Blue Fire			0	0	Any	0	0
+regular	story-they-are-already-here	story	他们已经来了	They Are Already Here			0	0	Any	0	0
+regular	story-accidental-witness	story	意外证人	Accidental Witness			0	0	Any	0	0
+regular	story-the-labyrinth	story	探秘“迷宫”	The Labyrinth			0	0	Any	0	0
+regular	story-the-ticket	story	门票	The Ticket			0	0	Any	0	0
+regular	story-boreas	story	Boreas	Boreas			0	0	Any	0	0
+pve	story-tour	story	塔科夫之旅	Tour			0	0	Any	0	0
+pve	story-falling-skies	story	陨落星辰	Falling Skies			0	0	Any	0	0
+pve	story-batya	story	Batya	Batya			0	0	Any	0	0
+pve	story-the-unheard	story	无名者	The Unheard			0	0	Any	0	0
+pve	story-blue-fire	story	神秘蓝焰	Blue Fire			0	0	Any	0	0
+pve	story-they-are-already-here	story	他们已经来了	They Are Already Here			0	0	Any	0	0
+pve	story-accidental-witness	story	意外证人	Accidental Witness			0	0	Any	0	0
+pve	story-the-labyrinth	story	探秘“迷宫”	The Labyrinth			0	0	Any	0	0
+pve	story-the-ticket	story	门票	The Ticket			0	0	Any	0	0
+pve	story-boreas	story	Boreas	Boreas			0	0	Any	0	0

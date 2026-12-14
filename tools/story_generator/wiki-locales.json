@@ -1,0 +1,46 @@
+{
+  "source": "https://www.eftarkov.com/storyline",
+  "checkedDate": "2026-12-14",
+  "chapters": {
+    "tour": {
+      "name": "塔科夫之旅",
+      "source": "https://www.eftarkov.com/storyline/68cbd33676fe74b1e80bfd91"
+    },
+    "falling-skies": {
+      "name": "陨落星辰",
+      "source": "https://www.eftarkov.com/storyline/68cbcdc4c964ab83cc0c928e"
+    },
+    "the-unheard": {
+      "name": "无名者",
+      "source": "https://www.eftarkov.com/storyline/6900927ab7d28358f80b9421"
+    },
+    "blue-fire": {
+      "name": "神秘蓝焰",
+      "source": "https://www.eftarkov.com/storyline/68e784b7fa3f1fa3770094ba"
+    },
+    "they-are-already-here": {
+      "name": "他们已经来了",
+      "source": "https://www.eftarkov.com/storyline/6903d779fdfc4078740a4bd0"
+    },
+    "accidental-witness": {
+      "name": "意外证人",
+      "source": "https://www.eftarkov.com/storyline/69052e18e680c2d3e3034d3a"
+    },
+    "the-labyrinth": {
+      "name": "探秘“迷宫”",
+      "source": "https://www.eftarkov.com/storyline/68e3a35002661eb2d30ce387"
+    },
+    "batya": {
+      "name": "Batya",
+      "source": "https://www.eftarkov.com/storyline/68da36cf7cff54fc6109874a"
+    },
+    "boreas": {
+      "name": "Boreas",
+      "source": "https://www.eftarkov.com/storyline/69d38381cea4b428690ea1d9"
+    },
+    "the-ticket": {
+      "name": "门票",
+      "source": "https://www.eftarkov.com/storyline/68da33fe00868edcb6025ac4"
+    }
+  }
+}

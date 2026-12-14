@@ -8,8 +8,10 @@ source.json 仅提取社区快照的剧情章节及目标，保留章节顺序�
 来源页面将任务数据标注为 CC BY-NC-SA 4.0，保留来源与非商业、相同方式共享条件。
 许可全文 https://creativecommons.org/licenses/by-nc-sa/4.0/ 。
 
-中文仅采用 dev-locales.json 中能匹配的 tarkov.dev 英中条目，不使用自行翻译的章节名称。
-2026-12-14 核对 tasks_en 和 tasks_zh 未匹配到这 10 个章节的中文名，因此章节名回退英文。部分目标文本可匹配到现有中文，其余回退英文。
+章节名使用 wiki-locales.json 中逐页核对的逃离塔科夫中文 Wiki 名称，并保存各章节来源链接。
+2026-12-14 对照 https://www.eftarkov.com/storyline 。Batya、Boreas 在中文 Wiki 中同样保留英文。
+目标说明仅采用 dev-locales.json 中能明确匹配的 tarkov.dev 英中条目，其余显示英文。
+Wiki 的阶段拆分与现有英文目标数量不同，不按序号自动套用译文。
 dev-locales.json 保留查询地址、完整响应 SHA-256 和提取结果。目标保留 optional 标志。
 PvE 使用同一份 PvP 参考数据，不表示已独立核验 PvE。
 章节前置仅记录已核对的 Tour → Falling Skies → The Ticket。

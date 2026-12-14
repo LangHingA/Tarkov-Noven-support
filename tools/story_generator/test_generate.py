@@ -16,7 +16,12 @@ class StoryGenerationTests(unittest.TestCase):
             self.assertEqual(content, (Path(__file__).parents[2] / "assets/data/story" / name).read_text(encoding="utf-8"))
         tasks = [line.split("\t") for line in a["task_tasks.tsv"].splitlines()[1:]]
         self.assertEqual(len(tasks), 20)
-        self.assertTrue(all(not r[3] for r in tasks), "unmatched chapter names must use English fallback")
+        names = {r[1]: r[3] for r in tasks}
+        self.assertEqual(names["story-tour"], "塔科夫之旅")
+        self.assertEqual(names["story-falling-skies"], "陨落星辰")
+        self.assertEqual(names["story-the-ticket"], "门票")
+        self.assertEqual(names["story-batya"], "Batya")
+        self.assertEqual(names["story-boreas"], "Boreas")
         keys = {(r[0], r[1]) for r in tasks}
         objectives = [line.split("\t") for line in a["task_objectives.tsv"].splitlines()[1:]]
         self.assertEqual(len(objectives), 860)

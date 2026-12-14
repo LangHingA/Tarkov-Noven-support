@@ -4,6 +4,7 @@
   "upstream": "https://tarkov.dev",
   "snapshotDate": "2026-12-06",
   "pve": "Shared PvP reference, not independently verified for PvE",
-  "translation": "Chinese only from matching tarkov.dev locale entries; otherwise English fallback",
+  "translation": "Chapter names verified against eftarkov.com Chinese Wiki; objective translations from matching tarkov.dev entries, otherwise English fallback",
+  "chapterNameSource": "https://www.eftarkov.com/storyline",
   "license": "CC BY-NC-SA 4.0; community data attribution retained"
 }
