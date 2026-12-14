@@ -807,16 +807,24 @@ void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
         }
         canvas.Text(traderName, canvas.smallFormat, D2D1::RectF(rect.left + 5.0F, rect.top + 67.0F,
             rect.right - 5.0F, rect.top + 91.0F), color);
-        const auto [completed,total]=ProgressFor(trader->id);
-        canvas.Text(std::to_wstring(completed)+L"/"+std::to_wstring(total), canvas.smallFormat,
+        std::wstring count;
+        if(trader->id==traderId_){
+            const auto [completed,total]=ProgressFor(trader->id);
+            count=std::to_wstring(completed)+L"/"+std::to_wstring(total);
+        }else{
+            count=std::to_wstring(std::count_if(rows_.begin(),rows_.end(),[&](const auto& row){return row.trader->id==trader->id;}));
+        }
+        canvas.Text(count, canvas.smallFormat,
             D2D1::RectF(rect.left + 5.0F, rect.top + 89.0F, rect.right - 5.0F, rect.bottom),
             weight > 0.5F ? theme.accent : theme.secondaryText);
         canvas.body.SetTextAlignment(oldBody);
         canvas.smallFormat.SetTextAlignment(oldSmall);
-        auto bar=D2D1::RectF(rect.left+24,rect.bottom-2,rect.right-24,rect.bottom);
-        auto base=theme.accent;
-        base.a=0.28F+0.72F*weight;
-        canvas.Fill(bar,base);
+    }
+    if(const auto* selected=Trader()){
+        const auto [completed,total]=ProgressFor(selected->id);
+        const float x=traderStrip_.Card(0).left+traderAnimation_.Position()*HorizontalCardStrip::pitch;
+        auto bar=D2D1::RectF(x+24,kTraderBottom-14,x+HorizontalCardStrip::cardWidth-24,kTraderBottom-12);
+        canvas.Fill(bar,theme.accent);
         if(completed){
             bar.right=bar.left+(bar.right-bar.left)*completed/total;
             canvas.Fill(bar,sage);
