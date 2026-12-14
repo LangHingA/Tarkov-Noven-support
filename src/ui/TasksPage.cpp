@@ -1040,10 +1040,10 @@ void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
             const float rowHeight = hasItem ? 70.0F : 54.0F;
             canvas.Round(D2D1::RectF(rightColumn, objectiveY, rightColumn + rightWidth,
                 objectiveY + rowHeight), 7.0F, linked&&hoveredMapPoint_==objective.id?theme.hover:theme.background);
-            if(linked){const D2D1_POINT_2F center{rightColumn+rightWidth-18,objectiveY+20};
+            if(linked){const D2D1_POINT_2F center{rightColumn+rightWidth-108,objectiveY+rowHeight/2.0F-2.0F};
                 canvas.brush.SetColor(theme.accent);canvas.target.DrawEllipse(D2D1::Ellipse(center,5,5),&canvas.brush,1.5F);
                 canvas.target.DrawLine({center.x,center.y+5},{center.x,center.y+10},&canvas.brush,1.5F);
-                canvas.Text(Tr("tasks.map.focus"),canvas.smallFormat,{rightColumn+rightWidth-98,objectiveY+34,rightColumn+rightWidth-12,objectiveY+rowHeight-5},theme.accent);}
+                canvas.Text(Tr("tasks.map.focus"),canvas.smallFormat,{rightColumn+rightWidth-94,objectiveY+(rowHeight-22.0F)/2.0F,rightColumn+rightWidth-18,objectiveY+(rowHeight+22.0F)/2.0F},theme.accent);}
             const float textTop = objectiveY + (hasItem ? 8.0F : (rowHeight - 25.0F) / 2.0F);
             const float markerY = hasItem ? objectiveY + 20.0F : objectiveY + rowHeight / 2.0F;
             canvas.Circle(D2D1::Point2F(rightColumn + 18.0F, markerY), 7.0F, taskAccent);
@@ -1056,7 +1056,7 @@ void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
                     textLeft + 34.0F, objectiveY + 43.0F), theme.secondaryText);
                 textLeft += 54.0F;
             }
-            float textRight = rightColumn + rightWidth - (linked ? 32.0F : 18.0F);
+            float textRight = rightColumn + rightWidth - (linked ? 126.0F : 18.0F);
             const bool showCount = objective.type == "shoot" && objective.count > 0;
             if (showCount) {
                 std::wostringstream count;
