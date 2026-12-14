@@ -819,7 +819,7 @@ void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
     textOverflowActive_=false;
     if (!narrow_) canvas.Round(taskBounds, theme.cornerRadius, theme.surface);
     canvas.target.PushAxisAlignedClip(taskBounds, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
-    const auto sage=D2D1::ColorF(0x91B38B);
+    const auto sage=D2D1::ColorF(0x80A37B);
     const auto state=Progress();
     const auto taskAccent=state==State::Completed?sage:theme.accent;
     const auto oldAlign = canvas.body.GetTextAlignment();
@@ -906,9 +906,9 @@ void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
         const float leftWidth = stackedDetails_ ? innerWidth : (innerWidth - gap) * 0.42F;
         const float rightColumn = stackedDetails_ ? innerLeft : innerLeft + leftWidth + gap;
         const float rightWidth = stackedDetails_ ? innerWidth : innerWidth - leftWidth - gap;
-        const auto sectionTitle = [&](std::wstring_view title, float x, float y, float width,bool information=false) {
+        const auto sectionTitle = [&](std::wstring_view title, float x, float y, float width) {
             canvas.Text(title, canvas.label, D2D1::RectF(x, y, x + width, y + 29.0F), theme.primaryText);
-            canvas.Fill(D2D1::RectF(x, y + 31.0F, x + 38.0F, y + 33.0F), information?taskAccent:theme.accent);
+            canvas.Fill(D2D1::RectF(x, y + 31.0F, x + 38.0F, y + 33.0F), taskAccent);
         };
         const auto line = [&](std::wstring_view label, std::wstring_view value, float x, float y, float width) {
             canvas.Text(label, canvas.smallFormat, D2D1::RectF(x, y, x + 100.0F, y + 25.0F), theme.secondaryText);
@@ -918,7 +918,7 @@ void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
         if(!taskHistory_.empty())DrawNavigationButton(canvas,theme,TaskBackBounds(),
             NavigationGlyph::Back,true,taskBackHovered_,taskBackPressed_);
         const float headerInset=taskHistory_.empty()?0.0F:40.0F;
-        sectionTitle(Tr(TextKey::TasksInformation), innerLeft+headerInset, informationTop, leftWidth-headerInset,true);
+        sectionTitle(Tr(TextKey::TasksInformation), innerLeft+headerInset, informationTop, leftWidth-headerInset);
         const bool tracked=state==State::Tracked,completed=state==State::Completed;
         const bool missing=!tracked&&FirstTarget().empty();
         for(bool complete:{false,true}){
@@ -993,7 +993,7 @@ void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
                 canvas.brush.SetColor(theme.accent);canvas.target.DrawEllipse(D2D1::Ellipse(center,5,5),&canvas.brush,1.5F);
                 canvas.target.DrawLine({center.x,center.y+5},{center.x,center.y+10},&canvas.brush,1.5F);
                 canvas.Text(Tr("tasks.map.focus"),canvas.smallFormat,{rightColumn+rightWidth-98,objectiveY+34,rightColumn+rightWidth-12,objectiveY+rowHeight-5},theme.accent);}
-            canvas.Circle(D2D1::Point2F(rightColumn + 18.0F, objectiveY + 20.0F), 7.0F, theme.accent);
+            canvas.Circle(D2D1::Point2F(rightColumn + 18.0F, objectiveY + 20.0F), 7.0F, taskAccent);
             canvas.Circle(D2D1::Point2F(rightColumn + 18.0F, objectiveY + 20.0F), 4.0F, theme.background);
             float textLeft = rightColumn + 34.0F;
             if (hasItem) {
