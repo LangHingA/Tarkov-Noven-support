@@ -138,6 +138,9 @@ private:
     float detailProgress_{1.0F};
     float textScrollTime_{};
     mutable bool textOverflowActive_{};
+    bool storyView_{};
+    std::optional<bool> pressedView_;
+    D2D1_RECT_F ViewBounds(bool story) const;
     bool narrow_{};
     bool stackedDetails_{};
     std::optional<float> scrollGrab_;

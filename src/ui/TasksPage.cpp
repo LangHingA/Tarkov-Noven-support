@@ -201,7 +201,12 @@ std::string_view TasksPage::SelectedTask() const {
 }
 
 D2D1_RECT_F TasksPage::SearchBounds() const {
-    return D2D1::RectF(left_, 84.0F, right_, 122.0F);
+    return D2D1::RectF(left_, 84.0F, right_ - 154.0F, 122.0F);
+}
+
+D2D1_RECT_F TasksPage::ViewBounds(bool story) const {
+    const float x = right_ - 144.0F + (story ? 0.0F : 72.0F);
+    return D2D1::RectF(x, 84.0F, x + 72.0F, 122.0F);
 }
 
 D2D1_RECT_F TasksPage::TaskListBounds() const {
@@ -255,6 +260,7 @@ void TasksPage::Refresh(bool queryChanged) {
     if(!browser_)return;
     BeginScrollbarTransition();
     rows_=browser_->Query(Utf8(search_.Text()),mode_,locale_);traders_.clear();
+    std::erase_if(rows_, [&](const auto& row) { return (row.trader->id == "story") != storyView_; });
     for(const auto& row:rows_)if(std::none_of(traders_.begin(),traders_.end(),[&](const auto* trader){return trader->id==row.trader->id;}))traders_.push_back(row.trader);
     auto selectedTrader = std::find_if(traders_.begin(), traders_.end(), [&](const auto* trader) {return trader->id == traderId_;});
     if (selectedTrader == traders_.end()) {
@@ -264,6 +270,14 @@ void TasksPage::Refresh(bool queryChanged) {
     tasks_.clear();
     const auto* trader = Trader();
     if(trader)for(const auto& row:rows_)if(row.trader->id==trader->id)tasks_.push_back(row.source);
+    if (storyView_) {
+        const std::vector<std::string_view> order{"story-tour", "story-falling-skies", "story-batya",
+            "story-the-unheard", "story-blue-fire", "story-they-are-already-here",
+            "story-accidental-witness", "story-the-labyrinth", "story-the-ticket", "story-boreas"};
+        std::stable_sort(tasks_.begin(), tasks_.end(), [&](const auto* a, const auto* b) {
+            return std::find(order.begin(), order.end(), a->id) < std::find(order.begin(), order.end(), b->id);
+        });
+    }
     auto selectedTask = trader ? std::find_if(tasks_.begin(), tasks_.end(), [&](const auto* task) {return task->id == taskId_;}) : tasks_.end();
     if (!trader || selectedTask == tasks_.end()) {
         taskId_ = tasks_.empty() ? std::string{} : tasks_.front()->id;
@@ -320,6 +334,7 @@ void TasksPage::NavigateTask(std::string_view id,bool remember) {
     if(!browser_)return;
     const auto* target=browser_->Task(mode_,id);
     if(!target)return;
+    storyView_ = target->traderId == "story";
     if(target->id==taskId_)return;
     BeginScrollbarTransition();
     if(remember&&!taskId_.empty())taskHistory_.push_back(taskId_);
@@ -586,6 +601,10 @@ void TasksPage::MouseDown(float x, float y) {
         } else mapDismissPressed_=true;
         return;
     }
+    pressedView_.reset();
+    for (bool story : {true, false}) if (HitNavigationButton(ViewBounds(story), x, y)) {
+        pressedView_ = story; search_.Blur(); return;
+    }
     if (search_.HitTest(SearchBounds(), x, y)) search_.Focus(); else search_.Blur();
     if(Task()&&y>=DetailBounds().top&&y<DetailBounds().bottom){
         for(bool complete:{false,true})if(HitNavigationButton(ProgressButton(complete),x,y)){
@@ -595,7 +614,7 @@ void TasksPage::MouseDown(float x, float y) {
     taskBackPressed_=HitNavigationButton(TaskBackBounds(),x,y,!taskHistory_.empty()
         &&y>=DetailBounds().top&&y<DetailBounds().bottom);
     if(taskBackPressed_)return;
-    if (traderStrip_.Press(x, y)) return;
+    if (!storyView_ && traderStrip_.Press(x, y)) return;
     if (const auto bar = Bar(); bar && x >= bar->track.left && x < bar->track.right
         && y >= bar->track.top && y < bar->track.bottom) {
         scrollGrab_ = y >= bar->thumb.top && y < bar->thumb.bottom ? y - bar->thumb.top
@@ -619,6 +638,15 @@ void TasksPage::MouseDown(float x, float y) {
 }
 
 std::optional<TasksPage::Action> TasksPage::MouseUp(float x, float y) {
+    if (pressedView_) {
+        const bool story = *pressedView_; pressedView_.reset();
+        if (HitNavigationButton(ViewBounds(story), x, y) && storyView_ != story) {
+            storyView_ = story;
+            search_.SetText({}); traderId_.clear(); taskId_.clear();
+            Refresh(true); detailProgress_ = 0.0F;
+        }
+        return {};
+    }
     if(mapObjective_){
         const auto target=pressedTarget_&&pressedTarget_==MapTargetAt(x,y)?pressedTarget_:std::optional<std::string>{};
         bool close=mapDismissPressed_;
@@ -692,6 +720,7 @@ void TasksPage::MouseMove(float x, float y) {
 }
 
 void TasksPage::CancelDrag() {
+    pressedView_.reset();
     pressedProgress_.reset();
     pressedTarget_.reset();mapClosePressed_=mapDismissPressed_=false;
     pressedMapPoint_.reset();
@@ -781,8 +810,15 @@ void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
     const std::unordered_map<std::string,Microsoft::WRL::ComPtr<ID2D1Bitmap>>& images) const {
     const auto sage=D2D1::ColorF(0x65D68A);
     DrawPageHeader(canvas, theme, left_, right_, Tr(TextKey::NavTasks));
-    search_.Draw(canvas, theme, SearchBounds(), Tr(TextKey::TasksSearch), true);
+    search_.Draw(canvas, theme, SearchBounds(), storyView_ ? Tr("tasks.story.search") : Tr(TextKey::TasksSearch), true);
+    for (bool story : {true, false}) {
+        const auto bounds = ViewBounds(story);
+        canvas.Round(bounds, theme.cornerRadius, storyView_ == story ? theme.selected : theme.surface);
+        canvas.CenteredText(Tr(story ? "tasks.view.story" : "tasks.view.traders"), canvas.smallFormat,
+            bounds, storyView_ == story ? theme.accent : theme.secondaryText);
+    }
 
+    if (!storyView_) {
     canvas.target.PushAxisAlignedClip(D2D1::RectF(left_ + 26.0F, kTraderTop, right_ - 26.0F, kTraderBottom),
         D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
     for (std::size_t i = 0; i < traders_.size(); ++i) {
@@ -865,6 +901,26 @@ void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
     };
     drawProgress(left_,middle-14,TaskMarker::Check,Tr("tasks.progress.kappa"),kappa_);
     drawProgress(middle+14,right_,TaskMarker::Firework,Tr("tasks.progress.lightkeeper"),lightkeeper_);
+    } else {
+        const auto counts = traderProgress_.find("story");
+        const ProgressCounts chapters = counts == traderProgress_.end() ? ProgressCounts{} : counts->second;
+        canvas.Round({left_, kTraderTop, right_, kTraderBottom + kProgressHeight - 8.0F},
+            theme.cornerRadius, theme.surface);
+        canvas.Text(Tr("tasks.view.story"), canvas.body,
+            {left_ + 20, kTraderTop + 18, right_ - 20, kTraderTop + 46}, theme.primaryText);
+        canvas.Text(Tr("tasks.story.note"), canvas.smallFormat,
+            {left_ + 20, kTraderTop + 56, right_ - 20, kTraderTop + 82}, theme.secondaryText);
+        canvas.Text(Tr("tasks.story.progress"), canvas.smallFormat,
+            {left_ + 20, kTraderTop + 96, left_ + 130, kTraderTop + 120}, theme.accent);
+        const auto bar = D2D1::RectF(left_ + 130, kTraderTop + 105, right_ - 86, kTraderTop + 109);
+        canvas.Round(bar, 2, theme.accent);
+        if (chapters.completed && chapters.total) {
+            auto fill = bar; fill.right = fill.left + (fill.right - fill.left) * chapters.completed / chapters.total;
+            canvas.Round(fill, 2, sage);
+        }
+        canvas.CenteredText(std::to_wstring(chapters.completed) + L"/" + std::to_wstring(chapters.total),
+            canvas.smallFormat, {right_ - 78, kTraderTop + 96, right_ - 18, kTraderTop + 120}, theme.secondaryText);
+    }
 
     const auto* trader = Trader();
     const auto taskBounds = TaskListBounds();
@@ -997,7 +1053,8 @@ void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
         if(task->kappaRequired)markerLine(TaskMarker::Check,Tr(TextKey::TasksMarkerKappa));
         if(task->lightkeeperRequired)markerLine(TaskMarker::Firework,Tr(TextKey::TasksMarkerLightkeeper));
         if(!task->kappaRequired&&!task->lightkeeperRequired)
-            markerLine(TaskMarker::Blocked,Tr(TextKey::TasksMarkerUnrelated));
+            markerLine(storyView_ ? TaskMarker::Check : TaskMarker::Blocked,
+                storyView_ ? Tr("tasks.view.story") : Tr(TextKey::TasksMarkerUnrelated));
         const auto location=Text(task->locationZh,task->locationEn);
         line(Tr(TextKey::TasksLocation), location.empty()||location==L"—"
             ?Tr(TextKey::TasksAnyLocation):location, innerLeft, markerY, leftWidth);
@@ -1067,7 +1124,7 @@ void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
             }
             textOverflowActive_ |= DrawOverflowText(canvas, Text(objective.descriptionZh, objective.descriptionEn),
                 canvas.body, D2D1::RectF(textLeft, textTop, textRight, textTop + 25.0F),
-                theme.primaryText, showCount, textScrollTime_);
+                theme.primaryText, showCount || storyView_, textScrollTime_);
             std::wstring detail;
             if(hasItem){const auto* item=browser_->Item(objective.itemIds.front());detail=item?Text(item->nameZh,item->nameEn):std::wstring(objective.itemIds.front().begin(),objective.itemIds.front().end());if(objective.count>0){std::wostringstream out;out<<detail<<L" ×"<<objective.count;detail=out.str();}}
             canvas.Text(detail, canvas.smallFormat, D2D1::RectF(textLeft, objectiveY + 34.0F,

@@ -559,5 +559,10 @@
   "updates.download": "Download Update",
   "updates.restart": "Restart and Update",
   "updates.rollback": "Rollback",
-  "updates.restart_confirm": "Close Noven normally and switch the application version? Plugins, settings, history and map resources will be preserved."
+  "updates.restart_confirm": "Close Noven normally and switch the application version? Plugins, settings, history and map resources will be preserved.",
+  "tasks.view.story": "Story",
+  "tasks.view.traders": "Traders",
+  "tasks.story.note": "Community reference · PvE uses the same chapter reference",
+  "tasks.story.progress": "Chapters",
+  "tasks.story.search": "Search chapters or objectives..."
 }

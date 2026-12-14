@@ -559,5 +559,10 @@
   "updates.download": "下载更新",
   "updates.restart": "重启并更新",
   "updates.rollback": "回退到上一版本",
-  "updates.restart_confirm": "正常关闭 Noven 并切换应用版本？插件、设置、历史和地图资源将保留。"
+  "updates.restart_confirm": "正常关闭 Noven 并切换应用版本？插件、设置、历史和地图资源将保留。",
+  "tasks.view.story": "主线",
+  "tasks.view.traders": "商人",
+  "tasks.story.note": "社区参考数据 · 目标暂以英文展示 · PvE沿用同一参考",
+  "tasks.story.progress": "章节进度",
+  "tasks.story.search": "搜索章节或任务目标……"
 }

@@ -178,6 +178,32 @@ int main(int argc,char** argv){
         &&page.LightkeeperProgress().completed==0,"category totals ignore search and unrelated tasks");
     page.SetMode(data::GameMode::Pve);
     Require(page.KappaProgress().completed==0&&page.LightkeeperProgress().completed==1,"category progress follows mode");
+    ui::TasksPage storyPage;
+    storyPage.Initialize(assets/"data", items); storyPage.Prepare(1600,1200,theme);
+    const float right = 1600 - theme.contentPadding;
+    Click(storyPage, {right-144,84,right-72,122});
+    Require(storyPage.SelectedTrader()=="story" && storyPage.SelectedTask()=="story-tour",
+        "story toggle selects first chapter");
+    storyPage.LoadProgress(dir/"story-progress.tsv");
+    Click(storyPage, storyPage.ProgressButton(true));
+    Require(storyPage.Progress()==ui::TasksPage::State::Completed
+        && storyPage.ProgressFor("story").completed==1 && storyPage.KappaProgress().completed==0,
+        "chapter completion updates story totals independently");
+    storyPage.SetMode(data::GameMode::Pve);
+    Require(storyPage.Progress()==ui::TasksPage::State::None && storyPage.ProgressFor("story").completed==0,
+        "story progress remains mode specific");
+    storyPage.SetMode(data::GameMode::Pvp);
+    Require(storyPage.Progress()==ui::TasksPage::State::Completed, "story completion survives mode changes");
+    Click(storyPage, storyPage.ProgressButton(true));
+    Require(storyPage.Progress()==ui::TasksPage::State::None && storyPage.ProgressFor("story").completed==0,
+        "chapter completion can be undone");
+    Require(storyPage.OpenTask("story-the-ticket",data::GameMode::Pvp)
+        && storyPage.SelectedTask()=="story-the-ticket", "story chapter navigation");
+    Click(storyPage, {right-72,84,right,122});
+    Require(storyPage.SelectedTrader()!="story" && !storyPage.SelectedTask().empty(),
+        "trader toggle restores trader task view");
+    Require(storyPage.OpenTask("story-tour",data::GameMode::Pve)
+        && storyPage.SelectedTrader()=="story", "external story navigation selects matching view");
     std::filesystem::remove_all(dir);
     std::cout<<"TaskMapLinksTests PASS\n";
 }
