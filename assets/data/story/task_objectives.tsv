@@ -17,7 +17,7 @@ regular	story-tour	story-tour_68c41dde2ddd4581cfc7531c	story		Talk to Mechanic	0
 regular	story-tour	story-tour_68cd03317ad9451d1d306448	story		[Optional] Find any weapon in raid	0	1
 regular	story-tour	story-tour_69bd8255791d79ab057be056	story		Survive and extract from Factory or visit Factory 3 times	0	0
 regular	story-tour	story-tour_69bd8290da9b3f505b1baac9	story		Visit Factory	0	0
-regular	story-tour	story-tour_68c42742aba9a345346af424	story		Eliminate any target on Woods	0	0
+regular	story-tour	story-tour_68c42742aba9a345346af424	story	在森林击杀任意目标	Eliminate any target on Woods	0	0
 regular	story-tour	story-tour_69bd84e421fa07eadaa652b5	story		Visit Woods	0	0
 regular	story-tour	story-tour_69bd84d0e08ef0a8d3a85950	story		Survive and extract from Woods or visit Woods 3 times	0	0
 regular	story-tour	story-tour_68c427c12529fc8fe8d2ded6	story		Talk to Skier	0	0
@@ -57,9 +57,9 @@ regular	story-falling-skies	story-falling-skies_678fa01c06932e11d6741b80	story		
 regular	story-falling-skies	story-falling-skies_68d5be85d12284307b081760	story		Visit Prapor	0	0
 regular	story-falling-skies	story-falling-skies_68b95c8cf26f696276119422	story		Find the item in raid: Toolset	0	0
 regular	story-falling-skies	story-falling-skies_678fa38cc5377951addd369f	story		Hand over the item to Prapor: Toolset	0	0
-regular	story-falling-skies	story-falling-skies_68b95cad7b5e2749d0f9bd46	story		Find the item in raid: Printed circuit board	0	0
+regular	story-falling-skies	story-falling-skies_68b95cad7b5e2749d0f9bd46	story	在战局中找到物品：印刷电路板	Find the item in raid: Printed circuit board	0	0
 regular	story-falling-skies	story-falling-skies_678fa3a6a65842dba9d420f8	story		Hand over the item to Prapor: Printed circuit board	0	0
-regular	story-falling-skies	story-falling-skies_68b95cca591ec8a847687a27	story		Find the item in raid: Rechargeable battery	0	0
+regular	story-falling-skies	story-falling-skies_68b95cca591ec8a847687a27	story	在战局中找到物品：充电电池	Find the item in raid: Rechargeable battery	0	0
 regular	story-falling-skies	story-falling-skies_678fa3bd675748f2b6d98c7e	story		Hand over the item to Prapor: Rechargeable battery	0	0
 regular	story-falling-skies	story-falling-skies_68bdb3b00deb8afba70216bf	story		Wait for the information from Prapor	0	0
 regular	story-falling-skies	story-falling-skies_68fd39472a6fa09d4555bdc8	story		Find the pilots' transcript	0	0
@@ -204,10 +204,10 @@ regular	story-they-are-already-here	story-they-are-already-here_68bc7db61eac78aa
 regular	story-they-are-already-here	story-they-are-already-here_68e67b3b562f8478deb450af	story		Restore power at the station	0	0
 regular	story-they-are-already-here	story-they-are-already-here_68bea19153b3d0eb64d2003a	story		Turn on the cooling system in the server room	0	0
 regular	story-they-are-already-here	story-they-are-already-here_68e57f11020d1274f717efaf	story		Install a flash drive to download the data	0	0
-regular	story-they-are-already-here	story-they-are-already-here_68bc7f690038ec4d99ec7a77	story		Survive and extract from Interchange	0	0
+regular	story-they-are-already-here	story-they-are-already-here_68bc7f690038ec4d99ec7a77	story	以幸存状态撤离立交桥	Survive and extract from Interchange	0	0
 regular	story-they-are-already-here	story-they-are-already-here_690b27c818894cbda1b19399	story		Bring a flash drive to install in the facility	0	0
 regular	story-they-are-already-here	story-they-are-already-here_6914d59b1bd36f988e0d95be	story		Collect the flash drive from the ARRS station	0	0
-regular	story-they-are-already-here	story-they-are-already-here_691509592ce11cbec81adf13	story		Survive and extract from Interchange	0	0
+regular	story-they-are-already-here	story-they-are-already-here_691509592ce11cbec81adf13	story	以幸存状态撤离立交桥	Survive and extract from Interchange	0	0
 regular	story-they-are-already-here	story-they-are-already-here_68bc802a6df67927e13893a7	story		Hand over the flash drive with data to Mechanic	0	0
 regular	story-they-are-already-here	story-they-are-already-here_6932f2bc6527b555a335e292	story		Collect the flash drive from the ARRS station	0	0
 regular	story-they-are-already-here	story-they-are-already-here_68e5976a0a045554d26a7d8c	story		Investigate ARRS Station 14-4 KORD thoroughly	0	0
@@ -226,7 +226,7 @@ regular	story-accidental-witness	story-accidental-witness_68f117d2c52671056c7693
 regular	story-accidental-witness	story-accidental-witness_68f118992b0bc88a2b4f1f61	story		[Optional] Find the key to the apartment	0	1
 regular	story-accidental-witness	story-accidental-witness_68f1191a5344aa2765f03322	story		Learn more about Skier's accomplice	0	0
 regular	story-accidental-witness	story-accidental-witness_68f11ad800eefa59290cede0	story		Read the documents in Skier's accomplice's apartment	0	0
-regular	story-accidental-witness	story-accidental-witness_68f11af4fdaaf4ef0473e514	story		Survive and extract from Streets of Tarkov	0	0
+regular	story-accidental-witness	story-accidental-witness_68f11af4fdaaf4ef0473e514	story	以幸存状态撤离塔科夫街区	Survive and extract from Streets of Tarkov	0	0
 regular	story-accidental-witness	story-accidental-witness_6907e6e7dfe4440eca8e7c4b	story		[Optional] Investigate the apartment	0	1
 regular	story-accidental-witness	story-accidental-witness_68f3b826eece50a3d96ebb71	story		Report to Skier	0	0
 regular	story-accidental-witness	story-accidental-witness_68f3c0757ce65108fed2f60d	story		Talk to Ragman	0	0
@@ -447,7 +447,7 @@ pve	story-tour	story-tour_68c41dde2ddd4581cfc7531c	story		Talk to Mechanic	0	0
 pve	story-tour	story-tour_68cd03317ad9451d1d306448	story		[Optional] Find any weapon in raid	0	1
 pve	story-tour	story-tour_69bd8255791d79ab057be056	story		Survive and extract from Factory or visit Factory 3 times	0	0
 pve	story-tour	story-tour_69bd8290da9b3f505b1baac9	story		Visit Factory	0	0
-pve	story-tour	story-tour_68c42742aba9a345346af424	story		Eliminate any target on Woods	0	0
+pve	story-tour	story-tour_68c42742aba9a345346af424	story	在森林击杀任意目标	Eliminate any target on Woods	0	0
 pve	story-tour	story-tour_69bd84e421fa07eadaa652b5	story		Visit Woods	0	0
 pve	story-tour	story-tour_69bd84d0e08ef0a8d3a85950	story		Survive and extract from Woods or visit Woods 3 times	0	0
 pve	story-tour	story-tour_68c427c12529fc8fe8d2ded6	story		Talk to Skier	0	0
@@ -487,9 +487,9 @@ pve	story-falling-skies	story-falling-skies_678fa01c06932e11d6741b80	story		Leav
 pve	story-falling-skies	story-falling-skies_68d5be85d12284307b081760	story		Visit Prapor	0	0
 pve	story-falling-skies	story-falling-skies_68b95c8cf26f696276119422	story		Find the item in raid: Toolset	0	0
 pve	story-falling-skies	story-falling-skies_678fa38cc5377951addd369f	story		Hand over the item to Prapor: Toolset	0	0
-pve	story-falling-skies	story-falling-skies_68b95cad7b5e2749d0f9bd46	story		Find the item in raid: Printed circuit board	0	0
+pve	story-falling-skies	story-falling-skies_68b95cad7b5e2749d0f9bd46	story	在战局中找到物品：印刷电路板	Find the item in raid: Printed circuit board	0	0
 pve	story-falling-skies	story-falling-skies_678fa3a6a65842dba9d420f8	story		Hand over the item to Prapor: Printed circuit board	0	0
-pve	story-falling-skies	story-falling-skies_68b95cca591ec8a847687a27	story		Find the item in raid: Rechargeable battery	0	0
+pve	story-falling-skies	story-falling-skies_68b95cca591ec8a847687a27	story	在战局中找到物品：充电电池	Find the item in raid: Rechargeable battery	0	0
 pve	story-falling-skies	story-falling-skies_678fa3bd675748f2b6d98c7e	story		Hand over the item to Prapor: Rechargeable battery	0	0
 pve	story-falling-skies	story-falling-skies_68bdb3b00deb8afba70216bf	story		Wait for the information from Prapor	0	0
 pve	story-falling-skies	story-falling-skies_68fd39472a6fa09d4555bdc8	story		Find the pilots' transcript	0	0
@@ -634,10 +634,10 @@ pve	story-they-are-already-here	story-they-are-already-here_68bc7db61eac78aabb22
 pve	story-they-are-already-here	story-they-are-already-here_68e67b3b562f8478deb450af	story		Restore power at the station	0	0
 pve	story-they-are-already-here	story-they-are-already-here_68bea19153b3d0eb64d2003a	story		Turn on the cooling system in the server room	0	0
 pve	story-they-are-already-here	story-they-are-already-here_68e57f11020d1274f717efaf	story		Install a flash drive to download the data	0	0
-pve	story-they-are-already-here	story-they-are-already-here_68bc7f690038ec4d99ec7a77	story		Survive and extract from Interchange	0	0
+pve	story-they-are-already-here	story-they-are-already-here_68bc7f690038ec4d99ec7a77	story	以幸存状态撤离立交桥	Survive and extract from Interchange	0	0
 pve	story-they-are-already-here	story-they-are-already-here_690b27c818894cbda1b19399	story		Bring a flash drive to install in the facility	0	0
 pve	story-they-are-already-here	story-they-are-already-here_6914d59b1bd36f988e0d95be	story		Collect the flash drive from the ARRS station	0	0
-pve	story-they-are-already-here	story-they-are-already-here_691509592ce11cbec81adf13	story		Survive and extract from Interchange	0	0
+pve	story-they-are-already-here	story-they-are-already-here_691509592ce11cbec81adf13	story	以幸存状态撤离立交桥	Survive and extract from Interchange	0	0
 pve	story-they-are-already-here	story-they-are-already-here_68bc802a6df67927e13893a7	story		Hand over the flash drive with data to Mechanic	0	0
 pve	story-they-are-already-here	story-they-are-already-here_6932f2bc6527b555a335e292	story		Collect the flash drive from the ARRS station	0	0
 pve	story-they-are-already-here	story-they-are-already-here_68e5976a0a045554d26a7d8c	story		Investigate ARRS Station 14-4 KORD thoroughly	0	0
@@ -656,7 +656,7 @@ pve	story-accidental-witness	story-accidental-witness_68f117d2c52671056c769396	s
 pve	story-accidental-witness	story-accidental-witness_68f118992b0bc88a2b4f1f61	story		[Optional] Find the key to the apartment	0	1
 pve	story-accidental-witness	story-accidental-witness_68f1191a5344aa2765f03322	story		Learn more about Skier's accomplice	0	0
 pve	story-accidental-witness	story-accidental-witness_68f11ad800eefa59290cede0	story		Read the documents in Skier's accomplice's apartment	0	0
-pve	story-accidental-witness	story-accidental-witness_68f11af4fdaaf4ef0473e514	story		Survive and extract from Streets of Tarkov	0	0
+pve	story-accidental-witness	story-accidental-witness_68f11af4fdaaf4ef0473e514	story	以幸存状态撤离塔科夫街区	Survive and extract from Streets of Tarkov	0	0
 pve	story-accidental-witness	story-accidental-witness_6907e6e7dfe4440eca8e7c4b	story		[Optional] Investigate the apartment	0	1
 pve	story-accidental-witness	story-accidental-witness_68f3b826eece50a3d96ebb71	story		Report to Skier	0	0
 pve	story-accidental-witness	story-accidental-witness_68f3c0757ce65108fed2f60d	story		Talk to Ragman	0	0

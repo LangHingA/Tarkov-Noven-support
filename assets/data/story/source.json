@@ -4,6 +4,6 @@
   "upstream": "https://tarkov.dev",
   "snapshotDate": "2026-12-06",
   "pve": "Shared PvP reference, not independently verified for PvE",
-  "translation": "Chapter titles translated by Noven; objective text falls back to English",
+  "translation": "Chinese only from matching tarkov.dev locale entries; otherwise English fallback",
   "license": "CC BY-NC-SA 4.0; community data attribution retained"
 }

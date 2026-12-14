@@ -1,0 +1,27 @@
+{
+  "sourceEn": "https://json.tarkov.dev/regular/tasks_en",
+  "sourceZh": "https://json.tarkov.dev/regular/tasks_zh",
+  "checkedDate": "2026-12-14",
+  "enSha256": "5de9dbd8acb3b8653f01607cbad6085d937d1f3c38067202227df057a490688a",
+  "zhSha256": "b13733ab5cb701d0030e7579c430fedb5b1ca41153376a5b66918c3661a15153",
+  "en": {
+    "5cb6f88d86f7747d215f09c1": "Find the item in raid: Rechargeable battery",
+    "5cb6f8de86f7740e9d452685": "Find the item in raid: Printed circuit board",
+    "6848116061809d65b8503617": "Survive and extract from Streets of Tarkov",
+    "68486a0eda4828c0772e337b": "Survive and extract from Interchange",
+    "60e72604a6e322250215f066": "Locate and neutralize Reshala",
+    "5d26fd8886f77469f0445745": "Locate and neutralize Reshala",
+    "6745c9482ac6bee79dca869a": "Eliminate any target on Woods",
+    "6745cbee909d2013670a4a66": "Eliminate any target on Woods"
+  },
+  "zh": {
+    "5cb6f88d86f7747d215f09c1": "在战局中找到物品：充电电池",
+    "5cb6f8de86f7740e9d452685": "在战局中找到物品：印刷电路板",
+    "6848116061809d65b8503617": "以幸存状态撤离塔科夫街区",
+    "68486a0eda4828c0772e337b": "以幸存状态撤离立交桥",
+    "60e72604a6e322250215f066": "找到并消灭Reshala",
+    "5d26fd8886f77469f0445745": "找到并消灭 Reshala",
+    "6745c9482ac6bee79dca869a": "在森林击杀任意目标",
+    "6745cbee909d2013670a4a66": "在森林击杀任意目标"
+  }
+}

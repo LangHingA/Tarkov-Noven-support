@@ -6,10 +6,6 @@ import urllib.request
 from pathlib import Path
 
 SOURCE = "https://raw.githubusercontent.com/tarkovtaskmap/tarkovtaskmap.github.io/main/data-snapshot.js"
-NAMES = {"tour": "初来乍到", "falling-skies": "天降之灾", "batya": "老爹",
-         "the-unheard": "闻所未闻", "blue-fire": "蓝色火焰",
-         "they-are-already-here": "他们已经来了", "accidental-witness": "意外目击者",
-         "the-labyrinth": "迷宫", "the-ticket": "船票", "boreas": "北风"}
 HEADERS = {
     "traders": "mode\tid\tnameZh\tnameEn\timageKey",
     "tasks": "mode\tid\ttraderId\tnameZh\tnameEn\tlocationZh\tlocationEn\tminLevel\texperience\tfaction\tkappaRequired\tlightkeeperRequired",
@@ -21,6 +17,12 @@ HEADERS = {
 
 
 def generate(raw):
+    locales = json.loads(Path(__file__).with_name("dev-locales.json").read_text(encoding="utf-8"))
+    def chinese(text):
+        matches = {locales["zh"][key] for key, value in locales["en"].items()
+                   if value == text and locales["zh"].get(key)}
+        return next(iter(matches)) if len(matches) == 1 else ""
+
     text = raw.decode("utf-8")
     data = json.loads(text[text.index("{"):].strip().rstrip(";"))
     chapters = data["data"]["story"]["chapters"]
@@ -33,9 +35,9 @@ def generate(raw):
         add("traders", (mode, "story", "剧情主线", "Story", ""))
         for chapter in chapters:
             cid = "story-" + chapter["id"]
-            add("tasks", (mode, cid, "story", NAMES[chapter["id"]], chapter["name"], "", "", 0, 0, "Any", 0, 0))
+            add("tasks", (mode, cid, "story", chinese(chapter["name"]), chapter["name"], "", "", 0, 0, "Any", 0, 0))
             for obj in chapter["objectives"]:
-                add("objectives", (mode, cid, cid + "_" + obj["id"], "story", "", ("[Optional] " if obj["type"] == "optional" else "") + obj["text"], 0, int(obj["type"] == "optional")))
+                add("objectives", (mode, cid, cid + "_" + obj["id"], "story", ("[可选] " if obj["type"] == "optional" else "") + chinese(obj["text"]) if chinese(obj["text"]) else "", ("[Optional] " if obj["type"] == "optional" else "") + obj["text"], 0, int(obj["type"] == "optional")))
         for cid, prev in (("falling-skies", "tour"), ("the-ticket", "falling-skies")):
             add("requirements", (mode, "story-" + cid, "story-" + prev))
     return {f"task_{k}.tsv": "\n".join(v) + "\n" for k, v in rows.items()}
@@ -55,7 +57,7 @@ def main():
         "source": SOURCE, "sha256": hashlib.sha256(raw).hexdigest(),
         "upstream": "https://tarkov.dev", "snapshotDate": "2026-12-06",
         "pve": "Shared PvP reference, not independently verified for PvE",
-        "translation": "Chapter titles translated by Noven; objective text falls back to English",
+        "translation": "Chinese only from matching tarkov.dev locale entries; otherwise English fallback",
         "license": "CC BY-NC-SA 4.0; community data attribution retained"
     }, indent=2) + "\n", encoding="utf-8")
 
