@@ -6,6 +6,8 @@
 #include "ui/TabSelectionAnimation.h"
 #include "data/TaskBrowser.h"
 #include "data/TaskMapLinks.h"
+#include "data/TaskProgress.h"
+#include <set>
 
 #include <optional>
 #include <unordered_map>
@@ -17,7 +19,12 @@ namespace noven::ui {
 // The page owns selection and scroll state only; the read-only catalog owns task identity and content.
 class TasksPage final {
 public:
-    struct Action {enum class Destination {Prices,Map};Destination destination;std::string id;data::GameMode mode{data::GameMode::Pvp};};
+    struct Action {enum class Destination {Prices,Map,Progress};Destination destination;std::string id;data::GameMode mode{data::GameMode::Pvp};};
+    using State=data::TaskProgress::State;
+    void LoadProgress(const std::filesystem::path& path){saveFailed_=!progress_.Load(path);}
+    State Progress() const;
+    std::set<std::string> TrackedPoints(data::GameMode mode) const;
+    D2D1_RECT_F ProgressButton(bool complete) const;
     void SetMode(data::GameMode mode);
     void SetMapLinks(const data::MapCatalog& catalog,data::GameMode mode=data::GameMode::Pvp);
     struct MapTargetRow {std::string id;std::wstring title,source;D2D1_RECT_F bounds;};
@@ -93,6 +100,10 @@ private:
     [[nodiscard]] float TaskMaximum() const;
 
     SearchBox search_;
+    data::TaskProgress progress_;
+    bool saveFailed_{};
+    std::optional<bool> pressedProgress_;
+    std::string FirstTarget() const;
     data::TaskCatalog catalog_;
     data::TaskMapLinks mapLinks_;
     data::TaskMapLinks pveMapLinks_;

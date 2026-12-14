@@ -51,6 +51,16 @@ int main(int argc,char** argv){
     for(const wchar_t c:std::wstring(L"Pathfinder"))Require(page.Char(c),"task query accepts text");
     page.Prepare(1600,1200,theme);
     Require(page.SelectedTask()==task,"fixture task selected by search");
+    page.LoadProgress(dir/"ui-progress.tsv");
+    const auto tracking=Click(page,page.ProgressButton(false));
+    Require(tracking&&tracking->destination==ui::TasksPage::Action::Destination::Progress&&!tracking->id.empty()
+        &&page.TrackedPoints(page.Mode()).size()==13,"track all linked objectives");
+    Require(Click(page,page.ProgressButton(true))&&page.Progress()==ui::TasksPage::State::Completed
+        &&page.TrackedPoints(page.Mode()).empty(),"completion clears all highlights");
+    Require(!Click(page,page.ProgressButton(false)),"completed task cannot be tracked");
+    Require(Click(page,page.ProgressButton(true))&&page.Progress()==ui::TasksPage::State::None,"undo completion");
+    Require(Click(page,page.ProgressButton(false))&&Click(page,page.ProgressButton(false))
+        &&page.TrackedPoints(page.Mode()).empty(),"untrack clears all highlights");
     const auto row=page.ObjectiveBounds(objective),singleRow=page.ObjectiveBounds(single);
     Require(row&&singleRow,"objective bounds available");
     const auto singleAction=Click(page,*singleRow);

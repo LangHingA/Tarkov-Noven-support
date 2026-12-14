@@ -374,7 +374,7 @@ float TasksPage::DetailHeight() const {
     const float inner = (std::max)(200.0F, viewport.right - viewport.left - 56.0F);
     const float chainY=28.0F+184.0F+24.0F*static_cast<float>(MarkerRows(*task))+47.0F
         +ChainEntriesHeight(task->prerequisites.size())+ChainEntriesHeight(Unlocks().size());
-    const float objectiveY=(stackedDetails_?chainY+20.0F:28.0F)+46.0F+ObjectiveRowsHeight(*task);
+    const float objectiveY=(stackedDetails_?chainY+20.0F:76.0F)+46.0F+ObjectiveRowsHeight(*task);
     const auto rewards=Rewards();
     const float rewardsTop=stackedDetails_?objectiveY+24.0F:(std::max)(chainY,objectiveY)+26.0F;
     const float rewardsHeight=47.0F+RewardGroupHeight(rewards.direct.size(),inner)
@@ -476,7 +476,7 @@ std::optional<std::string> TasksPage::RewardItemAt(float x,float y) const {
     const float chainY=viewport.top-scroll_+28.0F+184.0F
         +24.0F*static_cast<float>(MarkerRows(*task))+47.0F
         +ChainEntriesHeight(task->prerequisites.size())+ChainEntriesHeight(Unlocks().size());
-    const float objectiveY=(stackedDetails_?chainY+20.0F:viewport.top-scroll_+28.0F)
+    const float objectiveY=(stackedDetails_?chainY+20.0F:viewport.top-scroll_+76.0F)
         +46.0F+ObjectiveRowsHeight(*task);
     float rewardY=(stackedDetails_?objectiveY+24.0F:(std::max)(chainY,objectiveY)+26.0F)+47.0F;
     const auto rewards=Rewards();const auto columns=RewardColumns(innerWidth);
@@ -506,7 +506,7 @@ std::optional<D2D1_RECT_F> TasksPage::ObjectiveBounds(std::string_view id) const
     const float column=stackedDetails_?left:left+leftWidth+26;
     const float chainEnd=viewport.top-scroll_+28+184+24*static_cast<float>(MarkerRows(*task))+47
         +ChainEntriesHeight(task->prerequisites.size())+ChainEntriesHeight(Unlocks().size());
-    float y=(stackedDetails_?chainEnd+20:viewport.top-scroll_+28)+46;
+    float y=(stackedDetails_?chainEnd+20:viewport.top-scroll_+76)+46;
     for(const auto& objective:task->objectives){const float height=objective.itemIds.empty()?54.0F:70.0F;
         if(objective.id==id)return D2D1_RECT_F{column,y,viewport.right-28,y+height};y+=height+8;}
     return {};
@@ -519,7 +519,41 @@ std::optional<std::string> TasksPage::ObjectiveMapPointAt(float x,float y) const
         if(row&&x>=row->left&&x<row->right&&y>=row->top&&y<row->bottom)return objective.id;}
     return {};
 }
+TasksPage::State TasksPage::Progress() const {
+    const auto* task=Task();
+    return task?progress_.Get({task->mode,task->id}):State::None;
+}
+
+std::string TasksPage::FirstTarget() const {
+    if(const auto* task=Task())for(const auto& objective:task->objectives){
+        const auto ids=MapLinks().Targets(task->id,objective.id);
+        if(!ids.empty())return ids.front();
+    }
+    return {};
+}
+
+std::set<std::string> TasksPage::TrackedPoints(data::GameMode mode) const {
+    const auto structure=catalog_.StructureMode(mode);
+    const auto& links=mode==data::GameMode::Pve?pveMapLinks_:mapLinks_;
+    std::set<std::string> result;
+    for(const auto& task:catalog_.Tasks()){
+        if(task.mode!=structure||progress_.Get({task.mode,task.id})!=State::Tracked)continue;
+        for(const auto& objective:task.objectives){
+            const auto ids=links.Targets(task.id,objective.id);
+            result.insert(ids.begin(),ids.end());
+        }
+    }
+    return result;
+}
+
+D2D1_RECT_F TasksPage::ProgressButton(bool complete) const {
+    const auto bounds=DetailBounds();
+    const float top=bounds.top-scroll_+25,right=bounds.right-28-(complete?0:108);
+    return {right-100,top,right,top+36};
+}
+
 void TasksPage::MouseDown(float x, float y) {
+    pressedProgress_.reset();
     pressedMapPoint_.reset();
     pressedTrader_.reset(); pressedTask_.reset(); pressedChain_.reset(); pressedRewardItem_.reset(); pressedArrow_.reset(); scrollGrab_.reset(); taskScrollGrab_.reset();
     if(mapObjective_){
@@ -533,6 +567,11 @@ void TasksPage::MouseDown(float x, float y) {
         return;
     }
     if (search_.HitTest(SearchBounds(), x, y)) search_.Focus(); else search_.Blur();
+    if(Task()&&y>=DetailBounds().top&&y<DetailBounds().bottom){
+        for(bool complete:{false,true})if(HitNavigationButton(ProgressButton(complete),x,y)){
+            pressedProgress_=complete;return;
+        }
+    }
     taskBackPressed_=HitNavigationButton(TaskBackBounds(),x,y,!taskHistory_.empty()
         &&y>=DetailBounds().top&&y<DetailBounds().bottom);
     if(taskBackPressed_)return;
@@ -571,6 +610,22 @@ std::optional<TasksPage::Action> TasksPage::MouseUp(float x, float y) {
         if(target||close)CloseMapTargets();
         if(target)return Action{Action::Destination::Map,*target,mode_};
         return {};
+    }
+    if(pressedProgress_){
+        const bool complete=*pressedProgress_;pressedProgress_.reset();
+        const auto* task=Task();
+        if(!task||y<DetailBounds().top||y>=DetailBounds().bottom||!HitNavigationButton(ProgressButton(complete),x,y))return {};
+        const auto state=Progress();
+        const auto desired=complete?State::Completed:State::Tracked;
+        const auto next=state==desired?State::None:desired;
+        std::string target;
+        if(next==State::Tracked){
+            target=FirstTarget();
+            if(state==State::Completed||target.empty())return {};
+        }
+        saveFailed_=!progress_.Set({task->mode,task->id},next);
+        if(saveFailed_)return {};
+        return Action{Action::Destination::Progress,target,mode_};
     }
     if(taskBackPressed_){
         taskBackPressed_=false;
@@ -616,6 +671,7 @@ void TasksPage::MouseMove(float x, float y) {
 }
 
 void TasksPage::CancelDrag() {
+    pressedProgress_.reset();
     pressedTarget_.reset();mapClosePressed_=mapDismissPressed_=false;
     pressedMapPoint_.reset();
     traderStrip_.Release();
@@ -763,9 +819,13 @@ void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
     textOverflowActive_=false;
     if (!narrow_) canvas.Round(taskBounds, theme.cornerRadius, theme.surface);
     canvas.target.PushAxisAlignedClip(taskBounds, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+    const auto sage=D2D1::ColorF(0x91B38B);
+    const auto state=Progress();
+    const auto taskAccent=state==State::Completed?sage:theme.accent;
     const auto oldAlign = canvas.body.GetTextAlignment();
     canvas.body.SetTextAlignment(narrow_ ? DWRITE_TEXT_ALIGNMENT_CENTER : DWRITE_TEXT_ALIGNMENT_LEADING);
     for (std::size_t i = 0; trader && i < tasks_.size(); ++i) {
+        const bool finished=progress_.Get({tasks_[i]->mode,tasks_[i]->id})==State::Completed;
         const auto marker=tasks_[i]->kappaRequired?TaskMarker::Check
             :tasks_[i]->lightkeeperRequired?TaskMarker::Firework:TaskMarker::Blocked;
         const float weight = taskAnimation_.Weight(i);
@@ -779,6 +839,7 @@ void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
                 x + kTaskWidth, taskBounds.bottom - 9.0F), 7.0F,
                 D2D1::ColorF(theme.selected.r, theme.selected.g, theme.selected.b,
                     0.35F + weight * 0.45F));
+            if(finished)canvas.Fill({x+30,taskBounds.bottom-5,x+kTaskWidth-30,taskBounds.bottom-3},sage);
             DrawTaskMarker(canvas,D2D1::Point2F(x+15.0F,taskBounds.top+26.0F),marker,color);
             textOverflowActive_|=DrawOverflowText(canvas,Text(tasks_[i]->nameZh,tasks_[i]->nameEn),canvas.body,
                 D2D1::RectF(x+29.0F,taskBounds.top+13.0F,x+kTaskWidth-8.0F,taskBounds.bottom-10.0F),color,
@@ -790,6 +851,7 @@ void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
             if (weight > 0.08F) canvas.Round(row, 7.0F,
                 D2D1::ColorF(theme.selected.r, theme.selected.g, theme.selected.b,
                     0.35F + weight * 0.45F));
+            if(finished)canvas.Fill({row.left,y+9,row.left+3,y+41},sage);
             DrawTaskMarker(canvas,D2D1::Point2F(row.left+20.0F,row.top+25.0F),marker,color);
             textOverflowActive_|=DrawOverflowText(canvas,Text(tasks_[i]->nameZh,tasks_[i]->nameEn),canvas.body,
                 D2D1::RectF(row.left+36.0F,row.top+13.0F,row.right-10.0F,row.bottom-8.0F),color,
@@ -800,12 +862,12 @@ void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
         if (narrow_) {
             const float x = taskBounds.left + taskAnimation_.Position() * kTaskPitch - taskScroll_;
             canvas.Fill(D2D1::RectF(x + 30.0F, taskBounds.bottom - 5.0F,
-                x + kTaskWidth - 30.0F, taskBounds.bottom - 3.0F), theme.accent);
+                x + kTaskWidth - 30.0F, taskBounds.bottom - 3.0F), taskAccent);
         } else {
             const float y = taskBounds.top + 12.0F
                 + taskAnimation_.Position() * kVerticalTaskPitch - taskScroll_;
             canvas.Fill(D2D1::RectF(taskBounds.left + 10.0F, y + 9.0F,
-                taskBounds.left + 13.0F, y + 41.0F), theme.accent);
+                taskBounds.left + 13.0F, y + 41.0F), taskAccent);
         }
     }
     canvas.body.SetTextAlignment(oldAlign);
@@ -844,9 +906,9 @@ void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
         const float leftWidth = stackedDetails_ ? innerWidth : (innerWidth - gap) * 0.42F;
         const float rightColumn = stackedDetails_ ? innerLeft : innerLeft + leftWidth + gap;
         const float rightWidth = stackedDetails_ ? innerWidth : innerWidth - leftWidth - gap;
-        const auto sectionTitle = [&](std::wstring_view title, float x, float y, float width) {
+        const auto sectionTitle = [&](std::wstring_view title, float x, float y, float width,bool information=false) {
             canvas.Text(title, canvas.label, D2D1::RectF(x, y, x + width, y + 29.0F), theme.primaryText);
-            canvas.Fill(D2D1::RectF(x, y + 31.0F, x + 38.0F, y + 33.0F), theme.accent);
+            canvas.Fill(D2D1::RectF(x, y + 31.0F, x + 38.0F, y + 33.0F), information?taskAccent:theme.accent);
         };
         const auto line = [&](std::wstring_view label, std::wstring_view value, float x, float y, float width) {
             canvas.Text(label, canvas.smallFormat, D2D1::RectF(x, y, x + 100.0F, y + 25.0F), theme.secondaryText);
@@ -856,7 +918,20 @@ void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
         if(!taskHistory_.empty())DrawNavigationButton(canvas,theme,TaskBackBounds(),
             NavigationGlyph::Back,true,taskBackHovered_,taskBackPressed_);
         const float headerInset=taskHistory_.empty()?0.0F:40.0F;
-        sectionTitle(Tr(TextKey::TasksInformation), innerLeft+headerInset, informationTop, leftWidth-headerInset);
+        sectionTitle(Tr(TextKey::TasksInformation), innerLeft+headerInset, informationTop, leftWidth-headerInset,true);
+        const bool tracked=state==State::Tracked,completed=state==State::Completed;
+        const bool missing=!tracked&&FirstTarget().empty();
+        for(bool complete:{false,true}){
+            const auto r=ProgressButton(complete);
+            const bool active=complete?completed:tracked;
+            const auto key=complete?(completed?"tasks.undo":"tasks.complete"):
+                tracked?"tasks.untrack":missing?"tasks.no_point":"tasks.track";
+            const auto color=complete&&completed?sage:!complete&&(missing||completed)?theme.secondaryText:theme.accent;
+            canvas.Round(r,8,active||pressedProgress_==complete?theme.selected:theme.background);
+            canvas.CenteredText(Tr(key),canvas.smallFormat,r,color);
+        }
+        if(saveFailed_)canvas.Text(Tr("tasks.save_error"),canvas.smallFormat,
+            {innerRight-208,base,innerRight,base+24},theme.accent);
         canvas.Text(Text(task->nameZh,task->nameEn), canvas.label, D2D1::RectF(innerLeft, informationTop + 47.0F,
             innerLeft + leftWidth, informationTop + 78.0F), theme.primaryText);
         canvas.Text(Text(trader->nameZh,trader->nameEn)+L" · "+std::wstring(task->faction.begin(),task->faction.end()), canvas.smallFormat, D2D1::RectF(innerLeft, informationTop + 79.0F,
@@ -904,7 +979,7 @@ void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
         const auto unlocks=Unlocks();
         chain(Tr(TextKey::TasksUnlocks), unlocks);
 
-        const float objectivesTop = stackedDetails_ ? chainY + 20.0F : informationTop;
+        const float objectivesTop = stackedDetails_ ? chainY + 20.0F : informationTop+48;
         sectionTitle(Tr(TextKey::TasksObjectives), rightColumn, objectivesTop, rightWidth);
         float objectiveY = objectivesTop + 46.0F;
         for (const auto& objective : task->objectives) {
