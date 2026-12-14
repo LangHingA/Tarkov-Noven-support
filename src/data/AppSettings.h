@@ -13,6 +13,11 @@ struct AppSettings final {
     UINT scanKey{VK_F2},scanModifiers{};
     std::filesystem::path gameDirectory;
     int mapCorner{1},mapSize{320};
+    struct MapFrame {
+        int x{},y{},width{},height{};
+        bool operator==(const MapFrame&) const = default;
+    };
+    std::optional<MapFrame> mapFrame;
     bool operator==(const AppSettings&) const = default;
     static bool ValidKey(UINT key) noexcept {
         return (key>=VK_F1&&key<=VK_F24)||(key>='0'&&key<='9')||(key>='A'&&key<='Z');
@@ -21,6 +26,7 @@ struct AppSettings final {
         return static_cast<int>(mode)>=0&&static_cast<int>(mode)<=2&&ValidKey(scanKey)
             &&!(scanModifiers&~(MOD_CONTROL|MOD_ALT|MOD_SHIFT|MOD_WIN))
             &&mapCorner>=0&&mapCorner<4&&(mapSize==240||mapSize==320||mapSize==420)
+            &&(!mapFrame||(mapFrame->x>=0&&mapFrame->y>=0&&mapFrame->width>=180&&mapFrame->height>=140))
             &&(gameDirectory.empty()||gameDirectory.is_absolute());
     }
     std::string Encode() const {
@@ -28,6 +34,8 @@ struct AppSettings final {
         return "{\"schemaVersion\":1,\"mode\":"+std::to_string(static_cast<int>(mode))
             +",\"scanKey\":"+std::to_string(scanKey)+",\"scanModifiers\":"+std::to_string(scanModifiers)
             +",\"mapCorner\":"+std::to_string(mapCorner)+",\"mapSize\":"+std::to_string(mapSize)
+            +(mapFrame?",\"mapFrame\":["+std::to_string(mapFrame->x)+","+std::to_string(mapFrame->y)+","
+                +std::to_string(mapFrame->width)+","+std::to_string(mapFrame->height)+"]":"")
             +",\"gameDirectory\":"+raid::json::Quote(std::string(path.begin(),path.end()))+"}";
     }
     static std::optional<AppSettings> Decode(std::string_view text) {
@@ -47,6 +55,12 @@ struct AppSettings final {
                 const auto size=value.At("mapSize").Int();
                 if(size!=240&&size!=320&&size!=420)return {};
                 result.mapSize=static_cast<int>(size);
+            }
+            if(value.object.contains("mapFrame")){
+                const auto& frame=value.At("mapFrame").array;
+                if(frame.size()!=4)return {};
+                for(const auto& n:frame)if(n.Int()<0||n.Int()>INT_MAX)return {};
+                result.mapFrame=MapFrame{int(frame[0].Int()),int(frame[1].Int()),int(frame[2].Int()),int(frame[3].Int())};
             }
             const auto path=value.At("gameDirectory").String();
             result.gameDirectory=std::filesystem::path(std::u8string(path.begin(),path.end()));

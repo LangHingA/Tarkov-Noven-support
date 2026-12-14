@@ -12,6 +12,10 @@ int main() try {
     chosen.gameDirectory=L"E:\\游戏\\Escape from Tarkov";
     Check(AppSettings::Decode(chosen.Encode())==chosen);
     Check(!AppSettings::Decode("{}"));Check(!AppSettings::Decode(std::string(65537,'x')));
+    chosen.mapFrame=AppSettings::MapFrame{117,256,395,202};
+    Check(AppSettings::Decode(chosen.Encode())==chosen);
+    invalid=chosen;invalid.mapFrame->width=0;Check(!AppSettings::Decode(invalid.Encode()));
+    invalid=chosen;invalid.mapFrame->y=-1;Check(!AppSettings::Decode(invalid.Encode()));
     auto malformed=chosen;malformed.scanKey=VK_ESCAPE;Check(!AppSettings::Decode(malformed.Encode()));
     malformed=chosen;malformed.gameDirectory=L"relative";Check(!AppSettings::Decode(malformed.Encode()));
     const auto root=std::filesystem::temp_directory_path()/("noven-settings-"+std::to_string(GetCurrentProcessId()));
