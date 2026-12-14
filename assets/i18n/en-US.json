@@ -374,6 +374,8 @@
   "tasks.no_point": "No location",
   "tasks.save_error": "Could not save progress",
   "tasks.map.focus": "Show on map",
+  "tasks.progress.kappa": "Kappa",
+  "tasks.progress.lightkeeper": "Lightkeeper",
   "tasks.marker.kappa": "3×4 secure-container task",
   "tasks.marker.lightkeeper": "“Fairy wand” task",
   "tasks.marker.unrelated": "Not required for either chain",

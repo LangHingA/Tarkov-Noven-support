@@ -14,10 +14,11 @@ namespace noven::ui {
 namespace {
 constexpr float kTraderTop = 136.0F;
 constexpr float kTraderBottom = 256.0F;
-constexpr float kCompactTaskTop = 264.0F;
-constexpr float kCompactTaskBottom = 316.0F;
-constexpr float kCompactDetailTop = 328.0F;
-constexpr float kWideDetailTop = 274.0F;
+constexpr float kProgressHeight = 34.0F;
+constexpr float kCompactTaskTop = 264.0F + kProgressHeight;
+constexpr float kCompactTaskBottom = 316.0F + kProgressHeight;
+constexpr float kCompactDetailTop = 328.0F + kProgressHeight;
+constexpr float kWideDetailTop = 274.0F + kProgressHeight;
 constexpr float kTaskRailGap = 16.0F;
 constexpr float kTaskPitch = 158.0F;
 constexpr float kTaskWidth = 150.0F;
@@ -81,7 +82,7 @@ void DrawTaskMarker(const UiCanvas& canvas,D2D1_POINT_2F center,TaskMarker marke
 
 void TasksPage::Initialize(const std::filesystem::path& directory,const data::ItemCatalog& items) {
     std::wstring error;if(!catalog_.Load(directory,error))common::DebugLog(error);
-    RefreshTraderProgress();
+    RefreshProgress();
     browser_=std::make_unique<data::TaskBrowser>(catalog_,items);Refresh();
 }
 
@@ -98,7 +99,7 @@ void TasksPage::SetMode(data::GameMode mode) {
     if(mode_==mode)return;
     const auto previousTask=taskId_;
     mode_=mode;
-    RefreshTraderProgress();
+    RefreshProgress();
     if(browser_)if(const auto* task=browser_->Task(mode_,taskId_))traderId_=task->traderId;
     Refresh();
     if(taskId_!=previousTask)scroll_=scrollTarget_=0.0F;
@@ -521,15 +522,20 @@ std::optional<std::string> TasksPage::ObjectiveMapPointAt(float x,float y) const
         if(row&&x>=row->left&&x<row->right&&y>=row->top&&y<row->bottom)return objective.id;}
     return {};
 }
-void TasksPage::RefreshTraderProgress(){
+void TasksPage::RefreshProgress(){
     // 搜索只过滤可见任务，商人总进度始终按当前模式的完整目录计算。
     // Searching filters visible rows while progress uses the entire current mode catalog.
-    traderProgress_.clear();
+    traderProgress_.clear();kappa_={};lightkeeper_={};
     const auto structure=catalog_.StructureMode(mode_);
     for(const auto& task:catalog_.Tasks())if(task.mode==structure){
-        auto& counts=traderProgress_[task.traderId];
-        ++counts.total;
-        if(progress_.Get({task.mode,task.id})==State::Completed)++counts.completed;
+        const bool completed=progress_.Get({task.mode,task.id})==State::Completed;
+        const auto add=[completed](ProgressCounts& counts){
+            ++counts.total;
+            if(completed)++counts.completed;
+        };
+        add(traderProgress_[task.traderId]);
+        if(task.kappaRequired)add(kappa_);
+        if(task.lightkeeperRequired)add(lightkeeper_);
     }
 }
 
@@ -639,7 +645,7 @@ std::optional<TasksPage::Action> TasksPage::MouseUp(float x, float y) {
         }
         saveFailed_=!progress_.Set({task->mode,task->id},next);
         if(saveFailed_)return {};
-        if(complete)RefreshTraderProgress();
+        if(complete)RefreshProgress();
         return Action{Action::Destination::Progress,target,mode_};
     }
     if(taskBackPressed_){
@@ -840,6 +846,25 @@ void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
         DrawNavigationButton(canvas, theme, TraderArrowBounds(direction),
             direction < 0 ? NavigationGlyph::Left : NavigationGlyph::Right,
             traderStrip_.CanMove(direction), hoveredArrow_ == direction, pressedArrow_ == direction);
+
+    const float middle=(left_+right_)*.5F;
+    const auto drawProgress=[&](float left,float right,TaskMarker marker,std::wstring_view label,ProgressCounts counts){
+        const float y=kTraderBottom+19;
+        DrawTaskMarker(canvas,{left+9,y},marker,theme.accent);
+        const float start=left+(marker==TaskMarker::Check?80.0F:110.0F);
+        canvas.Text(label,canvas.smallFormat,{left+23,y-12,start-4,y+12},theme.primaryText);
+        const auto bar=D2D1::RectF(start,y-2,right-58,y+2);
+        canvas.Round(bar,2,theme.accent);
+        if(counts.completed){
+            auto fill=bar;
+            fill.right=bar.left+(bar.right-bar.left)*counts.completed/counts.total;
+            canvas.Round(fill,2,sage);
+        }
+        canvas.CenteredText(std::to_wstring(counts.completed)+L"/"+std::to_wstring(counts.total),
+            canvas.smallFormat,{right-54,y-12,right,y+12},counts.completed?sage:theme.secondaryText);
+    };
+    drawProgress(left_,middle-14,TaskMarker::Check,Tr("tasks.progress.kappa"),kappa_);
+    drawProgress(middle+14,right_,TaskMarker::Firework,Tr("tasks.progress.lightkeeper"),lightkeeper_);
 
     const auto* trader = Trader();
     const auto taskBounds = TaskListBounds();

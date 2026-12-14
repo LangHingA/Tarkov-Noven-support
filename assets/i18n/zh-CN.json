@@ -374,6 +374,8 @@
   "tasks.no_point": "无点位",
   "tasks.save_error": "任务进度保存失败",
   "tasks.map.focus": "地图定位",
+  "tasks.progress.kappa": "3×4 任务",
+  "tasks.progress.lightkeeper": "仙女棒任务",
   "tasks.marker.kappa": "3×4 保险箱任务",
   "tasks.marker.lightkeeper": "“仙女棒”任务",
   "tasks.marker.unrelated": "非 3×4 / “仙女棒”任务",

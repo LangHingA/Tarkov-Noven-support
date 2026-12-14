@@ -171,6 +171,13 @@ int main(int argc,char** argv){
         &&reloaded.Load(file)&&reloaded.Get(regular)==State::Tracked&&reloaded.Get(pveKey)==State::Completed,"independent persistent task modes");
     Require(reloaded.Set(regular,State::Completed)&&reloaded.Set(pveKey,State::None)&&progress.Load(file)
         &&progress.Get(regular)==State::Completed&&progress.Get(pveKey)==State::None,"complete and undo survive reload");
+    Require(progress.Set({"regular","59675ea386f77414b32bded2"},State::Completed)
+        &&progress.Set({"pve","625d6ff5ddc94657c21a1625"},State::Completed),"seed separate category progress");
+    page.LoadProgress(file);
+    Require(page.KappaProgress().completed==1&&page.KappaProgress().total>1
+        &&page.LightkeeperProgress().completed==0,"category totals ignore search and unrelated tasks");
+    page.SetMode(data::GameMode::Pve);
+    Require(page.KappaProgress().completed==0&&page.LightkeeperProgress().completed==1,"category progress follows mode");
     std::filesystem::remove_all(dir);
     std::cout<<"TaskMapLinksTests PASS\n";
 }

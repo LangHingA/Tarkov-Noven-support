@@ -373,13 +373,14 @@ int wmain(int argc, wchar_t** argv) try {
             Require(tasks.Char(c),"Tasks chain source search accepts text");
         Require(tasks.SelectedTask()=="59675ea386f77414b32bded2","Tasks chain source selected");
         Require(tasks.Key(VK_ESCAPE,false),"Tasks chain source remains selected after clearing query");
-        tasks.Prepare(1400,700,theme);
+        tasks.Prepare(1400,760,theme);
         const float taskLeft=theme.sidebarWidth+theme.contentPadding;
         const float taskRight=1400.0F-theme.contentPadding;
         const float taskRail=(taskRight-taskLeft-16.0F)*0.21F;
         const float chainX=taskLeft+taskRail+16.0F+48.0F;
-        tasks.MouseDown(chainX,660.0F);
-        (void)tasks.MouseUp(chainX,660.0F);
+        const float chainY=tasks.ProgressButton(false).top+361.0F;
+        tasks.MouseDown(chainX,chainY);
+        (void)tasks.MouseUp(chainX,chainY);
         Require(tasks.SelectedTask()=="596760e186f7741e11214d58",
             "clicking a follow-up row navigates by stable task ID");
         Require(tasks.GoBackTask()&&tasks.SelectedTask()=="59675ea386f77414b32bded2",
@@ -653,7 +654,7 @@ int wmain(int argc, wchar_t** argv) try {
             Require(ui.MouseWheel(static_cast<int>((objectiveRow->left+40)*scale),static_cast<int>((height-50)*scale),wheel),"task detail scroll reveals linked row");
             for(int i=0;i<60&&ui.AnimationActive();++i){Sleep(16);if(!ui.AnimationTick())break;}ui.Paint();objectiveRow=ui.Tasks().ObjectiveBounds(objectiveId);
         }
-        Require(objectiveRow->top>=274&&objectiveRow->top+12<height-24,"task map link is visible after scroll");
+        Require(objectiveRow->top>=308&&objectiveRow->top+12<height-24,"task map link is visible after scroll");
         const auto sourceScroll=ui.Tasks().Scroll();const auto sourceQuery=ui.Tasks().QueryText();
         Require(!click(objectiveRow->left+40,objectiveRow->top+12)&&ui.ActivePage()==BuiltinPageId::Map&&ui.CanGoBack(),"native task objective click navigates to map with contextual back");
         Require(ui.Map().SelectedPoint()&&ui.Map().SelectedPoint()->category==MapPointCategory::Task,"task navigation reveals selected map target");
