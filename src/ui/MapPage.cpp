@@ -433,7 +433,7 @@ void MapPage::DrawLiveMap(ID2D1RenderTarget& target,ID2D1SolidColorBrush& brush,
     target.Clear(D2D1::ColorF(0x171614));
     if(floors_.empty()||images_.size()!=floors_.size())return;
     const auto extent=preview.width?preview:target.GetSize();
-    const float size=extent.width,area=extent.height-26;
+    const float size=extent.width,area=extent.height-34;
     auto index=FloorIndex();
     if(location_)for(std::size_t i=0;i<floors_.size();++i)if(floors_[i].id==location_->floor)index=i;
     const auto& image=filters_.satellite?upper_images_[index]:images_[index];
@@ -454,7 +454,7 @@ void MapPage::DrawLiveMap(ID2D1RenderTarget& target,ID2D1SolidColorBrush& brush,
     const auto key=!ready?"map.no_background":!screenshots_?"map.live":screenshots_->unavailable?"map.folder_missing":
         outside_?"map.outside":location_?"map.last_capture":"map.wait_capture";
     const auto label=floors_[index].label+L"  ·  "+Tr(key);
-    UiCanvas{target,brush,font,font,font,font,font}.Text(label,font,{10,area,size-6,area+26},D2D1::ColorF(0xE4C282));
+    UiCanvas{target,brush,font,font,font,font,font}.Text(label,font,{12,area,size-6,area+34},D2D1::ColorF(0xE4C282));
 }
 void MapPage::Draw(const UiCanvas& canvas,const UiTheme& theme) const {
     DrawPageHeader(canvas,theme,layout_.search.left,layout_.search.right,Tr(TextKey::NavMap));

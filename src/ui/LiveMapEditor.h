@@ -7,7 +7,15 @@ namespace noven::ui {
 // 黑幕和地图共用虚拟桌面坐标。拖动只更新草稿，确认时才转回游戏客户区坐标。
 // The backdrop and draft share virtual desktop coordinates. Only confirmation commits game-relative bounds.
 class LiveMapEditor final {
-    HWND hwnd_{};
+    HWND hwnd_{},backdrop_{};
+    // 只给背景加透明度，地图和操作按钮保持不透明。
+    // Clip the opaque editor to the map, above a separate translucent input shield.
+    bool ClipFrame(){
+        const auto region=CreateRectRgnIndirect(&frame_);
+        if(!region)return false;
+        if(SetWindowRgn(hwnd_,region,TRUE))return true;
+        DeleteObject(region);return false;
+    }
     RECT limit_{},frame_{},start_{};
     POINT anchor_{};
     bool resize_{};
@@ -20,8 +28,10 @@ class LiveMapEditor final {
     std::function<void(std::optional<data::AppSettings::MapFrame>)> done_;
 
     RECT Button(bool confirm) const{
-        const auto cx=(frame_.left+frame_.right)/2,y=frame_.bottom-48;
-        return {cx+(confirm?-76:4),y,cx+(confirm?-4:76),y+32};
+        const LONG cx=(frame_.left+frame_.right)/2,cy=(frame_.top+frame_.bottom)/2;
+        const LONG width=std::min(124L,(frame_.right-frame_.left-40)/2);
+        const LONG left=confirm?cx-7-width:cx+7;
+        return {left,cy-25,left+width,cy+25};
     }
     int Hit(POINT p) const{
         if(!PtInRect(&frame_,p))return 0;
@@ -44,6 +54,7 @@ class LiveMapEditor final {
             if(drag_&Top)frame_.top=std::clamp(start_.top+dy,limit_.top,start_.bottom-140);
             if(drag_&Bottom)frame_.bottom=std::clamp(start_.bottom+dy,start_.top+140,limit_.bottom);
         }
+        if(!ClipFrame())PostMessageW(hwnd_,WM_CLOSE,0,0);
         InvalidateRect(hwnd_,nullptr,FALSE);
     }
     void Paint(){
@@ -66,8 +77,10 @@ class LiveMapEditor final {
         for(bool ok:{true,false}){
             const auto b=Button(ok);
             const D2D1_RECT_F r{float(b.left),float(b.top),float(b.right),float(b.bottom)};
-            c.Round(r,6,ok?gold:dark);
-            c.CenteredText(Tr(ok?"map.confirm":"dialog.cancel"),f,r,ok?dark:gold);
+            c.Round(r,10,dark);
+            brush_->SetColor(gold);
+            t.DrawRoundedRectangle(D2D1::RoundedRect(r,10,10),brush_.Get(),1.5F);
+            c.CenteredText(Tr(ok?"map.confirm":"dialog.cancel"),f,r,gold);
         }
         if(FAILED(t.EndDraw()))PostMessageW(hwnd_,WM_CLOSE,0,0);
     }
@@ -127,6 +140,7 @@ public:
             SetWindowLongPtrW(hwnd_,GWLP_USERDATA,0);
             DestroyWindow(hwnd_);hwnd_=nullptr;
         }
+        if(backdrop_){DestroyWindow(backdrop_);backdrop_=nullptr;}
         brush_.Reset();target_.Reset();font_.Reset();drag_=0;
     }
     bool Open(HWND owner,bool resize,ID2D1Factory& factory,IDWriteTextFormat& font,const MapPage& map,
@@ -142,14 +156,24 @@ public:
         WNDCLASSW cls{};cls.lpfnWndProc=Proc;cls.hInstance=GetModuleHandleW(nullptr);
         cls.lpszClassName=L"NovenLiveMapEditor";
         if(!RegisterClassW(&cls)&&GetLastError()!=ERROR_CLASS_ALREADY_EXISTS)return false;
+        WNDCLASSW shade{};
+        shade.hInstance=cls.hInstance;shade.lpfnWndProc=DefWindowProcW;
+        shade.hbrBackground=static_cast<HBRUSH>(GetStockObject(BLACK_BRUSH));
+        shade.hCursor=LoadCursorW(nullptr,IDC_ARROW);
+        shade.lpszClassName=L"NovenLiveMapBackdrop";
+        if(!RegisterClassW(&shade)&&GetLastError()!=ERROR_CLASS_ALREADY_EXISTS)return false;
+        backdrop_=CreateWindowExW(WS_EX_TOPMOST|WS_EX_TOOLWINDOW|WS_EX_LAYERED|WS_EX_NOACTIVATE,
+            shade.lpszClassName,L"",WS_POPUP,x,y,w,h,owner,nullptr,cls.hInstance,nullptr);
+        if(!backdrop_||!SetLayeredWindowAttributes(backdrop_,0,128,LWA_ALPHA)){Close();return false;}
         hwnd_=CreateWindowExW(WS_EX_TOPMOST|WS_EX_TOOLWINDOW,cls.lpszClassName,L"Noven Map Editor",
-            WS_POPUP,x,y,w,h,owner,nullptr,cls.hInstance,nullptr);
-        if(!hwnd_)return false;
+            WS_POPUP,x,y,w,h,backdrop_,nullptr,cls.hInstance,nullptr);
+        if(!hwnd_||!ClipFrame()){Close();return false;}
         auto props=D2D1::RenderTargetProperties();props.dpiX=props.dpiY=96;
         if(FAILED(factory.CreateHwndRenderTarget(props,D2D1::HwndRenderTargetProperties(hwnd_,D2D1::SizeU(w,h)),&target_))
             ||FAILED(target_->CreateSolidColorBrush(D2D1::ColorF(0),&brush_))){Close();return false;}
         resize_=resize;map_=&map;font_=&font;done_=std::move(done);
         SetWindowLongPtrW(hwnd_,GWLP_USERDATA,reinterpret_cast<LONG_PTR>(this));
+        ShowWindow(backdrop_,SW_SHOWNOACTIVATE);UpdateWindow(backdrop_);
         ShowWindow(hwnd_,SW_SHOW);SetFocus(hwnd_);UpdateWindow(hwnd_);
         return true;
     }

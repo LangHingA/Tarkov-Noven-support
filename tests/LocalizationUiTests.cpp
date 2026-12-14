@@ -741,8 +741,14 @@ int wmain(int argc, wchar_t** argv) try {
         click(theme.sidebarWidth+theme.contentPadding+30,662);
         auto editor=FindWindowW(L"NovenLiveMapEditor",nullptr);
         Require(editor&&IsWindowVisible(editor),"position editor opens");
+        auto shade=GetWindow(editor,GW_OWNER);
+        BYTE alpha{};DWORD flags{};
+        Require(shade&&GetLayeredWindowAttributes(shade,nullptr,&alpha,&flags)&&alpha==128
+            &&flags==LWA_ALPHA&&!(GetWindowLongPtrW(shade,GWL_EXSTYLE)&WS_EX_TRANSPARENT),
+            "half-opacity backdrop intercepts clicks");
+        Require(!(GetWindowLongPtrW(editor,GWL_EXSTYLE)&WS_EX_LAYERED),"editor remains opaque");
         SendMessageW(editor,WM_KEYDOWN,VK_ESCAPE,0);
-        Require(!IsWindow(editor)&&!ui.Preferences().mapFrame,"escape discards map draft");
+        Require(!IsWindow(editor)&&!IsWindow(shade)&&!ui.Preferences().mapFrame,"escape discards map draft");
         click(theme.sidebarWidth+theme.contentPadding+360,662);
         editor=FindWindowW(L"NovenLiveMapEditor",nullptr);
         Require(editor&&IsWindowVisible(editor),"size editor opens");

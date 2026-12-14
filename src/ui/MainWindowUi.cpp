@@ -30,7 +30,7 @@ std::string WideToUtf8(std::wstring_view text) {
 bool MainWindowUi::Initialize(HWND window, std::wstring& error) {
     window_ = window;
     preferences_.adjustMap=[this](bool resize){
-        if(map_editor_.Active()||!d2d_factory_||!small_format_)return;
+        if(map_editor_.Active()||!d2d_factory_||!label_format_)return;
         live_map_.Close();
         if(!map_.Locating())map_.ResourceActive(true);
         auto finish=[this](std::optional<data::AppSettings::MapFrame> frame){
@@ -38,7 +38,7 @@ bool MainWindowUi::Initialize(HWND window, std::wstring& error) {
             if(!map_.Locating())map_.ResourceActive(navigation_.Active()==BuiltinPageId::Map);
             MapClockTick();Invalidate();
         };
-        if(!map_editor_.Open(window_,resize,*d2d_factory_.Get(),*small_format_.Get(),map_,preferences_.value,finish))
+        if(!map_editor_.Open(window_,resize,*d2d_factory_.Get(),*label_format_.Get(),map_,preferences_.value,finish))
             finish(std::nullopt);
     };
     dpi_ = GetDpiForWindow(window);
@@ -90,8 +90,8 @@ void MainWindowUi::MapClockTick(){
     if(!map_.Locating()&&(!IsWindowVisible(window_)||IsIconic(window_)))return;
     const bool active=navigation_.Active()==BuiltinPageId::Map;
     if((active||map_.Locating())&&map_.ClockTick(MapUtcMilliseconds())&&active)Invalidate();
-    if(map_.Locating()&&d2d_factory_&&small_format_){
-        if(!live_map_.Update(*d2d_factory_.Get(),*small_format_.Get(),map_,preferences_.value)){
+    if(map_.Locating()&&d2d_factory_&&label_format_){
+        if(!live_map_.Update(*d2d_factory_.Get(),*label_format_.Get(),map_,preferences_.value)){
             map_.Overview();live_map_.Close();Invalidate();
         }
     }else{
