@@ -1,4 +1,5 @@
 #include "ui/MapPage.h"
+#include "data/MapScreenshots.h"
 #include "data/TaskMapLinks.h"
 #include <algorithm>
 #include <cmath>
@@ -148,6 +149,19 @@ int main(int argc,char** argv){
     Require(page.Mode()==data::GameMode::Pvp&&page.Catalog().Maps().size()==17&&page.Catalog().Points().size()==33
         &&page.Catalog(data::GameMode::Pve).Maps().size()==17&&page.Catalog(data::GameMode::Pve).Points().size()==34,"complete fixture catalog totals stay independent by mode");
     for(const auto& map:page.Catalog().Maps())VerifyPageMap(page,map);
+    const auto captures=fixture/"captures";
+    std::filesystem::create_directory(captures);
+    const auto sample=L"2026-10-28[22-16]_-330.26, -14.18, -263.15_0.17174, 0.30895, -0.05683, 0.93372_18.91 (0).png";
+    const auto xyz=data::ScreenshotPosition(sample);
+    Require(xyz&&xyz->x==-330.26&&xyz->y==-14.18&&xyz->z==-263.15,"native XYZ order");
+    Require(!data::ScreenshotPosition(L"2026-10-28[22-16]_nan,0,1_0,0,0,1_1.png")
+        &&!data::ScreenshotPosition(L"2026-10-28[22-16]_1,2,3.png"),"reject invalid captures");
+    std::ofstream(captures/sample).close();
+    data::MapScreenshots watcher(captures);
+    Require(!watcher.Poll(),"ignore existing captures");
+    std::ofstream(captures/"2026-11-06[20-43]_3.46, 28.36, -12.62_0.52480, 0.29956, -0.20403, 0.77021_20.05 (0).png").close();
+    const auto next=watcher.Poll();
+    Require(next&&next->y==28.36&&!watcher.Poll(),"consume new screenshot once");
     page.SelectMap("map0");page.Prepare(1100,700,{});
     Require(page.OpenInteraction("r0_task")&&page.MapId()=="map0"&&page.FloorId()=="upper"
         &&page.SelectedPoint()&&page.SelectedPoint()->id=="r0_task","external focus resolves exact regular source point and upper extent");
