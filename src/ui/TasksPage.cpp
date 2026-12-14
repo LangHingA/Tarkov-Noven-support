@@ -1044,8 +1044,10 @@ void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
                 canvas.brush.SetColor(theme.accent);canvas.target.DrawEllipse(D2D1::Ellipse(center,5,5),&canvas.brush,1.5F);
                 canvas.target.DrawLine({center.x,center.y+5},{center.x,center.y+10},&canvas.brush,1.5F);
                 canvas.Text(Tr("tasks.map.focus"),canvas.smallFormat,{rightColumn+rightWidth-98,objectiveY+34,rightColumn+rightWidth-12,objectiveY+rowHeight-5},theme.accent);}
-            canvas.Circle(D2D1::Point2F(rightColumn + 18.0F, objectiveY + 20.0F), 7.0F, taskAccent);
-            canvas.Circle(D2D1::Point2F(rightColumn + 18.0F, objectiveY + 20.0F), 4.0F, theme.background);
+            const float textTop = objectiveY + (hasItem ? 8.0F : (rowHeight - 25.0F) / 2.0F);
+            const float markerY = hasItem ? objectiveY + 20.0F : objectiveY + rowHeight / 2.0F;
+            canvas.Circle(D2D1::Point2F(rightColumn + 18.0F, markerY), 7.0F, taskAccent);
+            canvas.Circle(D2D1::Point2F(rightColumn + 18.0F, markerY), 4.0F, theme.background);
             float textLeft = rightColumn + 34.0F;
             if (hasItem) {
                 canvas.Round(D2D1::RectF(textLeft, objectiveY + 10.0F, textLeft + 42.0F,
@@ -1054,17 +1056,17 @@ void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
                     textLeft + 34.0F, objectiveY + 43.0F), theme.secondaryText);
                 textLeft += 54.0F;
             }
-            float textRight = rightColumn + rightWidth - (linked ? 32.0F : 12.0F);
+            float textRight = rightColumn + rightWidth - (linked ? 32.0F : 18.0F);
             const bool showCount = objective.type == "shoot" && objective.count > 0;
             if (showCount) {
                 std::wostringstream count;
                 count << L"×" << objective.count;
-                canvas.Text(count.str(), canvas.body, D2D1::RectF(textRight - 46.0F, objectiveY + 8.0F,
-                    textRight, objectiveY + 33.0F), taskAccent);
+                canvas.Text(count.str(), canvas.body, D2D1::RectF(textRight - 46.0F, textTop,
+                    textRight, textTop + 25.0F), taskAccent);
                 textRight -= 54.0F;
             }
             textOverflowActive_ |= DrawOverflowText(canvas, Text(objective.descriptionZh, objective.descriptionEn),
-                canvas.body, D2D1::RectF(textLeft, objectiveY + 8.0F, textRight, objectiveY + 33.0F),
+                canvas.body, D2D1::RectF(textLeft, textTop, textRight, textTop + 25.0F),
                 theme.primaryText, showCount, textScrollTime_);
             std::wstring detail;
             if(hasItem){const auto* item=browser_->Item(objective.itemIds.front());detail=item?Text(item->nameZh,item->nameEn):std::wstring(objective.itemIds.front().begin(),objective.itemIds.front().end());if(objective.count>0){std::wostringstream out;out<<detail<<L" ×"<<objective.count;detail=out.str();}}
