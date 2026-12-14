@@ -1054,8 +1054,18 @@ void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
                     textLeft + 34.0F, objectiveY + 43.0F), theme.secondaryText);
                 textLeft += 54.0F;
             }
-            canvas.Text(Text(objective.descriptionZh,objective.descriptionEn), canvas.body, D2D1::RectF(textLeft, objectiveY + 8.0F,
-                rightColumn + rightWidth - (linked?32.0F:12.0F), objectiveY + 33.0F), theme.primaryText);
+            float textRight = rightColumn + rightWidth - (linked ? 32.0F : 12.0F);
+            const bool showCount = objective.type == "shoot" && objective.count > 0;
+            if (showCount) {
+                std::wostringstream count;
+                count << L"×" << objective.count;
+                canvas.Text(count.str(), canvas.body, D2D1::RectF(textRight - 46.0F, objectiveY + 8.0F,
+                    textRight, objectiveY + 33.0F), taskAccent);
+                textRight -= 54.0F;
+            }
+            textOverflowActive_ |= DrawOverflowText(canvas, Text(objective.descriptionZh, objective.descriptionEn),
+                canvas.body, D2D1::RectF(textLeft, objectiveY + 8.0F, textRight, objectiveY + 33.0F),
+                theme.primaryText, showCount, textScrollTime_);
             std::wstring detail;
             if(hasItem){const auto* item=browser_->Item(objective.itemIds.front());detail=item?Text(item->nameZh,item->nameEn):std::wstring(objective.itemIds.front().begin(),objective.itemIds.front().end());if(objective.count>0){std::wostringstream out;out<<detail<<L" ×"<<objective.count;detail=out.str();}}
             canvas.Text(detail, canvas.smallFormat, D2D1::RectF(textLeft, objectiveY + 34.0F,
