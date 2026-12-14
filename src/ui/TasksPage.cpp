@@ -819,7 +819,7 @@ void TasksPage::Draw(const UiCanvas& canvas, const UiTheme& theme,
     textOverflowActive_=false;
     if (!narrow_) canvas.Round(taskBounds, theme.cornerRadius, theme.surface);
     canvas.target.PushAxisAlignedClip(taskBounds, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
-    const auto sage=D2D1::ColorF(0x80A37B);
+    const auto sage=D2D1::ColorF(0x65D68A);
     const auto state=Progress();
     const auto taskAccent=state==State::Completed?sage:theme.accent;
     const auto oldAlign = canvas.body.GetTextAlignment();
