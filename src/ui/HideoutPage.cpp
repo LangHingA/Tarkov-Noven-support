@@ -161,7 +161,21 @@ std::optional<int> HideoutPage::ArrowAt(float x,float y) const {
         if(HitNavigationButton(ArrowBounds(direction),x,y,strip_.CanMove(direction))) return direction;
     return {};
 }
+D2D1_RECT_F HideoutPage::ProgressButton(bool reset) const {
+    if (rows_.empty()) return {};
+    const float y = top - scroll_ + 9;
+    return reset ? D2D1::RectF(right_-264,y,right_-188,y+34)
+        : D2D1::RectF(right_-180,y,right_-20,y+34);
+}
 void HideoutPage::MouseDown(float x,float y) {
+    pressedProgress_.reset();
+    if (!rows_.empty() && y>=top && y<height_-22) {
+        for (bool reset : {false,true}) if (HitNavigationButton(ProgressButton(reset),x,y)
+            && (reset ? BuiltLevel(station_)>0 : BuiltLevel(station_)!=rows_[selected_].source->level)) {
+            pressedProgress_=reset; pressedItem_.reset(); pressedStation_.reset(); pressedLevel_.reset();
+            pressedTab_.reset(); pressedArrow_.reset(); grab_.reset(); search_.Blur(); return;
+        }
+    }
     pressedItem_=ItemAt(x,y);
     pressedStation_.reset(); pressedLevel_.reset(); pressedTab_.reset(); pressedArrow_.reset(); grab_.reset();
     if(search_.HitTest(D2D1::RectF(left_,84,right_,122),x,y)) search_.Focus(); else search_.Blur();
@@ -173,6 +187,14 @@ void HideoutPage::MouseDown(float x,float y) {
     pressedStation_=strip_.Hit(x,y); pressedLevel_=LevelAt(x,y); pressedTab_=HitTestTabBar(tabs,Tabs(),x,y);
 }
 std::optional<std::string> HideoutPage::MouseUp(float x,float y) {
+    if (pressedProgress_) {
+        const bool reset=*pressedProgress_; pressedProgress_.reset();
+        if (!rows_.empty() && y>=top && y<height_-22 && HitNavigationButton(ProgressButton(reset),x,y)) {
+            saveFailed_=!progress_.Set({data::UpstreamGameModeCode(mode_),station_},
+                reset ? 0 : rows_[selected_].source->level);
+        }
+        return {};
+    }
     const auto item=pressedItem_; pressedItem_.reset();
     if(strip_.Release()) return {};
     if(grab_) { MouseMove(x,y); grab_.reset(); return {}; }
@@ -269,6 +291,7 @@ std::vector<std::string> HideoutPage::VisibleImages() const {
 }
 void HideoutPage::Draw(const UiCanvas& canvas,const UiTheme& theme,
     const std::unordered_map<std::string,Microsoft::WRL::ComPtr<ID2D1Bitmap>>& images) const {
+    const auto sage=D2D1::ColorF(0x65D68A);
     DrawPageHeader(canvas,theme,left_,right_,Tr(TextKey::NavHideout));
     search_.Draw(canvas,theme,D2D1::RectF(left_,84,right_,122),Tr(TextKey::HideoutSearch),true);
     DrawTabBar(canvas,theme,canvas.body,tabs,Tabs(),mode_,hoveredTab_,outgoing_,tabProgress_,underline_);
@@ -290,10 +313,10 @@ void HideoutPage::Draw(const UiCanvas& canvas,const UiTheme& theme,
         picture(station->imageKey,D2D1::RectF(rect.left+30,rect.top+7,rect.right-30,rect.top+61));
         const auto alignment=canvas.smallFormat.GetTextAlignment();canvas.smallFormat.SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
         canvas.Text(Wide(row.name),canvas.smallFormat,D2D1::RectF(rect.left+5,rect.top+63,rect.right-5,rect.top+88),blend(theme.primaryText));
-        auto level=row.source->level;const auto saved=viewedLevels_.find(row.source->stationId);
-        if(saved!=viewedLevels_.end()) level=saved->second;
-        canvas.Text(Format(TextKey::HideoutViewedLevel,L"level",std::to_wstring(level)),canvas.smallFormat,
-            D2D1::RectF(rect.left+5,rect.top+86,rect.right-5,rect.bottom-3),blend(theme.accent));
+        const auto built=BuiltLevel(row.source->stationId);
+        canvas.Text(built ? Format("hideout.progress.built",L"level",std::to_wstring(built))
+            : Tr("hideout.progress.unbuilt"),canvas.smallFormat,
+            D2D1::RectF(rect.left+5,rect.top+86,rect.right-5,rect.bottom-3),built?sage:blend(theme.secondaryText));
         canvas.smallFormat.SetTextAlignment(alignment);
 
     }
@@ -337,7 +360,20 @@ void HideoutPage::Draw(const UiCanvas& canvas,const UiTheme& theme,
         const auto& displayedCrafts=old?outgoingCrafts_:crafts_;
         const auto& headerRow=rows_.empty()?row:rows_[selected_];
         const float headerBase=top-scroll_;
-        text(LevelName(headerRow.name,headerRow.source->level),left_+20,headerBase+15,canvas.label,theme.primaryText);
+        canvas.Text(LevelName(headerRow.name,headerRow.source->level),canvas.label,
+            {left_+20,headerBase+15,(std::max)(left_+21,right_-276),headerBase+43},theme.primaryText);
+        const auto built=BuiltLevel(station_);
+        for (bool reset : {false,true}) {
+            const auto bounds=ProgressButton(reset);
+            const bool current=built==headerRow.source->level && built>0;
+            canvas.Round(bounds,theme.cornerRadius,theme.background);
+            const std::wstring label=reset ? Tr("hideout.progress.unbuilt")
+                : saveFailed_ ? Tr("hideout.progress.save_failed")
+                : current ? Tr("hideout.progress.current")
+                : Format("hideout.progress.set",L"level",std::to_wstring(headerRow.source->level));
+            canvas.CenteredText(label,canvas.smallFormat,bounds,
+                reset ? (built?theme.accent:theme.secondaryText) : current?sage:theme.accent);
+        }
         std::vector<std::int64_t> currentLevels;
         for(auto index:levels_) currentLevels.push_back(rows_[index].source->level);
         const auto& displayedLevels=rows_.empty()?outgoingLevels_:currentLevels;
@@ -352,7 +388,8 @@ void HideoutPage::Draw(const UiCanvas& canvas,const UiTheme& theme,
             const float x=left_+20+i*slot;const bool selected=displayedLevels[i]==row.source->level;
             const float weight=animateLevels?levelAnimation_.Weight(i):(selected?1.0F:0.0F);
             if(!animateLevels && selected) lineIndex=static_cast<float>(i);
-            const auto from=theme.secondaryText,to=theme.primaryText;
+            const bool builtLevel=displayedLevels[i]>0 && displayedLevels[i]<=built;
+            const auto from=builtLevel?sage:theme.secondaryText,to=builtLevel?sage:theme.primaryText;
             const auto color=D2D1::ColorF(from.r+(to.r-from.r)*weight,from.g+(to.g-from.g)*weight,from.b+(to.b-from.b)*weight,1);
             canvas.Text(Format(TextKey::HideoutViewedLevel,L"level",std::to_wstring(displayedLevels[i])),canvas.smallFormat,
                 D2D1::RectF(x,headerBase+46,x+slot,headerBase+74),color);
@@ -361,7 +398,8 @@ void HideoutPage::Draw(const UiCanvas& canvas,const UiTheme& theme,
         if(!displayedLevels.empty()) {
             const float center=left_+20+(lineIndex+.5F)*slot;
             const float halfWidth=(std::min)(22.0F,slot*.3F);
-            canvas.Fill(D2D1::RectF(center-halfWidth,headerBase+76,center+halfWidth,headerBase+78),theme.accent);
+            canvas.Fill(D2D1::RectF(center-halfWidth,headerBase+76,center+halfWidth,headerBase+78),
+                built>0 && headerRow.source->level<=built?sage:theme.accent);
         }
         ScopedContentTransition fade(canvas,D2D1::Point2F(0,0),opacity,1);
         D2D1_MATRIX_3X2_F transform;canvas.target.GetTransform(&transform);

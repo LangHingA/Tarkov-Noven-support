@@ -564,5 +564,10 @@
   "tasks.view.traders": "商人",
   "tasks.story.note": "章节与目标已接入中文 · 术语对照中文 Wiki · PvE共用参考",
   "tasks.story.progress": "章节进度",
-  "tasks.story.search": "搜索章节或任务目标……"
+  "tasks.story.search": "搜索章节或任务目标……",
+  "hideout.progress.built": "已建造 · {level} 级",
+  "hideout.progress.unbuilt": "未建造",
+  "hideout.progress.set": "标记已升至 {level} 级",
+  "hideout.progress.current": "当前等级",
+  "hideout.progress.save_failed": "保存失败，请重试"
 }

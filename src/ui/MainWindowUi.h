@@ -103,6 +103,7 @@ public:
         raid_history_.SetMaps(map_.Catalog(data::GameMode::Pvp));
         BindEventCatalogs();
         return loaded;}
+    void LoadHideoutProgress(const std::filesystem::path& file) { hideout_.LoadProgress(file); }
     void LoadTaskProgress(const std::filesystem::path& file){
         tasks_.LoadProgress(file);
         for(auto mode:{data::GameMode::Pvp,data::GameMode::Pve})

@@ -564,5 +564,10 @@
   "tasks.view.traders": "Traders",
   "tasks.story.note": "Chinese chapter names and objectives · Chinese Wiki terminology · Shared PvE reference",
   "tasks.story.progress": "Chapters",
-  "tasks.story.search": "Search chapters or objectives..."
+  "tasks.story.search": "Search chapters or objectives...",
+  "hideout.progress.built": "Built · Level {level}",
+  "hideout.progress.unbuilt": "Not built",
+  "hideout.progress.set": "Mark level {level}",
+  "hideout.progress.current": "Current level",
+  "hideout.progress.save_failed": "Save failed. Retry"
 }

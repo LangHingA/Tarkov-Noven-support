@@ -58,3 +58,4 @@ __pycache__/
 /docs/*
 !/docs/MAP_ATTRIBUTION.md
 !/docs/MAP_SVG_EXTENSION.md
+!/docs/HIDEOUT_PROGRESS.md

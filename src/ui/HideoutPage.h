@@ -1,5 +1,6 @@
 #pragma once
 #include "data/HideoutBrowser.h"
+#include "data/HideoutProgress.h"
 #include "ui/SearchBox.h"
 #include "ui/HorizontalCardStrip.h"
 #include "ui/Scrollbar.h"
@@ -8,19 +9,24 @@
 #include <unordered_map>
 
 namespace noven::ui {
-// 设施和等级均为查看状态，不代表玩家进度；UI 不拥有经济或图片工作线程。
-// Station/level selection is browsing state, not player progress; UI owns no economy/image worker.
+// 查看等级与实际建造等级分开保存；UI 不拥有经济或图片工作线程。
+// Browsed and built levels are separate; UI owns no economy/image worker.
 class HideoutPage {
 public:
     void Initialize(const std::filesystem::path& directory, const data::ItemCatalog& items,
         const data::ItemEconomyStore& economy);
+    void LoadProgress(const std::filesystem::path& file) { saveFailed_ = !progress_.Load(file); }
+    std::int64_t BuiltLevel(std::string_view station) const {
+        return progress_.Get({data::UpstreamGameModeCode(mode_), std::string(station)});
+    }
+    D2D1_RECT_F ProgressButton(bool reset = false) const;
     void Prepare(float width,float height,const UiTheme& theme);
     void Draw(const UiCanvas& canvas,const UiTheme& theme,
         const std::unordered_map<std::string,Microsoft::WRL::ComPtr<ID2D1Bitmap>>& images) const;
     void MouseDown(float x,float y);
     std::optional<std::string> MouseUp(float x,float y);
     void MouseMove(float x,float y);
-    void CancelDrag() { grab_.reset(); strip_.Release(); }
+    void CancelDrag() { grab_.reset(); strip_.Release(); pressedProgress_.reset(); }
     bool Wheel(int delta,float x=-1,float y=-1);
     bool Key(WPARAM key,bool control);
     bool Char(wchar_t character);
@@ -51,6 +57,9 @@ private:
     D2D1_RECT_F ArrowBounds(int direction) const;
     std::optional<std::string> ItemAt(float x,float y) const;
     TabBarLayout Tabs() const;
+    data::HideoutProgress progress_;
+    std::optional<bool> pressedProgress_;
+    bool saveFailed_{};
     data::HideoutCatalog catalog_;
     std::unique_ptr<data::HideoutBrowser> browser_;
     std::vector<data::HideoutRow> rows_;

@@ -495,6 +495,7 @@ int App::Run(HINSTANCE instance, int show_command) {
         common::DebugLog(L"[map] reference unavailable: "+map_error);
     }
     main_ui_->LoadTaskProgress(paths_.Data()/L"task-progress.tsv");
+    main_ui_->LoadHideoutProgress(paths_.Data()/L"hideout-progress.tsv");
     // 目录加载后再启动已授权插件；只复制静态投影，不让工作线程接触 UI 目录对象。
     // Start consented plugins only after catalogs load; copy static projections without worker access to UI catalog objects.
     plugin_runtime_->SetCatalogService(std::make_shared<plugins::CatalogPluginService>(item_catalog_->Items(),
