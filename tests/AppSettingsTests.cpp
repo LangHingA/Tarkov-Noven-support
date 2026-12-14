@@ -5,7 +5,10 @@ using namespace noven::data;
 void Check(bool ok){if(!ok)throw std::runtime_error("settings assertion");}
 int main() try {
     AppSettings defaults;Check(defaults.Valid());Check(AppSettings::Decode(defaults.Encode())==defaults);
-    AppSettings chosen;chosen.mode=GameMode::Pve;chosen.scanKey=VK_F6;chosen.scanModifiers=MOD_CONTROL|MOD_SHIFT;
+    Check(AppSettings::Decode(R"({"schemaVersion":1,"mode":0,"scanKey":113,"scanModifiers":0,"gameDirectory":""})")==defaults);
+    auto invalid=defaults;invalid.mapCorner=4;Check(!AppSettings::Decode(invalid.Encode()));
+    invalid=defaults;invalid.mapSize=0;Check(!AppSettings::Decode(invalid.Encode()));
+    AppSettings chosen;chosen.mapCorner=3;chosen.mapSize=420;chosen.mode=GameMode::Pve;chosen.scanKey=VK_F6;chosen.scanModifiers=MOD_CONTROL|MOD_SHIFT;
     chosen.gameDirectory=L"E:\\游戏\\Escape from Tarkov";
     Check(AppSettings::Decode(chosen.Encode())==chosen);
     Check(!AppSettings::Decode("{}"));Check(!AppSettings::Decode(std::string(65537,'x')));

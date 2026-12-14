@@ -12,6 +12,7 @@ struct AppSettings final {
     GameMode mode{GameMode::Pvp};
     UINT scanKey{VK_F2},scanModifiers{};
     std::filesystem::path gameDirectory;
+    int mapCorner{1},mapSize{320};
     bool operator==(const AppSettings&) const = default;
     static bool ValidKey(UINT key) noexcept {
         return (key>=VK_F1&&key<=VK_F24)||(key>='0'&&key<='9')||(key>='A'&&key<='Z');
@@ -19,12 +20,14 @@ struct AppSettings final {
     bool Valid() const {
         return static_cast<int>(mode)>=0&&static_cast<int>(mode)<=2&&ValidKey(scanKey)
             &&!(scanModifiers&~(MOD_CONTROL|MOD_ALT|MOD_SHIFT|MOD_WIN))
+            &&mapCorner>=0&&mapCorner<4&&(mapSize==240||mapSize==320||mapSize==420)
             &&(gameDirectory.empty()||gameDirectory.is_absolute());
     }
     std::string Encode() const {
         const auto path=gameDirectory.u8string();
         return "{\"schemaVersion\":1,\"mode\":"+std::to_string(static_cast<int>(mode))
             +",\"scanKey\":"+std::to_string(scanKey)+",\"scanModifiers\":"+std::to_string(scanModifiers)
+            +",\"mapCorner\":"+std::to_string(mapCorner)+",\"mapSize\":"+std::to_string(mapSize)
             +",\"gameDirectory\":"+raid::json::Quote(std::string(path.begin(),path.end()))+"}";
     }
     static std::optional<AppSettings> Decode(std::string_view text) {
@@ -35,6 +38,16 @@ struct AppSettings final {
             const auto mode=value.At("mode").Int(),key=value.At("scanKey").Int(),mods=value.At("scanModifiers").Int();
             if(mode<0||mode>2||key<0||key>255||mods<0||mods>15)return {};
             AppSettings result;result.mode=static_cast<GameMode>(mode);result.scanKey=static_cast<UINT>(key);result.scanModifiers=static_cast<UINT>(mods);
+            if(value.object.contains("mapCorner")){
+                const auto corner=value.At("mapCorner").Int();
+                if(corner<0||corner>3)return {};
+                result.mapCorner=static_cast<int>(corner);
+            }
+            if(value.object.contains("mapSize")){
+                const auto size=value.At("mapSize").Int();
+                if(size!=240&&size!=320&&size!=420)return {};
+                result.mapSize=static_cast<int>(size);
+            }
             const auto path=value.At("gameDirectory").String();
             result.gameDirectory=std::filesystem::path(std::u8string(path.begin(),path.end()));
             return result.Valid()?std::optional(result):std::nullopt;
