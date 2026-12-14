@@ -75,7 +75,16 @@ void MainWindowUi::MapClockTick(){
     // 时钟刷新与 60Hz 动画分离，只重绘当前地图页。
     // Clock refresh is separate from 60Hz animation and repaints only the active Map page.
     if(!map_.Locating()&&(!IsWindowVisible(window_)||IsIconic(window_)))return;
-    if(navigation_.Active()==BuiltinPageId::Map&&map_.ClockTick(MapUtcMilliseconds()))Invalidate();
+    const bool active=navigation_.Active()==BuiltinPageId::Map;
+    if((active||map_.Locating())&&map_.ClockTick(MapUtcMilliseconds())&&active)Invalidate();
+    if(map_.Locating()&&d2d_factory_&&small_format_){
+        if(!live_map_.Update(*d2d_factory_.Get(),*small_format_.Get(),map_,preferences_.value)){
+            map_.Overview();live_map_.Close();Invalidate();
+        }
+    }else{
+        live_map_.Close();
+        if(!active)KillTimer(window_,MapClockTimerId);
+    }
 }
 
 void MainWindowUi::SetPriceDataSources(const data::ItemCatalog& catalog,
@@ -142,7 +151,7 @@ bool MainWindowUi::SelectPage(PageId page) {
     sidebar_.StartSelection(navigation_.Active(),page,DipHeight(),theme_);
     page_transition_.Start(navigation_.Active());
     if(!navigation_.Select(page)) return false;
-    map_.ResourceActive(page==BuiltinPageId::Map);
+    map_.ResourceActive(page==BuiltinPageId::Map||map_.Locating());
     if (page != BuiltinPageId::Prices) price_page_input_.Blur();
     if(page!=BuiltinPageId::Settings)preferences_.Blur();
     if(page!=BuiltinPageId::Scanner){mode_menu_open_=false;mode_menu_progress_=0;}
@@ -151,7 +160,7 @@ bool MainWindowUi::SelectPage(PageId page) {
     if(page!=BuiltinPageId::Plugins)plugins_.Blur();
     for(auto& [id,view]:plugin_views_)if(id!=page)view.Cancel();
     if(page==BuiltinPageId::Events){EventClockTick();SetTimer(window_,EventClockTimerId,60000,nullptr);}else KillTimer(window_,EventClockTimerId);
-    if(page==BuiltinPageId::Map)SetTimer(window_,MapClockTimerId,250,nullptr);else KillTimer(window_,MapClockTimerId);
+    if(page==BuiltinPageId::Map||map_.Locating())SetTimer(window_,MapClockTimerId,250,nullptr);else KillTimer(window_,MapClockTimerId);
     if(page==BuiltinPageId::Tasks)tasks_.Activate();
     if(page==BuiltinPageId::Plugins&&plugins_.Tab()==PluginCenterTab::Marketplace&&marketplace_refresh_)marketplace_refresh_(false);
     Invalidate();return true;
@@ -1068,6 +1077,7 @@ std::optional<data::GameMode> MainWindowUi::MouseUp(int x, int y) {
     }
     if (navigation_.Active()==BuiltinPageId::Map) {
         const auto mode=map_.Mode();map_.MouseUp(x/Scale(),y/Scale());
+        MapClockTick();
         if(mode!=map_.Mode())tasks_.SetMode(map_.Mode());
         Invalidate();
     }

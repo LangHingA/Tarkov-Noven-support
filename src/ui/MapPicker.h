@@ -12,7 +12,7 @@ struct MapPicker final {
     static MapPicker Sample(const MapLayout& layout,float scroll,std::size_t count){
         const auto left=layout.search.left,right=layout.search.right;
         const auto bottom=std::min(layout.content.bottom-8,182.0F+static_cast<float>(count)*32+8);
-        return {{left,130,right-150,166},{left,174,std::min(right-150,left+420),std::max(182.0F,bottom)},scroll};
+        return {{left,130,right-272,166},{left,174,std::min(right-272,left+420),std::max(182.0F,bottom)},scroll};
     }
     D2D1_RECT_F Row(std::size_t i) const noexcept {
         const auto y=panel.top+4+static_cast<float>(i)*32-scroll;return {panel.left+4,y,panel.right-4,y+32};

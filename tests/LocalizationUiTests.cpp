@@ -738,6 +738,10 @@ int wmain(int argc, wchar_t** argv) try {
         click(theme.sidebarWidth+theme.contentPadding+30,455);(void)ui.KeyDown(VK_F8,false);
         Require(ui.RecordingShortcut()&&ui.Preferences().scanKey==VK_F6,"failed shortcut application retains previous setting");
         Require(ui.KeyDown(VK_ESCAPE,false)&&!ui.RecordingShortcut(),"escape cancels shortcut capture");
+        click(theme.sidebarWidth+theme.contentPadding+30,662);
+        Require(ui.Preferences().mapCorner==2,"map position button cycles from top right to bottom left");
+        click(theme.sidebarWidth+theme.contentPadding+360,662);
+        Require(ui.Preferences().mapSize==420,"map size button applies larger overlay");
         Require(SetKeyboardState(savedKeyboard),"shortcut fixture restores thread keyboard state");
         unsigned manualScans{};ui.SetRaidScanHandler([&]{++manualScans;return true;});selectPage(BuiltinPageId::RaidHistory);
         click(width-theme.contentPadding-50,110);Require(manualScans==1,"manual raid scan stays behind service callback");

@@ -164,6 +164,9 @@ int main(int argc,char** argv){
     Require(next&&next->y==28.36&&!watcher.Poll(),"consume new screenshot once");
     page.SelectMap("map0");page.Prepare(1100,700,{});
     page.SelectFloor("base");Settle(page);page.Prepare(1100,700,{});
+    Require(page.LiveButton().left>ui::MapPicker::Sample(page.Layout(),0,17).header.right,"live map is separate from picker");
+    Click(page,page.LiveButton());Require(page.Locating(),"toolbar enables live map");
+    Click(page,page.LiveButton());Require(!page.Locating(),"toolbar disables live map");
     page.StartScreenshots(captures);
     Require(page.Locating()&&page.FloorId()=="base","ignore old screenshots when enabling");
     std::ofstream(captures/"2026-11-06[20-45]_0,15,0_0,0,0,1_1.png").close();
@@ -201,7 +204,7 @@ int main(int argc,char** argv){
     page.MouseUp(picker.Row(2).left+10,picker.Row(2).top+10);
     Require(page.MapId()=="map0","different picker press/release rows do not navigate");
     page.Key(VK_ESCAPE,false);
-    const auto pveButton=D2D1_RECT_F{page.Layout().search.right-70,130,page.Layout().search.right,166};
+    const auto pveButton=D2D1_RECT_F{page.Layout().search.right-192,130,page.Layout().search.right-122,166};
     Click(page,pveButton);page.Prepare(1100,700,{});
     Require(page.Mode()==data::GameMode::Pve&&page.MapId()=="map0"&&page.InteractionId().empty(),"PvE button rebinds mode, retains shared map and clears old focus");
     Require(page.Animating(),"mode selection activates the shared page animation clock");

@@ -39,6 +39,11 @@ public:
         DrawTextButton(canvas,theme,resource_,Tr("resources.manage"),false,pressed_==2);
         update_=D2D1::RectF(middle+8,550,right,594);
         DrawTextButton(canvas,theme,update_,Tr("updates.manage"),false,pressed_==3);
+        canvas.Text(Tr("map.live"),canvas.label,{left,606,right,636},theme.primaryText);
+        corner_={left,642,middle-8,684};size_={middle+8,642,right,684};
+        constexpr const char* corners[]{"map.top_left","map.top_right","map.bottom_left","map.bottom_right"};
+        DrawTextButton(canvas,theme,corner_,Tr("map.position")+Tr(corners[value.mapCorner]),false,pressed_==4);
+        DrawTextButton(canvas,theme,size_,Tr("map.size")+std::to_wstring(value.mapSize)+L" px",false,pressed_==5);
     }
     bool Down(float x,float y) {
         pressed_.reset();
@@ -46,10 +51,22 @@ public:
         if(HitNavigationButton(hotkey_,x,y))pressed_=1;
         if(resources&&HitNavigationButton(resource_,x,y))pressed_=2;
         if(updates&&HitNavigationButton(update_,x,y))pressed_=3;
+        if(HitNavigationButton(corner_,x,y))pressed_=4;
+        if(HitNavigationButton(size_,x,y))pressed_=5;
         return pressed_.has_value();
     }
     bool Up(HWND window,float x,float y) {
         const auto pressed=pressed_;pressed_.reset();if(!pressed)return false;
+        if(*pressed>=4){
+            const bool corner=*pressed==4;
+            if(!HitNavigationButton(corner?corner_:size_,x,y))return true;
+            auto next=value;
+            if(corner)next.mapCorner=(next.mapCorner+1)%4;
+            else next.mapSize=next.mapSize==240?320:next.mapSize==320?420:240;
+            if(changed&&changed(next)){value=next;error_.clear();}
+            else error_="settings.save_failed";
+            return true;
+        }
         if(*pressed==3){if(updates&&HitNavigationButton(update_,x,y))updates();return true;}
         if(*pressed==2){if(resources&&HitNavigationButton(resource_,x,y))resources();return true;}
         if(*pressed==1&&HitNavigationButton(hotkey_,x,y)){recording_=!recording_;error_.clear();return true;}
@@ -82,7 +99,7 @@ public:
         return true;
     }
 private:
-    D2D1_RECT_F directory_{},hotkey_{},resource_{},update_{};
+    D2D1_RECT_F directory_{},hotkey_{},resource_{},update_{},corner_{},size_{};
     std::optional<int> pressed_;
     bool recording_{};
     std::string error_;

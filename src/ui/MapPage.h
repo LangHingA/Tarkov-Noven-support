@@ -48,6 +48,8 @@ public:
     bool Animating() const noexcept{return mode_switch_.Animating()||progress_!=(expanded_?1.0F:0.0F)||panel_progress_!=(panel_open_?1.0F:0.0F)||floor_progress_<1||viewport_.Focusing()||picker_progress_!=(picker_open_?1.0F:0.0F);}
     bool ClockTick(std::int64_t utc);
     void StartScreenshots(const std::filesystem::path& directory);
+    void DrawLiveMap(ID2D1RenderTarget& target,ID2D1SolidColorBrush& brush,IDWriteTextFormat& font) const;
+    D2D1_RECT_F LiveButton() const noexcept{return {layout_.search.right-116,130,layout_.search.right,166};}
     bool Locating() const noexcept{return screenshots_.has_value();}
     bool Selected() const noexcept{return expanded_;}
     void Overview(){screenshots_.reset();location_.reset();expanded_=false;panel_open_=false;search_.Blur();viewport_.StopFocus();CancelDrag();}
@@ -96,7 +98,7 @@ private:
     void ReloadFloorImages();
     MapPicker Picker() const{return MapPicker::Sample(layout_,picker_scroll_,maps_.size());}
     bool UsesPicker() const noexcept{return real_&&maps_.size()>3;}
-    D2D1_RECT_F ModeBounds() const noexcept{return {layout_.search.right-144,130,layout_.search.right,166};}
+    D2D1_RECT_F ModeBounds() const noexcept{return {layout_.search.right-266,130,layout_.search.right-122,166};}
     D2D1_RECT_F ModeButton(bool pve) const noexcept{return SegmentedSwitch::Button(ModeBounds(),pve);}
     void DrawMapSelection(const UiCanvas& canvas,const UiTheme& theme) const;
     void DrawMapPicker(const UiCanvas& canvas,const UiTheme& theme) const;

@@ -8,6 +8,7 @@
 #include "ui/HideoutPage.h"
 #include "ui/TasksPage.h"
 #include "ui/MapPage.h"
+#include "ui/LiveMapWindow.h"
 #include "ui/RaidHistoryPage.h"
 #include "ui/EventsPage.h"
 #include "ui/PluginsPage.h"
@@ -188,6 +189,7 @@ private:
     HideoutPage hideout_;
     TasksPage tasks_;
     MapPage map_;
+    LiveMapWindow live_map_;
     RaidHistoryPage raid_history_;
     EventsPage events_;
     const data::ItemCatalog* event_items_{};

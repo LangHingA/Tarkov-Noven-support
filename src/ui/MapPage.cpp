@@ -398,9 +398,6 @@ void MapPage::Tick(float elapsed){
     picker_progress_=std::clamp(picker_progress_+(picker_open_?dt:-dt)/.18F,0.0F,1.0F);
     if((switching&&floor_progress_==1)||(closing&&progress_==0))TrimDetailImages();
 }
-static D2D1_RECT_F LocationButton(D2D1_RECT_F r){
-    return {r.right-184,r.bottom-59,r.right-58,r.bottom-25};
-}
 void MapPage::StartScreenshots(const std::filesystem::path& directory){
     if(!Selected()||!generic_||!real_)return;
     location_.reset();outside_=false;
@@ -431,6 +428,32 @@ bool MapPage::ClockTick(std::int64_t utc) {
     const bool repaint=(search_.Focused()&&caret!=caret_visible_)
         ||(Selected()&&MapInformationCard::Bounds(layout_)&&MapGameSeconds(utc)!=MapGameSeconds(clock_utc_));
     clock_utc_=utc;caret_visible_=caret;return changed||repaint;
+}
+void MapPage::DrawLiveMap(ID2D1RenderTarget& target,ID2D1SolidColorBrush& brush,IDWriteTextFormat& font) const {
+    target.Clear(D2D1::ColorF(0x171614));
+    if(!screenshots_||floors_.empty())return;
+    const float size=target.GetSize().width,area=size-26;
+    auto index=FloorIndex();
+    if(location_)for(std::size_t i=0;i<floors_.size();++i)if(floors_[i].id==location_->floor)index=i;
+    const auto& image=filters_.satellite?upper_images_[index]:images_[index];
+    const auto& source=image.Ready()?image:(filters_.satellite?images_[index]:upper_images_[index]);
+    const float scale=std::min(size/world_.width,area/world_.height)*(location_?3.0F:1.0F);
+    const auto center=location_?location_->point:D2D1::Point2F(world_.width/2,world_.height/2);
+    const float left=size/2-center.x*scale,top=area/2-center.y*scale;
+    const D2D1_RECT_F clip{0,0,size,area};
+    target.PushAxisAlignedClip(clip,D2D1_ANTIALIAS_MODE_ALIASED);
+    const bool ready=source.Draw(target,{left,top,left+world_.width*scale,top+world_.height*scale},1,clip);
+    if(ready&&location_){
+        const auto point=D2D1::Point2F(size/2,area/2);
+        brush.SetColor(D2D1::ColorF(0xFFFFFF));target.FillEllipse(D2D1::Ellipse(point,9,9),&brush);
+        brush.SetColor(D2D1::ColorF(0x008AFF));target.FillEllipse(D2D1::Ellipse(point,7,7),&brush);
+        brush.SetColor(D2D1::ColorF(0xFFFFFF));target.FillEllipse(D2D1::Ellipse(point,3,3),&brush);
+    }
+    target.PopAxisAlignedClip();
+    const auto key=!ready?"map.no_background":screenshots_->unavailable?"map.folder_missing":
+        outside_?"map.outside":location_?"map.last_capture":"map.wait_capture";
+    const auto label=floors_[index].label+L"  ·  "+Tr(key);
+    UiCanvas{target,brush,font,font,font,font,font}.Text(label,font,{10,area,size-6,size},D2D1::ColorF(0xE4C282));
 }
 void MapPage::Draw(const UiCanvas& canvas,const UiTheme& theme) const {
     DrawPageHeader(canvas,theme,layout_.search.left,layout_.search.right,Tr(TextKey::NavMap));
@@ -527,12 +550,6 @@ void MapPage::Draw(const UiCanvas& canvas,const UiTheme& theme) const {
                 canvas.Circle(point,9,D2D1::ColorF(0x008AFF));
                 canvas.Circle(point,4,D2D1::ColorF(0xFFFFFF));
             }
-            const auto button=LocationButton(r);
-            const auto key=!screenshots_?"map.locate":screenshots_->unavailable?"map.folder_missing":
-                outside_?"map.outside":!location_?"map.wait_capture":
-                location_->floor!=floor_id_?"map.other_floor_location":"map.last_capture";
-            canvas.Round(button,8,theme.surface);
-            canvas.CenteredText(Tr(key),canvas.smallFormat,button,screenshots_?theme.accent:theme.primaryText);
         }
         MapResetButton{r}.Draw(canvas,theme);
         canvas.Text(floors_[FloorIndex()].label,canvas.body,{r.left+14,r.top+10,r.left+70,r.top+38},theme.accent);
@@ -541,7 +558,7 @@ void MapPage::Draw(const UiCanvas& canvas,const UiTheme& theme) const {
                 {r.left+16,r.top+50,r.right-16,r.top+80},theme.secondaryText);
         else if(points.empty())canvas.Text(Tr(TextKey::MapNoResults),canvas.smallFormat,
             {r.left+16,r.top+50,r.right-16,r.top+80},theme.secondaryText);
-        canvas.Text(ReferenceLabel(),canvas.smallFormat,{r.left+14,r.bottom-30,r.right-(generic_?192:64),r.bottom-6},theme.secondaryText);
+        canvas.Text(ReferenceLabel(),canvas.smallFormat,{r.left+14,r.bottom-30,r.right-64,r.bottom-6},theme.secondaryText);
         canvas.target.PopAxisAlignedClip();
         auto anchor=layout_.stack.Plate(0).vertices[1];const float index=FloorPosition();
         anchor.x-=index*layout_.stack.width*layout_.stack.stagger;anchor.y+=index*layout_.stack.width*.20F;
@@ -597,6 +614,16 @@ void MapPage::DrawMapSelection(const UiCanvas& canvas,const UiTheme& theme) cons
         const auto pvp=Tr("map.mode.pvp"),pve=Tr("map.mode.pve");
         mode_switch_.Draw(canvas,theme,ModeBounds(),{pvp,pve});
     }
+    if(UsesPicker()){
+        const auto r=LiveButton();
+        const float mid=(r.top+r.bottom)*.5F;
+        const bool enabled=!missing_reference_&&!MissingResource();
+        canvas.Round(r,theme.cornerRadius,Locating()?theme.selected:theme.surface);
+        canvas.CenteredText(Tr("map.live"),canvas.smallFormat,{r.left+2,r.top,r.right-38,r.bottom},
+            Locating()?theme.accent:enabled?theme.primaryText:theme.secondaryText);
+        canvas.Round({r.right-38,mid-8,r.right-8,mid+8},8,Locating()?theme.accent:theme.divider);
+        canvas.Circle({r.right-(Locating()?16.0F:30.0F),mid},6,Locating()?theme.background:theme.primaryText);
+    }
 }
 std::optional<std::string_view> MapPage::MarkerAt(D2D1_POINT_2F p) const {
     if(!Selected()||!MapContains(layout_.viewport,p))return std::nullopt;
@@ -622,6 +649,9 @@ void MapPage::MouseDown(float x,float y){
     const D2D1_POINT_2F p{x,y};CancelDrag();
     if(MapContains(layout_.search,p)){search_.Focus();return;}search_.Blur();
     picker_pressed_=false;picker_row_.reset();mode_pressed_.reset();
+    if(UsesPicker()&&MapContains(LiveButton(),p)){
+        picker_open_=false;location_pressed_=true;return;
+    }
     if(pve_catalog_.Ready())for(bool pve:{false,true})if(MapContains(ModeButton(pve),p)){mode_pressed_=pve;return;}
     if(UsesPicker()){
         if(MapContains(Picker().header,p)){picker_pressed_=true;return;}
@@ -652,7 +682,6 @@ void MapPage::MouseDown(float x,float y){
     }
     pressed_floor_=layout_.stack.Hit(p);if(pressed_floor_)return;
     if(!Selected()||progress_<1)return;
-    if(real_&&generic_&&MapContains(LocationButton(layout_.viewport),p)){location_pressed_=true;return;}
     if(MapResetButton{layout_.viewport}.Hit(p)){reset_pressed_=true;return;}
     if(const auto id=MarkerAt(p)){pressed_point_=*id;return;}
     if(MapContains(layout_.viewport,p)){viewport_.StopFocus();drag_=p;}
@@ -693,9 +722,10 @@ void MapPage::MouseUp(float x,float y){
         auto id=MarkerAt(p);
         if(id&&*id==pressed_point_)FocusInteraction(*id);
     }
-    if(location_pressed_&&MapContains(LocationButton(layout_.viewport),p)){
+    if(location_pressed_&&MapContains(LiveButton(),p)&&!missing_reference_&&!MissingResource()){
         if(screenshots_){screenshots_.reset();location_.reset();}
         else{
+            if(!Selected())SelectFloor(Information()->baseFloor);
             wchar_t documents[MAX_PATH]{};
             if(SUCCEEDED(SHGetFolderPathW(nullptr,CSIDL_PERSONAL,nullptr,SHGFP_TYPE_CURRENT,documents)))
                 StartScreenshots(std::filesystem::path(documents)/L"Escape from Tarkov"/L"Screenshots");
