@@ -74,7 +74,7 @@ bool MainWindowUi::OpenEventAssociation(const EventAction& action) {
 void MainWindowUi::MapClockTick(){
     // 时钟刷新与 60Hz 动画分离，只重绘当前地图页。
     // Clock refresh is separate from 60Hz animation and repaints only the active Map page.
-    if(!IsWindowVisible(window_)||IsIconic(window_))return;
+    if(!map_.Locating()&&(!IsWindowVisible(window_)||IsIconic(window_)))return;
     if(navigation_.Active()==BuiltinPageId::Map&&map_.ClockTick(MapUtcMilliseconds()))Invalidate();
 }
 

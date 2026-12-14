@@ -11,6 +11,7 @@
 #include "ui/SearchBox.h"
 #include "ui/LocalImage.h"
 #include "data/MapCatalog.h"
+#include "data/MapScreenshots.h"
 #include "data/GameMode.h"
 #include <vector>
 #include <functional>
@@ -45,9 +46,11 @@ public:
     void Draw(const UiCanvas& canvas,const UiTheme& theme) const;
     void Tick(float elapsed);
     bool Animating() const noexcept{return mode_switch_.Animating()||progress_!=(expanded_?1.0F:0.0F)||panel_progress_!=(panel_open_?1.0F:0.0F)||floor_progress_<1||viewport_.Focusing()||picker_progress_!=(picker_open_?1.0F:0.0F);}
-    bool ClockTick(std::int64_t utc) noexcept;
+    bool ClockTick(std::int64_t utc);
+    void StartScreenshots(const std::filesystem::path& directory);
+    bool Locating() const noexcept{return screenshots_.has_value();}
     bool Selected() const noexcept{return expanded_;}
-    void Overview(){expanded_=false;panel_open_=false;search_.Blur();viewport_.StopFocus();CancelDrag();}
+    void Overview(){screenshots_.reset();location_.reset();expanded_=false;panel_open_=false;search_.Blur();viewport_.StopFocus();CancelDrag();}
     std::string_view FloorId() const noexcept{return floor_id_;}
     std::string_view MapId() const noexcept{return map_id_;}
     void SelectMap(std::string_view id);
@@ -73,7 +76,7 @@ public:
     bool Key(WPARAM key,bool control);
     bool Char(wchar_t value){return search_.HandleChar(value);}
     void CancelDrag(){drag_.reset();scroll_drag_.reset();opacity_drag_=false;pressed_floor_.reset();pressed_point_={};pressed_map_.reset();
-        pressed_filter_.reset();pressed_row_.reset();reset_pressed_=false;back_pressed_=false;}
+        pressed_filter_.reset();pressed_row_.reset();location_pressed_=false;reset_pressed_=false;back_pressed_=false;}
 private:
     const std::vector<TabBarItem<std::string_view>>& MapItems() const;
     struct Floor {std::string id;std::wstring label;};
@@ -177,6 +180,10 @@ private:
     bool caret_visible_{true};
     std::optional<std::size_t> hovered_floor_,pressed_floor_;
     std::optional<D2D1_POINT_2F> drag_;
+    struct Location {D2D1_POINT_2F point;std::string floor;};
+    std::optional<Location> location_;
+    std::optional<data::MapScreenshots> screenshots_;
+    bool location_pressed_{},outside_{};
     bool reset_pressed_{},expanded_{},back_pressed_{};
 };
 }

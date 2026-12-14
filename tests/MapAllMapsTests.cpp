@@ -163,6 +163,14 @@ int main(int argc,char** argv){
     const auto next=watcher.Poll();
     Require(next&&next->y==28.36&&!watcher.Poll(),"consume new screenshot once");
     page.SelectMap("map0");page.Prepare(1100,700,{});
+    page.SelectFloor("base");Settle(page);page.Prepare(1100,700,{});
+    page.StartScreenshots(captures);
+    Require(page.Locating()&&page.FloorId()=="base","ignore old screenshots when enabling");
+    std::ofstream(captures/"2026-11-06[20-45]_0,15,0_0,0,0,1_1.png").close();
+    Require(page.ClockTick(1000)&&page.FloorId()=="upper","new screenshot selects matching floor");
+    std::ofstream(captures/"2026-11-06[20-46]_90000,0,0_0,0,0,1_1.png").close();
+    Require(page.ClockTick(1250)&&page.FloorId()=="upper","outside coordinates do not change floors");
+    page.SelectMap("map1");Require(!page.Locating(),"changing maps stops tracking");
     Require(page.OpenInteraction("r0_task")&&page.MapId()=="map0"&&page.FloorId()=="upper"
         &&page.SelectedPoint()&&page.SelectedPoint()->id=="r0_task","external focus resolves exact regular source point and upper extent");
     Require(Near(page.SelectedPoint()->coordinate.x,80)&&Near(page.SelectedPoint()->coordinate.y,40),"zero rotation matches independently calculated fixture coordinate");

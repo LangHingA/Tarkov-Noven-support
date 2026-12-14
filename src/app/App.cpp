@@ -1189,7 +1189,7 @@ LRESULT CALLBACK App::WindowProc(
             return 0;
         case WM_TIMER:
             if(w_param==ui::MainWindowUi::EventClockTimerId){app->main_ui_->EventClockTick();app->EnsureRecentAnimationTimer();return 0;}
-            if(w_param==ui::MainWindowUi::MapClockTimerId){app->main_ui_->MapClockTick();return 0;}
+            if(w_param==ui::MainWindowUi::MapClockTimerId){app->main_ui_->MapClockTick();app->EnsureRecentAnimationTimer();return 0;}
             if (w_param == kRecentAnimationTimerId) {
                 if (!app->main_ui_->AnimationTick()) {
                     KillTimer(window, kRecentAnimationTimerId);

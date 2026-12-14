@@ -6,6 +6,7 @@
 #include "ui/ValueFormat.h"
 #include "data/InterchangeReference.h"
 #include <cwctype>
+#include <shlobj.h>
 
 namespace noven::ui {
 namespace {
@@ -397,11 +398,39 @@ void MapPage::Tick(float elapsed){
     picker_progress_=std::clamp(picker_progress_+(picker_open_?dt:-dt)/.18F,0.0F,1.0F);
     if((switching&&floor_progress_==1)||(closing&&progress_==0))TrimDetailImages();
 }
-bool MapPage::ClockTick(std::int64_t utc) noexcept {
+static D2D1_RECT_F LocationButton(D2D1_RECT_F r){
+    return {r.right-184,r.bottom-59,r.right-58,r.bottom-25};
+}
+void MapPage::StartScreenshots(const std::filesystem::path& directory){
+    if(!Selected()||!generic_||!real_)return;
+    location_.reset();outside_=false;
+    screenshots_.emplace(directory);
+}
+bool MapPage::ClockTick(std::int64_t utc) {
+    bool changed=false;
+    if(screenshots_){
+        const bool unavailable=screenshots_->unavailable;
+        auto position=screenshots_->Poll();
+        changed=unavailable!=screenshots_->unavailable;
+        if(position){
+            // 文件名没有地图 ID，仅用当前地图解析楼层和位置。
+            // Filenames lack a map ID. Resolve floor and position on the selected map only.
+            const auto& map=*Information();
+            const auto [x,y]=map.projection.Project(*position);
+            outside_=!(x>=0&&x<=world_.width&&y>=0&&y<=world_.height);
+            location_.reset();changed=true;
+            if(!outside_){
+                const auto floor=data::MapFloorFor(*position,map.extents,map.baseFloor);
+                SelectFloor(floor);
+                location_=Location{{static_cast<float>(x),static_cast<float>(y)},std::string(floor)};
+                viewport_.Focus(location_->point);
+            }
+        }
+    }
     const bool caret=(utc%1000+1000)%1000<500;
     const bool repaint=(search_.Focused()&&caret!=caret_visible_)
         ||(Selected()&&MapInformationCard::Bounds(layout_)&&MapGameSeconds(utc)!=MapGameSeconds(clock_utc_));
-    clock_utc_=utc;caret_visible_=caret;return repaint;
+    clock_utc_=utc;caret_visible_=caret;return changed||repaint;
 }
 void MapPage::Draw(const UiCanvas& canvas,const UiTheme& theme) const {
     DrawPageHeader(canvas,theme,layout_.search.left,layout_.search.right,Tr(TextKey::NavMap));
@@ -491,6 +520,20 @@ void MapPage::Draw(const UiCanvas& canvas,const UiTheme& theme) const {
             else marker_images_.Draw(canvas,theme,p.category,p.icons,marker,p.id==interaction_id_);
         }
         canvas.brush.SetOpacity(opacity*reveal);
+        if(real_&&generic_){
+            if(location_&&location_->floor==floor_id_){
+                const auto point=viewport_.ToScreen(location_->point);
+                canvas.Circle(point,11,theme.background);
+                canvas.Circle(point,9,D2D1::ColorF(0x008AFF));
+                canvas.Circle(point,4,D2D1::ColorF(0xFFFFFF));
+            }
+            const auto button=LocationButton(r);
+            const auto key=!screenshots_?"map.locate":screenshots_->unavailable?"map.folder_missing":
+                outside_?"map.outside":!location_?"map.wait_capture":
+                location_->floor!=floor_id_?"map.other_floor_location":"map.last_capture";
+            canvas.Round(button,8,theme.surface);
+            canvas.CenteredText(Tr(key),canvas.smallFormat,button,screenshots_?theme.accent:theme.primaryText);
+        }
         MapResetButton{r}.Draw(canvas,theme);
         canvas.Text(floors_[FloorIndex()].label,canvas.body,{r.left+14,r.top+10,r.left+70,r.top+38},theme.accent);
         if(real_&&generic_&&filters_.geometry&&!images_[FloorIndex()].Ready()&&!upper_images_[FloorIndex()].Ready())
@@ -498,7 +541,7 @@ void MapPage::Draw(const UiCanvas& canvas,const UiTheme& theme) const {
                 {r.left+16,r.top+50,r.right-16,r.top+80},theme.secondaryText);
         else if(points.empty())canvas.Text(Tr(TextKey::MapNoResults),canvas.smallFormat,
             {r.left+16,r.top+50,r.right-16,r.top+80},theme.secondaryText);
-        canvas.Text(ReferenceLabel(),canvas.smallFormat,{r.left+14,r.bottom-30,r.right-64,r.bottom-6},theme.secondaryText);
+        canvas.Text(ReferenceLabel(),canvas.smallFormat,{r.left+14,r.bottom-30,r.right-(generic_?192:64),r.bottom-6},theme.secondaryText);
         canvas.target.PopAxisAlignedClip();
         auto anchor=layout_.stack.Plate(0).vertices[1];const float index=FloorPosition();
         anchor.x-=index*layout_.stack.width*layout_.stack.stagger;anchor.y+=index*layout_.stack.width*.20F;
@@ -609,6 +652,7 @@ void MapPage::MouseDown(float x,float y){
     }
     pressed_floor_=layout_.stack.Hit(p);if(pressed_floor_)return;
     if(!Selected()||progress_<1)return;
+    if(real_&&generic_&&MapContains(LocationButton(layout_.viewport),p)){location_pressed_=true;return;}
     if(MapResetButton{layout_.viewport}.Hit(p)){reset_pressed_=true;return;}
     if(const auto id=MarkerAt(p)){pressed_point_=*id;return;}
     if(MapContains(layout_.viewport,p)){viewport_.StopFocus();drag_=p;}
@@ -648,6 +692,14 @@ void MapPage::MouseUp(float x,float y){
     if(!pressed_point_.empty()){
         auto id=MarkerAt(p);
         if(id&&*id==pressed_point_)FocusInteraction(*id);
+    }
+    if(location_pressed_&&MapContains(LocationButton(layout_.viewport),p)){
+        if(screenshots_){screenshots_.reset();location_.reset();}
+        else{
+            wchar_t documents[MAX_PATH]{};
+            if(SUCCEEDED(SHGetFolderPathW(nullptr,CSIDL_PERSONAL,nullptr,SHGFP_TYPE_CURRENT,documents)))
+                StartScreenshots(std::filesystem::path(documents)/L"Escape from Tarkov"/L"Screenshots");
+        }
     }
     if(reset_pressed_&&MapResetButton{layout_.viewport}.Hit(p))viewport_.FitSmooth();
     CancelDrag();
