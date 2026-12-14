@@ -21,6 +21,29 @@ public:
         const auto y=corner>=2?screen.bottom-size-16:screen.top+16;
         return {x,y,x+size,y+size};
     }
+    static RECT Screen(HWND& game){
+        RECT screen{0,0,GetSystemMetrics(SM_CXSCREEN),GetSystemMetrics(SM_CYSCREEN)};
+        game=FindWindowW(L"UnityWndClass",L"EscapeFromTarkov");
+        if(!game)game=FindWindowW(L"UnityWndClass",L"Escape from Tarkov");
+        RECT client{};
+        if(game&&IsWindowVisible(game)&&!IsIconic(game)&&GetClientRect(game,&client)&&client.right>0&&client.bottom>0){
+            MapWindowPoints(game,nullptr,reinterpret_cast<POINT*>(&client),2);
+            screen=client;
+        }
+        return screen;
+    }
+    static RECT Bounds(RECT screen,const data::AppSettings& settings){
+        const LONG w=screen.right-screen.left,h=screen.bottom-screen.top;
+        if(!settings.mapFrame){
+            const auto size=std::max(1,std::min({settings.mapSize,int(w)-32,int(h)-32}));
+            return Bounds(screen,settings.mapCorner,size);
+        }
+        const auto frame=*settings.mapFrame;
+        const auto width=std::min(w,LONG(frame.width)),height=std::min(h,LONG(frame.height));
+        const auto left=screen.left+std::min(LONG(frame.x),w-width);
+        const auto top=screen.top+std::min(LONG(frame.y),h-height);
+        return {left,top,left+width,top+height};
+    }
     bool Update(ID2D1Factory& factory,IDWriteTextFormat& font,const MapPage& map,const data::AppSettings& settings){
         if(!window_){
             WNDCLASSW cls{};
@@ -32,21 +55,14 @@ public:
                 cls.lpszClassName,L"Noven Live Map",WS_POPUP,0,0,1,1,nullptr,nullptr,GetModuleHandleW(nullptr),nullptr);
             if(!window_||!SetLayeredWindowAttributes(window_,0,240,LWA_ALPHA))return false;
         }
-        RECT screen{0,0,GetSystemMetrics(SM_CXSCREEN),GetSystemMetrics(SM_CYSCREEN)};
-        HWND game=FindWindowW(L"UnityWndClass",L"EscapeFromTarkov");
-        if(!game)game=FindWindowW(L"UnityWndClass",L"Escape from Tarkov");
-        RECT client{};
-        if(game&&IsWindowVisible(game)&&!IsIconic(game)&&GetClientRect(game,&client)&&client.right>0&&client.bottom>0){
-            MapWindowPoints(game,nullptr,reinterpret_cast<POINT*>(&client),2);
-            screen=client;
-        }
-        const int size=std::max(1,std::min({settings.mapSize,int(screen.right-screen.left)-32,int(screen.bottom-screen.top)-32}));
-        const auto bounds=Bounds(screen,settings.mapCorner,size);
+        HWND game{};
+        const auto bounds=Bounds(Screen(game),settings);
+        const auto width=bounds.right-bounds.left,height=bounds.bottom-bounds.top;
         RECT current{};GetWindowRect(window_,&current);
         if(!EqualRect(&current,&bounds)||!IsWindowVisible(window_)||GetForegroundWindow()==game)
-            SetWindowPos(window_,HWND_TOPMOST,bounds.left,bounds.top,size,size,SWP_NOACTIVATE|SWP_SHOWWINDOW);
-        const auto pixels=D2D1::SizeU(size,size);
-        if(target_&&target_->GetPixelSize().width!=pixels.width&&FAILED(target_->Resize(pixels)))return false;
+            SetWindowPos(window_,HWND_TOPMOST,bounds.left,bounds.top,width,height,SWP_NOACTIVATE|SWP_SHOWWINDOW);
+        const auto pixels=D2D1::SizeU(width,height);
+        if(target_&&(target_->GetPixelSize().width!=pixels.width||target_->GetPixelSize().height!=pixels.height)&&FAILED(target_->Resize(pixels)))return false;
         if(!target_){
             auto properties=D2D1::RenderTargetProperties(D2D1_RENDER_TARGET_TYPE_SOFTWARE);
             properties.dpiX=properties.dpiY=96;

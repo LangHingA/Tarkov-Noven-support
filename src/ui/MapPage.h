@@ -48,7 +48,7 @@ public:
     bool Animating() const noexcept{return mode_switch_.Animating()||progress_!=(expanded_?1.0F:0.0F)||panel_progress_!=(panel_open_?1.0F:0.0F)||floor_progress_<1||viewport_.Focusing()||picker_progress_!=(picker_open_?1.0F:0.0F);}
     bool ClockTick(std::int64_t utc);
     void StartScreenshots(const std::filesystem::path& directory);
-    void DrawLiveMap(ID2D1RenderTarget& target,ID2D1SolidColorBrush& brush,IDWriteTextFormat& font) const;
+    void DrawLiveMap(ID2D1RenderTarget& target,ID2D1SolidColorBrush& brush,IDWriteTextFormat& font,D2D1_SIZE_F preview={}) const;
     D2D1_RECT_F LiveButton() const noexcept{return {layout_.search.right-116,130,layout_.search.right,166};}
     bool Locating() const noexcept{return screenshots_.has_value();}
     bool Selected() const noexcept{return expanded_;}

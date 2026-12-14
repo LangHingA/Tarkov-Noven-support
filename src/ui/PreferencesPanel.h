@@ -23,6 +23,7 @@ public:
     std::function<bool(const data::AppSettings&)> changed;
     std::function<void()> resources;
     std::function<void()> updates;
+    std::function<void(bool)> adjustMap;
     bool Recording() const noexcept {return recording_;}
     void Blur(){recording_=false;pressed_.reset();}
     void Draw(const UiCanvas& canvas,const UiTheme& theme,float left,float right) {
@@ -41,9 +42,8 @@ public:
         DrawTextButton(canvas,theme,update_,Tr("updates.manage"),false,pressed_==3);
         canvas.Text(Tr("map.live"),canvas.label,{left,606,right,636},theme.primaryText);
         corner_={left,642,middle-8,684};size_={middle+8,642,right,684};
-        constexpr const char* corners[]{"map.top_left","map.top_right","map.bottom_left","map.bottom_right"};
-        DrawTextButton(canvas,theme,corner_,Tr("map.position")+Tr(corners[value.mapCorner]),false,pressed_==4);
-        DrawTextButton(canvas,theme,size_,Tr("map.size")+std::to_wstring(value.mapSize)+L" px",false,pressed_==5);
+        DrawTextButton(canvas,theme,corner_,Tr("map.position"),false,pressed_==4);
+        DrawTextButton(canvas,theme,size_,Tr("map.size"),false,pressed_==5);
     }
     bool Down(float x,float y) {
         pressed_.reset();
@@ -60,11 +60,8 @@ public:
         if(*pressed>=4){
             const bool corner=*pressed==4;
             if(!HitNavigationButton(corner?corner_:size_,x,y))return true;
-            auto next=value;
-            if(corner)next.mapCorner=(next.mapCorner+1)%4;
-            else next.mapSize=next.mapSize==240?320:next.mapSize==320?420:240;
-            if(changed&&changed(next)){value=next;error_.clear();}
-            else error_="settings.save_failed";
+            recording_=false;
+            if(adjustMap)adjustMap(!corner);
             return true;
         }
         if(*pressed==3){if(updates&&HitNavigationButton(update_,x,y))updates();return true;}
@@ -88,6 +85,11 @@ public:
             }
         }
         dialog.Reset();CoUninitialize();return true;
+    }
+    void SaveFrame(data::AppSettings::MapFrame frame){
+        auto next=value;next.mapFrame=frame;
+        if(changed&&changed(next)){value=next;error_.clear();}
+        else error_="settings.save_failed";
     }
     bool Key(UINT key,UINT modifiers) {
         if(!recording_)return false;

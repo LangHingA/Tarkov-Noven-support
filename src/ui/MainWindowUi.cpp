@@ -29,6 +29,18 @@ std::string WideToUtf8(std::wstring_view text) {
 
 bool MainWindowUi::Initialize(HWND window, std::wstring& error) {
     window_ = window;
+    preferences_.adjustMap=[this](bool resize){
+        if(map_editor_.Active()||!d2d_factory_||!small_format_)return;
+        live_map_.Close();
+        if(!map_.Locating())map_.ResourceActive(true);
+        auto finish=[this](std::optional<data::AppSettings::MapFrame> frame){
+            if(frame)preferences_.SaveFrame(*frame);
+            if(!map_.Locating())map_.ResourceActive(navigation_.Active()==BuiltinPageId::Map);
+            MapClockTick();Invalidate();
+        };
+        if(!map_editor_.Open(window_,resize,*d2d_factory_.Get(),*small_format_.Get(),map_,preferences_.value,finish))
+            finish(std::nullopt);
+    };
     dpi_ = GetDpiForWindow(window);
     if (FAILED(D2D1CreateFactory(D2D1_FACTORY_TYPE_SINGLE_THREADED,
                                  d2d_factory_.GetAddressOf()))) {
@@ -72,6 +84,7 @@ bool MainWindowUi::OpenEventAssociation(const EventAction& action) {
     return_pages_.push_back(BuiltinPageId::Events);SelectPage(BuiltinPageId::Map);return true;
 }
 void MainWindowUi::MapClockTick(){
+    if(map_editor_.Active())return;
     // 时钟刷新与 60Hz 动画分离，只重绘当前地图页。
     // Clock refresh is separate from 60Hz animation and repaints only the active Map page.
     if(!map_.Locating()&&(!IsWindowVisible(window_)||IsIconic(window_)))return;

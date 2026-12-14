@@ -1,0 +1,157 @@
+#pragma once
+#include "ui/LiveMapWindow.h"
+#include "ui/localization/LocalizationService.h"
+#include <windowsx.h>
+
+namespace noven::ui {
+// 黑幕和地图共用虚拟桌面坐标。拖动只更新草稿，确认时才转回游戏客户区坐标。
+// The backdrop and draft share virtual desktop coordinates. Only confirmation commits game-relative bounds.
+class LiveMapEditor final {
+    HWND hwnd_{};
+    RECT limit_{},frame_{},start_{};
+    POINT anchor_{};
+    bool resize_{};
+    enum {Left=1,Right=2,Top=4,Bottom=8,Move=16,Confirm=32,Cancel=64};
+    int drag_{};
+    const MapPage* map_{};
+    Microsoft::WRL::ComPtr<IDWriteTextFormat> font_;
+    Microsoft::WRL::ComPtr<ID2D1HwndRenderTarget> target_;
+    Microsoft::WRL::ComPtr<ID2D1SolidColorBrush> brush_;
+    std::function<void(std::optional<data::AppSettings::MapFrame>)> done_;
+
+    RECT Button(bool confirm) const{
+        const auto cx=(frame_.left+frame_.right)/2,y=frame_.bottom-48;
+        return {cx+(confirm?-76:4),y,cx+(confirm?-4:76),y+32};
+    }
+    int Hit(POINT p) const{
+        if(!PtInRect(&frame_,p))return 0;
+        const auto ok=Button(true),cancel=Button(false);
+        if(PtInRect(&ok,p))return Confirm;
+        if(PtInRect(&cancel,p))return Cancel;
+        if(!resize_)return Move;
+        return (p.x<frame_.left+12?Left:p.x>=frame_.right-12?Right:0)
+            |(p.y<frame_.top+12?Top:p.y>=frame_.bottom-12?Bottom:0);
+    }
+    void Drag(POINT p){
+        const LONG dx=p.x-anchor_.x,dy=p.y-anchor_.y;
+        frame_=start_;
+        if(drag_==Move){
+            OffsetRect(&frame_,std::clamp(dx,limit_.left-start_.left,limit_.right-start_.right),
+                std::clamp(dy,limit_.top-start_.top,limit_.bottom-start_.bottom));
+        }else{
+            if(drag_&Left)frame_.left=std::clamp(start_.left+dx,limit_.left,start_.right-180);
+            if(drag_&Right)frame_.right=std::clamp(start_.right+dx,start_.left+180,limit_.right);
+            if(drag_&Top)frame_.top=std::clamp(start_.top+dy,limit_.top,start_.bottom-140);
+            if(drag_&Bottom)frame_.bottom=std::clamp(start_.bottom+dy,start_.top+140,limit_.bottom);
+        }
+        InvalidateRect(hwnd_,nullptr,FALSE);
+    }
+    void Paint(){
+        auto& t=*target_.Get();
+        t.BeginDraw();t.Clear(D2D1::ColorF(0x000000));
+        const float w=float(frame_.right-frame_.left),h=float(frame_.bottom-frame_.top);
+        t.PushAxisAlignedClip({float(frame_.left),float(frame_.top),float(frame_.right),float(frame_.bottom)},D2D1_ANTIALIAS_MODE_ALIASED);
+        t.SetTransform(D2D1::Matrix3x2F::Translation(float(frame_.left),float(frame_.top)));
+        auto& f=*font_.Get();
+        map_->DrawLiveMap(t,*brush_.Get(),f,{w,h});
+        t.SetTransform(D2D1::Matrix3x2F::Identity());t.PopAxisAlignedClip();
+        UiCanvas c{t,*brush_.Get(),f,f,f,f,f};
+        const auto gold=D2D1::ColorF(0xDBB56F),dark=D2D1::ColorF(0x24211E);
+        brush_->SetColor(gold);
+        t.DrawRectangle({float(frame_.left+1),float(frame_.top+1),float(frame_.right-1),float(frame_.bottom-1)},brush_.Get(),2);
+        if(resize_)for(auto x:{frame_.left+5,(frame_.left+frame_.right)/2,frame_.right-5})
+            for(auto y:{frame_.top+5,(frame_.top+frame_.bottom)/2,frame_.bottom-5})
+                if(x!= (frame_.left+frame_.right)/2||y!=(frame_.top+frame_.bottom)/2)
+                    c.Fill({float(x-5),float(y-5),float(x+5),float(y+5)},gold);
+        for(bool ok:{true,false}){
+            const auto b=Button(ok);
+            const D2D1_RECT_F r{float(b.left),float(b.top),float(b.right),float(b.bottom)};
+            c.Round(r,6,ok?gold:dark);
+            c.CenteredText(Tr(ok?"map.confirm":"dialog.cancel"),f,r,ok?dark:gold);
+        }
+        if(FAILED(t.EndDraw()))PostMessageW(hwnd_,WM_CLOSE,0,0);
+    }
+    void Finish(bool save){
+        auto done=std::move(done_);
+        Close();
+        if(done){
+            std::optional<data::AppSettings::MapFrame> result;
+            if(save)result.emplace(int(frame_.left-limit_.left),int(frame_.top-limit_.top),
+                int(frame_.right-frame_.left),int(frame_.bottom-frame_.top));
+            done(result);
+        }
+    }
+    static LRESULT CALLBACK Proc(HWND hwnd,UINT msg,WPARAM key,LPARAM lp){
+        auto* self=reinterpret_cast<LiveMapEditor*>(GetWindowLongPtrW(hwnd,GWLP_USERDATA));
+        if(!self)return DefWindowProcW(hwnd,msg,key,lp);
+        auto& e=*self;
+        POINT p{GET_X_LPARAM(lp),GET_Y_LPARAM(lp)};
+        switch(msg){
+        case WM_PAINT:{PAINTSTRUCT ps{};BeginPaint(hwnd,&ps);e.Paint();EndPaint(hwnd,&ps);return 0;}
+        case WM_SETCURSOR:{
+            GetCursorPos(&p);ScreenToClient(hwnd,&p);
+            const auto hit=e.drag_?e.drag_:e.Hit(p);
+            auto cursor=IDC_ARROW;
+            if(hit==Move)cursor=IDC_SIZEALL;
+            else if(hit==Confirm||hit==Cancel)cursor=IDC_HAND;
+            else if(hit==Left||hit==Right)cursor=IDC_SIZEWE;
+            else if(hit==Top||hit==Bottom)cursor=IDC_SIZENS;
+            else if(hit)cursor=hit==(Left|Top)||hit==(Right|Bottom)?IDC_SIZENWSE:IDC_SIZENESW;
+            SetCursor(LoadCursorW(nullptr,cursor));return TRUE;
+        }
+        case WM_LBUTTONDOWN:
+            e.drag_=e.Hit(p);e.start_=e.frame_;e.anchor_=p;
+            if(e.drag_)SetCapture(hwnd);
+            return 0;
+        case WM_MOUSEMOVE:
+            if(e.drag_&&e.drag_<Confirm)e.Drag(p);
+            return 0;
+        case WM_CAPTURECHANGED:e.drag_=0;return 0;
+        case WM_LBUTTONUP:{
+            const int action=e.drag_;
+            if(action&&action<Confirm)e.Drag(p);
+            if(GetCapture()==hwnd)ReleaseCapture();
+            if(action>=Confirm&&action==e.Hit(p))e.Finish(action==Confirm);
+            return 0;
+        }
+        case WM_KEYDOWN:if(key==VK_ESCAPE)e.Finish(false);return 0;
+        case WM_DISPLAYCHANGE:case WM_CLOSE:e.Finish(false);return 0;
+        }
+        return DefWindowProcW(hwnd,msg,key,lp);
+    }
+public:
+    ~LiveMapEditor(){Close();}
+    bool Active() const{return hwnd_!=nullptr;}
+    void Close(){
+        if(hwnd_){
+            SetWindowLongPtrW(hwnd_,GWLP_USERDATA,0);
+            DestroyWindow(hwnd_);hwnd_=nullptr;
+        }
+        brush_.Reset();target_.Reset();font_.Reset();drag_=0;
+    }
+    bool Open(HWND owner,bool resize,ID2D1Factory& factory,IDWriteTextFormat& font,const MapPage& map,
+              const data::AppSettings& settings,decltype(done_) done){
+        if(Active())return false;
+        HWND game{};
+        limit_=LiveMapWindow::Screen(game);
+        const int x=GetSystemMetrics(SM_XVIRTUALSCREEN),y=GetSystemMetrics(SM_YVIRTUALSCREEN);
+        const int w=GetSystemMetrics(SM_CXVIRTUALSCREEN),h=GetSystemMetrics(SM_CYVIRTUALSCREEN);
+        OffsetRect(&limit_,-x,-y);
+        frame_=LiveMapWindow::Bounds(limit_,settings);
+        if(frame_.right-frame_.left<180||frame_.bottom-frame_.top<140)return false;
+        WNDCLASSW cls{};cls.lpfnWndProc=Proc;cls.hInstance=GetModuleHandleW(nullptr);
+        cls.lpszClassName=L"NovenLiveMapEditor";
+        if(!RegisterClassW(&cls)&&GetLastError()!=ERROR_CLASS_ALREADY_EXISTS)return false;
+        hwnd_=CreateWindowExW(WS_EX_TOPMOST|WS_EX_TOOLWINDOW,cls.lpszClassName,L"Noven Map Editor",
+            WS_POPUP,x,y,w,h,owner,nullptr,cls.hInstance,nullptr);
+        if(!hwnd_)return false;
+        auto props=D2D1::RenderTargetProperties();props.dpiX=props.dpiY=96;
+        if(FAILED(factory.CreateHwndRenderTarget(props,D2D1::HwndRenderTargetProperties(hwnd_,D2D1::SizeU(w,h)),&target_))
+            ||FAILED(target_->CreateSolidColorBrush(D2D1::ColorF(0),&brush_))){Close();return false;}
+        resize_=resize;map_=&map;font_=&font;done_=std::move(done);
+        SetWindowLongPtrW(hwnd_,GWLP_USERDATA,reinterpret_cast<LONG_PTR>(this));
+        ShowWindow(hwnd_,SW_SHOW);SetFocus(hwnd_);UpdateWindow(hwnd_);
+        return true;
+    }
+};
+}

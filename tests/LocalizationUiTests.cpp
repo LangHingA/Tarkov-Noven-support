@@ -739,9 +739,15 @@ int wmain(int argc, wchar_t** argv) try {
         Require(ui.RecordingShortcut()&&ui.Preferences().scanKey==VK_F6,"failed shortcut application retains previous setting");
         Require(ui.KeyDown(VK_ESCAPE,false)&&!ui.RecordingShortcut(),"escape cancels shortcut capture");
         click(theme.sidebarWidth+theme.contentPadding+30,662);
-        Require(ui.Preferences().mapCorner==2,"map position button cycles from top right to bottom left");
+        auto editor=FindWindowW(L"NovenLiveMapEditor",nullptr);
+        Require(editor&&IsWindowVisible(editor),"position editor opens");
+        SendMessageW(editor,WM_KEYDOWN,VK_ESCAPE,0);
+        Require(!IsWindow(editor)&&!ui.Preferences().mapFrame,"escape discards map draft");
         click(theme.sidebarWidth+theme.contentPadding+360,662);
-        Require(ui.Preferences().mapSize==420,"map size button applies larger overlay");
+        editor=FindWindowW(L"NovenLiveMapEditor",nullptr);
+        Require(editor&&IsWindowVisible(editor),"size editor opens");
+        SendMessageW(editor,WM_CLOSE,0,0);
+        Require(!IsWindow(editor)&&!ui.Preferences().mapFrame,"close discards size draft");
         Require(SetKeyboardState(savedKeyboard),"shortcut fixture restores thread keyboard state");
         unsigned manualScans{};ui.SetRaidScanHandler([&]{++manualScans;return true;});selectPage(BuiltinPageId::RaidHistory);
         click(width-theme.contentPadding-50,110);Require(manualScans==1,"manual raid scan stays behind service callback");
