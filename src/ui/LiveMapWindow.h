@@ -21,16 +21,22 @@ public:
         const auto y=corner>=2?screen.bottom-size-16:screen.top+16;
         return {x,y,x+size,y+size};
     }
-    static RECT Screen(HWND& game){
-        RECT screen{0,0,GetSystemMetrics(SM_CXSCREEN),GetSystemMetrics(SM_CYSCREEN)};
+    // 游戏存在但已最小化时保持隐藏，只有游戏不存在才预览到 Noven 所在屏幕。
+    // A minimized game hides the overlay. Only a missing game uses the shell monitor.
+    static std::optional<RECT> Screen(HWND owner,HWND& game){
         game=FindWindowW(L"UnityWndClass",L"EscapeFromTarkov");
         if(!game)game=FindWindowW(L"UnityWndClass",L"Escape from Tarkov");
-        RECT client{};
-        if(game&&IsWindowVisible(game)&&!IsIconic(game)&&GetClientRect(game,&client)&&client.right>0&&client.bottom>0){
-            MapWindowPoints(game,nullptr,reinterpret_cast<POINT*>(&client),2);
-            screen=client;
+        if(!game){
+            MONITORINFO info{sizeof(info)};
+            if(!GetMonitorInfoW(MonitorFromWindow(owner,MONITOR_DEFAULTTONEAREST),&info))return {};
+            return info.rcMonitor;
         }
-        return screen;
+        RECT client{};
+        POINT origin{};
+        if(!IsWindowVisible(game)||IsIconic(game)||!GetClientRect(game,&client)
+            ||client.right<180||client.bottom<140||!ClientToScreen(game,&origin))return {};
+        OffsetRect(&client,origin.x,origin.y);
+        return client;
     }
     static RECT Bounds(RECT screen,const data::AppSettings& settings){
         const LONG w=screen.right-screen.left,h=screen.bottom-screen.top;
@@ -44,7 +50,13 @@ public:
         const auto top=screen.top+std::min(LONG(frame.y),h-height);
         return {left,top,left+width,top+height};
     }
-    bool Update(ID2D1Factory& factory,IDWriteTextFormat& font,const MapPage& map,const data::AppSettings& settings){
+    bool Update(HWND owner,ID2D1Factory& factory,IDWriteTextFormat& font,const MapPage& map,const data::AppSettings& settings){
+        HWND game{};
+        const auto screen=Screen(owner,game);
+        if(!screen){
+            if(window_&&IsWindowVisible(window_))ShowWindow(window_,SW_HIDE);
+            return true;
+        }
         if(!window_){
             WNDCLASSW cls{};
             cls.lpfnWndProc=DefWindowProcW;
@@ -55,8 +67,7 @@ public:
                 cls.lpszClassName,L"Noven Live Map",WS_POPUP,0,0,1,1,nullptr,nullptr,GetModuleHandleW(nullptr),nullptr);
             if(!window_||!SetLayeredWindowAttributes(window_,0,240,LWA_ALPHA))return false;
         }
-        HWND game{};
-        const auto bounds=Bounds(Screen(game),settings);
+        const auto bounds=Bounds(*screen,settings);
         const auto width=bounds.right-bounds.left,height=bounds.bottom-bounds.top;
         RECT current{};GetWindowRect(window_,&current);
         if(!EqualRect(&current,&bounds)||!IsWindowVisible(window_)||GetForegroundWindow()==game)

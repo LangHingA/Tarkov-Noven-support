@@ -91,7 +91,7 @@ void MainWindowUi::MapClockTick(){
     const bool active=navigation_.Active()==BuiltinPageId::Map;
     if((active||map_.Locating())&&map_.ClockTick(MapUtcMilliseconds())&&active)Invalidate();
     if(map_.Locating()&&d2d_factory_&&label_format_){
-        if(!live_map_.Update(*d2d_factory_.Get(),*label_format_.Get(),map_,preferences_.value)){
+        if(!live_map_.Update(window_,*d2d_factory_.Get(),*label_format_.Get(),map_,preferences_.value)){
             map_.Overview();live_map_.Close();Invalidate();
         }
     }else{

@@ -4,10 +4,10 @@
 #include <windowsx.h>
 
 namespace noven::ui {
-// 黑幕和地图共用虚拟桌面坐标。拖动只更新草稿，确认时才转回游戏客户区坐标。
-// The backdrop and draft share virtual desktop coordinates. Only confirmation commits game-relative bounds.
+// 遮罩和地图使用同一客户区坐标，拖动只更新草稿。
+// The backdrop and draft share client coordinates. Dragging only changes the draft.
 class LiveMapEditor final {
-    HWND hwnd_{},backdrop_{};
+    HWND hwnd_{},backdrop_{},owner_{};
     // 只给背景加透明度，地图和操作按钮保持不透明。
     // Clip the opaque editor to the map, above a separate translucent input shield.
     bool ClipFrame(){
@@ -94,12 +94,36 @@ class LiveMapEditor final {
             done(result);
         }
     }
+    void Follow(){
+        HWND game{};
+        const auto screen=LiveMapWindow::Screen(owner_,game);
+        if(!screen){
+            if(GetCapture()==hwnd_)ReleaseCapture();
+            ShowWindow(hwnd_,SW_HIDE);ShowWindow(backdrop_,SW_HIDE);
+            return;
+        }
+        RECT current{};GetWindowRect(backdrop_,&current);
+        if(EqualRect(&current,&*screen)&&IsWindowVisible(hwnd_))return;
+        if(GetCapture()==hwnd_)ReleaseCapture();
+        const auto w=screen->right-screen->left,h=screen->bottom-screen->top;
+        if(w!=limit_.right||h!=limit_.bottom){
+            limit_={0,0,w,h};
+            const auto width=std::min(w,frame_.right-frame_.left),height=std::min(h,frame_.bottom-frame_.top);
+            const auto left=std::min(frame_.left,w-width),top=std::min(frame_.top,h-height);
+            frame_={left,top,left+width,top+height};
+            if(FAILED(target_->Resize(D2D1::SizeU(w,h)))||!ClipFrame()){Finish(false);return;}
+        }
+        for(auto window:{backdrop_,hwnd_})
+            SetWindowPos(window,HWND_TOPMOST,screen->left,screen->top,w,h,SWP_NOACTIVATE|SWP_SHOWWINDOW);
+        InvalidateRect(hwnd_,nullptr,FALSE);
+    }
     static LRESULT CALLBACK Proc(HWND hwnd,UINT msg,WPARAM key,LPARAM lp){
         auto* self=reinterpret_cast<LiveMapEditor*>(GetWindowLongPtrW(hwnd,GWLP_USERDATA));
         if(!self)return DefWindowProcW(hwnd,msg,key,lp);
         auto& e=*self;
         POINT p{GET_X_LPARAM(lp),GET_Y_LPARAM(lp)};
         switch(msg){
+        case WM_TIMER:e.Follow();return 0;
         case WM_PAINT:{PAINTSTRUCT ps{};BeginPaint(hwnd,&ps);e.Paint();EndPaint(hwnd,&ps);return 0;}
         case WM_SETCURSOR:{
             GetCursorPos(&p);ScreenToClient(hwnd,&p);
@@ -147,10 +171,11 @@ public:
               const data::AppSettings& settings,decltype(done_) done){
         if(Active())return false;
         HWND game{};
-        limit_=LiveMapWindow::Screen(game);
-        const int x=GetSystemMetrics(SM_XVIRTUALSCREEN),y=GetSystemMetrics(SM_YVIRTUALSCREEN);
-        const int w=GetSystemMetrics(SM_CXVIRTUALSCREEN),h=GetSystemMetrics(SM_CYVIRTUALSCREEN);
-        OffsetRect(&limit_,-x,-y);
+        owner_=owner;
+        const auto screen=LiveMapWindow::Screen(owner,game);
+        if(!screen)return false;
+        const auto x=screen->left,y=screen->top,w=screen->right-x,h=screen->bottom-y;
+        limit_={0,0,w,h};
         frame_=LiveMapWindow::Bounds(limit_,settings);
         if(frame_.right-frame_.left<180||frame_.bottom-frame_.top<140)return false;
         WNDCLASSW cls{};cls.lpfnWndProc=Proc;cls.hInstance=GetModuleHandleW(nullptr);
@@ -173,6 +198,7 @@ public:
             ||FAILED(target_->CreateSolidColorBrush(D2D1::ColorF(0),&brush_))){Close();return false;}
         resize_=resize;map_=&map;font_=&font;done_=std::move(done);
         SetWindowLongPtrW(hwnd_,GWLP_USERDATA,reinterpret_cast<LONG_PTR>(this));
+        SetTimer(hwnd_,1,100,nullptr);
         ShowWindow(backdrop_,SW_SHOWNOACTIVATE);UpdateWindow(backdrop_);
         ShowWindow(hwnd_,SW_SHOW);SetFocus(hwnd_);UpdateWindow(hwnd_);
         return true;

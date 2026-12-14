@@ -742,6 +742,10 @@ int wmain(int argc, wchar_t** argv) try {
         auto editor=FindWindowW(L"NovenLiveMapEditor",nullptr);
         Require(editor&&IsWindowVisible(editor),"position editor opens");
         auto shade=GetWindow(editor,GW_OWNER);
+        HWND game{};
+        const auto expectedScreen=LiveMapWindow::Screen(window,game);
+        RECT actualScreen{};GetWindowRect(shade,&actualScreen);
+        Require(expectedScreen&&EqualRect(&actualScreen,&*expectedScreen),"shade covers only game client or shell monitor");
         BYTE alpha{};DWORD flags{};
         Require(shade&&GetLayeredWindowAttributes(shade,nullptr,&alpha,&flags)&&alpha==128
             &&flags==LWA_ALPHA&&!(GetWindowLongPtrW(shade,GWL_EXSTYLE)&WS_EX_TRANSPARENT),
